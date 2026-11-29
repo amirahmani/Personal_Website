@@ -182,6 +182,17 @@ a:focus-visible, button:focus-visible, .gallery:focus-visible, .code:focus-visib
 .latest .lbar button { width: 56px; height: 44px; border-radius: 10px; border: 2px solid var(--accent); background: var(--glass); color: var(--fg); font-size: 22px; line-height: 1; cursor: pointer; }
 .latest .lbar button:hover, .latest .lbar button:focus-visible { background: var(--accent); color: #05050a; outline: none; }
 .latest .lcount { min-width: 72px; text-align: center; font-weight: 600; }
+#c0-summary .sk img { width: auto; max-width: 100%; height: 240px; max-height: none; aspect-ratio: auto; object-fit: contain; }
+#c0-summary .sk img[src^="journal-"] { object-fit: cover; }
+.latest .lslides { position: relative; }
+.latest .lthumbs { position: absolute; left: 0; right: 0; bottom: 0; z-index: 3; display: flex; gap: 6px; padding: 24px 10px 10px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; background: linear-gradient(to top, rgba(5,5,10,.88), rgba(5,5,10,0)); border-radius: 0 0 10px 10px; }
+.latest .lthumbs::-webkit-scrollbar { display: none; }
+.latest .lmedia:has(video) { box-sizing: border-box; padding-bottom: 82px; }
+.latest .lthumb { position: relative; flex: 0 0 auto; width: 64px; height: 48px; padding: 0; border: 2px solid rgba(255,255,255,.35); border-radius: 6px; background: #05050a; overflow: hidden; cursor: pointer; opacity: .75; scroll-snap-align: center; }
+.latest .lthumb img { display: block; width: 100%; height: 100%; max-height: none; object-fit: cover; border: 0; border-radius: 0; }
+.latest .lthumb:hover, .latest .lthumb:focus-visible { opacity: 1; border-color: var(--fg); outline: none; }
+.latest .lthumb.on { opacity: 1; border-color: var(--accent); }
+.latest .lthumb.isvid::after { content: "\25B6"; position: absolute; right: 3px; bottom: 2px; font-size: 10px; color: #fff; text-shadow: 0 0 3px #000; }
 @media (prefers-reduced-motion: reduce) { .latest .lslide { transition: none; } }
 .pager { --peek: 88px; --pgap: 20px; margin-top: 28px; }
 @media (max-width: 700px) { .pager { --peek: 36px; } }
@@ -200,22 +211,31 @@ a:focus-visible, button:focus-visible, .gallery:focus-visible, .code:focus-visib
 .dtag { display: inline-flex; align-items: center; gap: 6px; font-family: var(--font-mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--fg); border: 1px solid var(--c); border-radius: 999px; padding: 2px 10px 2px 8px; }
 .dtag::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--c); }
 .lscroll { overflow-x: auto; margin-top: 16px; border: 1px solid var(--glass-line); border-radius: 10px; padding: 14px 10px 8px; background: rgba(0,0,0,.25); scrollbar-width: thin; }
-.lgrid { display: grid; grid-template-columns: 130px repeat(21, 64px); grid-template-rows: 24px repeat(5, 84px); min-width: max-content; }
+.lgrid { display: grid; grid-template-columns: 130px repeat(27, 64px); grid-template-rows: 24px repeat(5, 84px); min-width: max-content; }
 .lgrid .lh, .lgrid .ld { font-family: var(--font-mono); font-size: 11px; color: var(--faint); text-align: center; align-self: start; }
 .lgrid .lh { text-align: left; }
 .lgrid .ll { grid-column: 1; align-self: start; font-size: 13px; font-weight: 600; line-height: 1.2; color: var(--c); }
 .lgrid .lline { align-self: start; margin: 6px 32px 0; height: 2px; background: var(--c); opacity: .55; }
+.lgrid .lline.lon { margin-top: 4px; height: 6px; opacity: .9; background: repeating-linear-gradient(90deg, var(--c) 0 12px, transparent 12px 18px); }
+.lgrid .lon-lab { align-self: end; justify-self: end; font-family: var(--font-mono); font-size: 11px; color: var(--c); text-align: right; padding-bottom: 2px; }
 .lgrid .ln { align-self: start; display: flex; flex-direction: column; align-items: center; gap: 6px; text-decoration: none; color: var(--fg); font-size: 11px; line-height: 1.2; text-align: center; padding: 0 2px; position: relative; z-index: 1; }
 .lgrid .ln i { width: 14px; height: 14px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 3px #05050a; }
 .lgrid .ln:hover i, .lgrid .ln:focus-visible i { box-shadow: 0 0 0 3px #05050a, 0 0 0 5px var(--c); }
 .lgrid .ln:hover span { text-decoration: underline; }
-.jstrip { position: relative; height: 46px; margin: 6px 0 8px; }
+.jstrip { position: relative; margin: 6px 0 12px; padding: 12px 14px 10px; border: 1px solid var(--glass-line); border-radius: 10px; background: rgba(0,0,0,.25); }
+.jstrip .jhead { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 16px; margin-bottom: 10px; font-family: var(--font-mono); }
+.jstrip .jhead b { font-size: 15px; letter-spacing: .08em; text-transform: uppercase; color: var(--fg); }
+.jstrip .jhead span { font-size: 12px; color: var(--muted); }
+.jstrip .jbody { position: relative; height: 52px; }
 .jstrip .jline { position: absolute; left: 10px; right: 10px; top: 13px; height: 2px; background: var(--glass-line); }
 .jstrip .jtrack { position: absolute; left: 10px; right: 10px; top: 0; height: 28px; }
 .jstrip .jdot { position: absolute; top: 6px; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; border: 0; padding: 0; background: var(--c, #d7d7e0); cursor: pointer; opacity: .75; box-shadow: 0 0 0 3px #05050a; transition: transform .2s ease; }
 .jstrip .jdot:hover, .jstrip .jdot:focus-visible { opacity: 1; }
 .jstrip .jdot.on { opacity: 1; transform: scale(1.6); box-shadow: 0 0 0 3px #05050a, 0 0 0 5px #eeedf4; }
-.jstrip .jend { position: absolute; top: 30px; font-family: var(--font-mono); font-size: 11px; color: var(--faint); }
+.jstrip .jnum { position: absolute; top: 32px; transform: translateX(-50%); font-family: var(--font-mono); font-size: 11px; color: var(--faint); pointer-events: none; }
+.jstrip .jnum.has { color: var(--fg); font-weight: 700; }
+.jstrip .jnum.on { color: var(--accent); }
+@media (max-width: 640px) { .jstrip .jnum.alt { display: none; } }
 @media (prefers-reduced-motion: reduce) { .jstrip .jdot { transition: none; } }
 .fp tbody tr > th:first-child { box-shadow: inset 4px 0 0 var(--c); }
 .fp thead th + th::before { content: "\2192"; margin-right: 8px; color: var(--faint); }
@@ -244,6 +264,35 @@ a:focus-visible, button:focus-visible, .gallery:focus-visible, .code:focus-visib
 .bomtotal { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; margin-top: 16px; padding: 12px 16px; border: 1px solid var(--glass-line); border-radius: 10px; background: rgba(0,0,0,.25); }
 .bomtotal .k { font-family: var(--font-mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--faint); }
 .bomtotal .v { font-family: var(--font-display); font-size: 28px; font-weight: 700; color: var(--accent); }
+.vee { margin-top: 18px; }
+.vee .vhead { display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--faint); margin-bottom: 10px; }
+.vee .vrow { display: flex; justify-content: space-between; align-items: stretch; margin-top: 10px; padding: 0 calc(var(--d) * 4%); }
+.vee .vc { display: block; box-sizing: border-box; flex: 0 0 40%; width: 40%; height: 104px; overflow: hidden; min-width: 0; padding: 12px 14px; border: 1px solid var(--glass-line); border-radius: 10px; background: var(--glass); color: var(--fg); text-decoration: none; }
+.vee .vc.vl { border-top: 2px solid var(--accent); }
+.vee .vc.vr { border-top: 2px dashed var(--accent); }
+.vee .vc:hover, .vee .vc:focus-visible { background: rgba(255,255,255,.1); outline: none; border-color: var(--accent); }
+.vee .vc b { display: block; font-family: var(--font-mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); font-weight: 500; margin-bottom: 4px; }
+.vee .vc span { display: block; font-size: 14px; line-height: 1.45; color: var(--muted); }
+.vee .vlink { flex: 1 1 0; align-self: center; margin: 0 6px; border-top: 1.5px dashed var(--glass-line); min-width: 0; }
+.vee .vrow.vbase { justify-content: center; }
+.vee .vrow.vbase .vc { border-top: 2px solid var(--accent); }
+@media (max-width: 640px) {
+  .vee .vrow { padding: 0 calc(var(--d) * 2%); }
+  .vee .vc { flex: 0 0 45%; width: 45%; height: 176px; padding: 10px 10px; }
+  .vee .vc span { font-size: 12.5px; }
+  .vee .vlink { margin: 0 4px; }
+}
+.rail.peeker { position: fixed; top: 96px; bottom: auto; width: 190px; max-height: none; overflow: visible; z-index: 15; padding-right: 0; }
+.rail.peeker[hidden] { display: none; }
+.rail.peeker li.dim { opacity: .4; }
+.rail.peeker li.dim:hover { opacity: 1; }
+.rail.peeker a:hover, .rail.peeker a:focus-visible { color: var(--fg); }
+.has-peek .rail.phase-rail { top: 160px; max-height: calc(100vh - 190px); }
+.introgrid > .rail { grid-column: 1; grid-row: 1; }
+.introgrid > .content { grid-column: 2; grid-row: 1; }
+.rail.peeker:not(.low) .rt { display: none; }
+.rail.peeker.low { top: auto; bottom: 24px; }
+.has-peek-low .rail:not(.phase-rail):not(.peeker) { max-height: calc(100vh - 230px); }
 .bomtotal .n { font-size: 13px; color: var(--muted); }
 .pager .pedge.pedge-l { right: auto; left: 8px; }
 @media (max-width: 700px) { .pager .pedge { width: 44px; height: 80px; font-size: 28px; right: 2px; } .pager .pedge.pedge-l { right: auto; left: 2px; } }
@@ -431,7 +480,7 @@ footer { margin-top: 80px; padding-block: 24px 48px; border-top: 1px solid var(-
 .entries { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
 .entries .empty { color: var(--faint); border: 1px dashed var(--glass-line); border-radius: 10px; padding: 16px 18px; }
 .entries .entry { border: 1px solid var(--glass-line); border-radius: 10px; background: var(--glass); padding: 16px 18px; }
-.entries .entry time { font-family: var(--font-mono); font-size: 12px; color: var(--accent); letter-spacing: .08em; text-transform: uppercase; }
+.entries .entry time { font-family: var(--font-mono); font-size: 15px; font-weight: 700; color: var(--accent); letter-spacing: .08em; text-transform: uppercase; }
 .entries .entry.has-img { display: grid; grid-template-columns: minmax(0, 1fr) minmax(220px, 40%); gap: 20px 24px; align-items: start; }
 .entries .entry .ef { margin: 0; }
 .entries .entry .ef video { width: 100%; height: auto; display: block; border: 1px solid var(--glass-line); border-radius: 8px; background: #000; }
@@ -495,7 +544,7 @@ img.zoomable { cursor: zoom-in; }
 
       <div class="cards" role="list">
         <a class="card c-plant" role="listitem" href="#plant">
-          <div class="cover pair"><figure><div class="ph"><img class="fit" src="plant-concept.png" alt="Initial hand sketch of the plant wall: a tank on top, stacked planter rows with lights and a pump down one side"></div></figure><figure><div class="ph"><img class="fill" src="cover-plant-latest3.jpg" alt="Latest: the HMI enclosure wired to a capacitive moisture sensor in a dry plant pot, with the readings on its LCD"></div></figure></div>
+          <div class="cover pair"><figure><div class="ph"><img class="fit" src="plant-concept.png" alt="Initial hand sketch of the plant wall: a tank on top, stacked planter rows with lights and a pump down one side"></div></figure><figure><div class="ph"><img class="fill" src="journal-1128-table.jpg" alt="Latest: the components spread out on a table over the layout board: the pot of soil with sensor harnesses, the HMI enclosure, the boards on a cardboard mat, a multimeter, tools, wire spools and the flow sensors"></div></figure></div>
           <div class="body">
             <div class="num"><span>Project 01</span><span class="pill">Phase: Execution</span></div>
             <h3>Autonomous Plant Wall</h3>
@@ -538,6 +587,7 @@ img.zoomable { cursor: zoom-in; }
           <div class="rt">Intro</div>
           <ol>
             <li data-irail="c0-summary"><a href="#c0-summary">Summary</a></li>
+            <li data-irail="c0-vee"><a href="#c0-vee">How it comes together</a></li>
             <li data-irail="c0-links"><a href="#c0-links">Links</a></li>
             <li data-irail="c0-latest"><a href="#c0-latest">Slideshow of Updates</a></li>
             <li data-irail="c0-learn"><a href="#c0-learn">Learning Path</a></li>
@@ -547,16 +597,42 @@ img.zoomable { cursor: zoom-in; }
         <div class="content">
       <div class="latest" id="c0-summary">
         <div class="label">Summary</div>
-        <p>From a hand sketch of a tank, stacked planter rows and valves to a working HMI: the build moved from an Arduino to an STM32 programmed in Rust, with an LCD and analog stick menu, a control loop plan, a 3D printed HMI enclosure through three versions, a KiCad schematic, a hand soldered HMI PCB and a wiring harness. Capacitive moisture sensors replaced the first ones, a calibration menu was added, and the HMI enclosure was closed up and considered complete for the prove out section. The full schematic for the project was drawn in KiCad. The <a href="#j-2026-11-02">journal</a> has each step.</p>
+        <p>An autonomous plant wall that looks after itself: you choose how much water and light the plants get, and it handles the rest. An STM32 programmed in Rust reads the soil moisture sensors, runs a pump and a valve for each plant pod from a 12V supply, measures the water flow, and shows everything on a small handheld HMI with an LCD and an analog stick. The goal is to prove it out in one month (November 2026) with 2 rows of 3 pods, while learning embedded systems from scratch: the hardware, the firmware, the control loops and the process around them. The <a href="#j-2026-11-02">journal</a> has each step.</p>
         <div class="row" style="--n:2; margin-top: 20px">
           <figure class="sk">
             <figcaption><b>Initial sketch.</b> The first concept: a water tank on top, stacked planter rows with lights, and a valve at each layer.</figcaption>
             <img src="plant-concept.png" alt="Initial hand sketch of the plant wall: a tank on top, stacked planter rows with lights and a pump down one side" loading="lazy">
           </figure>
           <figure class="sk">
-            <figcaption><b>Latest.</b> The HMI enclosure wired to a capacitive moisture sensor in a dry plant pot, with the readings on its LCD.</figcaption>
-            <img src="cover-plant-latest3.jpg" alt="Latest: the HMI enclosure wired to a capacitive moisture sensor in a dry plant pot, with the readings on its LCD" loading="lazy">
+            <figcaption><b>Latest.</b> The components spread out on the table on <a href="#j-2026-11-28">11/28</a>: the layout board with the pot of soil and harnesses, the HMI, the boards, the sensors and the tools.</figcaption>
+            <img src="journal-1128-table.jpg" alt="Latest: the components spread out on a table over the layout board: the pot of soil with sensor harnesses, the HMI enclosure, the boards on a cardboard mat, a multimeter, tools, wire spools and the flow sensors." loading="lazy">
           </figure>
+        </div>
+      </div>
+
+      <div class="latest" id="c0-vee">
+        <div class="label">How it comes together</div>
+        <p>Every level of design on the way down has a test of the same level on the way back up, so each requirement is checked at the level it was written. Select a block to open that part of the site.</p>
+        <div class="vee">
+          <div class="vhead"><span>Design &darr;</span><span>Test &uarr;</span></div>
+          <div class="vrow" style="--d:0">
+            <a class="vc vl" href="#c0-regs"><b>System requirements</b><span>What the wall must do: few user inputs, safe on power loss, 2 rows with 3 pods.</span></a>
+            <i class="vlink" aria-hidden="true"></i>
+            <a class="vc vr" href="#c0-mc"><b>System test</b><span>The complete wall run against those requirements.</span></a>
+          </div>
+          <div class="vrow" style="--d:1">
+            <a class="vc vl" href="#c0-regs"><b>Subsystem requirements</b><span>Mechanical, electrical and software requirements.</span></a>
+            <i class="vlink" aria-hidden="true"></i>
+            <a class="vc vr" href="#c0-journal"><b>Integration</b><span>Boards, harness, HMI and water loop working together.</span></a>
+          </div>
+          <div class="vrow" style="--d:2">
+            <a class="vc vl" href="#c0-bom"><b>Component design</b><span>Parts chosen to meet them: pump, valves, sensors, HMI, firmware modules.</span></a>
+            <i class="vlink" aria-hidden="true"></i>
+            <a class="vc vr" href="#c0-journal"><b>Component tests</b><span>Each part checked alone: sensor calibration, drive circuits, unit tests.</span></a>
+          </div>
+          <div class="vrow vbase" style="--d:3">
+            <a class="vc" href="#c0-abom"><b>Build</b><span>Order, print, solder and code, tracked in the aBOM and the journal.</span></a>
+          </div>
         </div>
       </div>
 
@@ -590,8 +666,24 @@ img.zoomable { cursor: zoom-in; }
             <figure class="lslide"><figcaption><b><a href="#j-2026-11-21">11/21/2026.</a></b> Full project electrical schematic, V1</figcaption><div class="lmedia"><img src="journal-1121-full-schematic.png" width="1683" height="1185" alt="KiCad schematic of the entire plant wall project, V1: six plant pod blocks (R1P1 to R2P3) each with a grow light and valve driven through MOSFETs, the HMI, the STM32 Nucleo F446, the soil moisture sensor inputs, the power supply and the water reservoir with the pump and level sensor." loading="lazy"></div></figure>
             <figure class="lslide"><figcaption><b><a href="#j-2026-11-22">11/22/2026.</a></b> Building the main board protoboards that house the STM32</figcaption><div class="lmedia"><img src="journal-1122-protoboards-2.gif" width="540" height="720" alt="Building the main board protoboards for the STM32: headers soldered on, the Nucleo seated on top, and the HMI harness wired to the boards." loading="lazy"></div></figure>
             <figure class="lslide"><figcaption><b><a href="#j-2026-11-22">11/22/2026.</a></b> The desk during the main board protoboard build, with the HMI, wiring harness and protoboards on the mat</figcaption><div class="lmedia"><img src="journal-1122-desk.jpg" width="1274" height="959" alt="Overhead view of the desk during the build: the HMI enclosure and wiring harness, the two main board protoboards, a soldering iron, wire spools, crimpers and parts bins." loading="lazy"></div></figure>
+            <figure class="lslide"><figcaption><b><a href="#j-2026-11-23">11/23/2026.</a></b> Sensor harnesses with uniform connectors, wired to the main board, next to the HMI</figcaption><div class="lmedia"><img src="journal-1123-harness.jpg" width="1274" height="959" alt="The STM32 Nucleo seated on the main board protoboard, with the HMI enclosure and the uniform sensor harnesses and connectors laid out on the desk." loading="lazy"></div></figure>
+            <figure class="lslide"><figcaption><b><a href="#j-2026-11-23">11/23/2026.</a></b> All the sensors tested in a pot of soil</figcaption><div class="lmedia"><img src="journal-1123-soil-test.jpg" width="1274" height="959" alt="Six soil humidity sensors on their harnesses pushed into a pot of soil, with the HMI and the Nucleo behind it." loading="lazy"></div></figure>
+            <figure class="lslide"><figcaption><b><a href="#j-2026-11-23">11/23/2026.</a></b> The HMI showing a low water refill message</figcaption><div class="lmedia"><video controls muted playsinline preload="none" poster="journal-1123-hmi-poster.jpg" width="720" height="1280" aria-label="The HMI enclosure with the analog stick being pressed, and the LCD showing LOW WATER REFILL."><source src="journal-1123-hmi.mp4" type="video/mp4"></video></div></figure>
+            <figure class="lslide"><figcaption><b><a href="#j-2026-11-24">11/24/2026.</a></b> The bench: sensor pot, HMI, main board protoboards and the MOSFET board in progress</figcaption><div class="lmedia"><img src="journal-1124-bench.jpg" width="1274" height="959" alt="Overhead view of the bench: the pot of soil with the sensor harnesses, the HMI enclosure, two main board protoboards on a cardboard mat, a soldering iron, pliers and a cordless drill." loading="lazy"></div></figure>
+            <figure class="lslide"><figcaption><b><a href="#j-2026-11-24">11/24/2026.</a></b> The main board protoboard with the Nucleo, and the harness leaving it</figcaption><div class="lmedia"><img src="journal-1124-main-pcb.jpg" width="1274" height="959" alt="Close view of the STM32 Nucleo on the main board protoboard, with wires and resistors soldered across it and the harness leaving to the right." loading="lazy"></div></figure>
+            <figure class="lslide"><figcaption><b><a href="#j-2026-11-24">11/24/2026.</a></b> The MOSFET protoboard for the LEDs and valves, in progress</figcaption><div class="lmedia"><img src="journal-1124-mosfet-pcb.jpg" width="722" height="959" alt="The MOSFET protoboard in progress: eight power MOSFETs in a row with resistors soldered underneath and yellow wires leading away." loading="lazy"></div></figure>
+            <figure class="lslide"><figcaption><b><a href="#j-2026-11-24">11/24/2026.</a></b> System check on the HMI with the pump in hand. The pump was not working</figcaption><div class="lmedia"><video controls muted playsinline preload="none" poster="journal-1124-pump-poster.jpg" width="720" height="406" aria-label="The HMI enclosure showing the system check on its LCD while the pump is held in the other hand."><source src="journal-1124-pump.mp4" type="video/mp4"></video></div></figure>
+            <figure class="lslide"><figcaption><b><a href="#j-2026-11-25">11/25/2026.</a></b> The layout board with the harness for 2 rows of 3 pods taped down</figcaption><div class="lmedia"><img src="journal-1125-layout.jpg" width="722" height="959" alt="A white board on the floor with the plant wall layout drawn in marker: two rows of three pods, the water level sensor and flow positions, and the wiring harness taped down along each row." loading="lazy"></div></figure>
+            <figure class="lslide"><figcaption><b><a href="#j-2026-11-25">11/25/2026.</a></b> Six valves with uniform harness connectors for easy replacement</figcaption><div class="lmedia"><img src="journal-1125-valves.jpg" width="1274" height="959" alt="Six solenoid valves laid out on the desk, each with a red and blue crimped lead going into a black harness with a uniform white connector." loading="lazy"></div></figure>
+            <figure class="lslide"><figcaption><b><a href="#j-2026-11-25">11/25/2026.</a></b> The finished MOSFET board for the valves and LEDs</figcaption><div class="lmedia"><img src="journal-1125-mosfet-pcb.jpg" width="722" height="959" alt="The finished MOSFET protoboard with twelve MOSFETs, two harness leads with white connectors, and many long colored wires hanging off it." loading="lazy"></div></figure>
+            <figure class="lslide"><figcaption><b><a href="#j-2026-11-25">11/25/2026.</a></b> All the components installed together for testing</figcaption><div class="lmedia"><img src="journal-1125-test-setup.jpg" width="722" height="959" alt="The whole system laid out for testing on a table: the board with the pot of soil, valves and HMI, the main board, the MOSFET board and an adjustable power supply reading 12 volts." loading="lazy"></div></figure>
+            <figure class="lslide"><figcaption><b><a href="#j-2026-11-28">11/28/2026.</a></b> HMI manual mode: switching the pump and valves on command (sound is off by default)</figcaption><div class="lmedia"><video controls muted playsinline preload="none" poster="journal-1128-manual-mode-poster.jpg" width="720" height="1280" aria-label="The HMI in manual mode, with PUMP and VLV R1P1 listed on the LCD, held in front of the valves on the layout board."><source src="journal-1128-manual-mode.mp4" type="video/mp4"></video></div></figure>
+            <figure class="lslide"><figcaption><b><a href="#j-2026-11-28">11/28/2026.</a></b> The MOSFET board after the valve and LED wiring was fixed</figcaption><div class="lmedia"><img src="journal-1128-mosfet-pcb.jpg" width="722" height="959" alt="Close view of the MOSFET protoboard with the rewired valve and LED outputs, wires taped in color-coded bundles." loading="lazy"></div></figure>
+            <figure class="lslide"><figcaption><b><a href="#j-2026-11-28">11/28/2026.</a></b> The main board protoboards, with the water reservoir connection labelled</figcaption><div class="lmedia"><img src="journal-1128-boards.jpg" width="1274" height="959" alt="The three main protoboards wired together with many colored wires, a label reading WATER RESERVOIR, and a power board with screw terminals in front." loading="lazy"></div></figure>
+            <figure class="lslide"><figcaption><b><a href="#j-2026-11-28">11/28/2026.</a></b> The STM32 Nucleo removed from the boards after it heated up with no output</figcaption><div class="lmedia"><img src="journal-1128-nucleo.jpg" width="722" height="959" alt="The STM32 Nucleo board removed from the protoboards and powered over USB." loading="lazy"></div></figure>
+            <figure class="lslide"><figcaption><b><a href="#j-2026-11-28">11/28/2026.</a></b> The components spread out on the table: layout board, pot of soil, HMI, boards, sensors and tools</figcaption><div class="lmedia"><img src="journal-1128-table.jpg" width="722" height="959" alt="The components spread out on a table over the layout board: the pot of soil with sensor harnesses, the HMI enclosure, the boards on a cardboard mat, a multimeter, tools, wire spools and the flow sensors." loading="lazy"></div></figure>
           </div>
-          <div class="lbar"><button type="button" class="lprev" aria-label="Previous slide">&larr;</button><span class="lcount">1 / 17</span><button type="button" class="lnext" aria-label="Next slide">&rarr;</button></div>
+          <div class="lbar"><button type="button" class="lprev" aria-label="Previous slide">&larr;</button><span class="lcount">1 / 33</span><button type="button" class="lnext" aria-label="Next slide">&rarr;</button></div>
         </div>
       </div>
 
@@ -599,9 +691,11 @@ img.zoomable { cursor: zoom-in; }
         <div class="label">Learning Path</div>
         <p>Each dot is a journal day where I learned or built something new. One color is one discipline, here and in the journal. Select a dot to open that day.</p>
         <div class="lscroll">
-          <div class="lgrid" data-from="2" data-to="22">
+          <div class="lgrid" data-from="2" data-to="28">
             <div class="ll d-sw" style="grid-row:2">Software<br>Rust and C</div>
-            <div class="lline d-sw" style="grid-row:2;grid-column:3/23"></div>
+            <div class="lline d-sw" style="grid-row:2;grid-column:3/29"></div>
+            <div class="lline lon d-sw" style="grid-row:2;grid-column:9/29"></div>
+            <span class="lon-lab d-sw" style="grid-row:2;grid-column:24/28">Control loop and logic: ongoing</span>
             <a class="ln d-sw" style="grid-row:2;grid-column:3" href="#j-2026-11-03"><i></i><span>Arduino and C</span></a>
             <a class="ln d-sw" style="grid-row:2;grid-column:7" href="#j-2026-11-07"><i></i><span>Switch to Rust</span></a>
             <a class="ln d-sw" style="grid-row:2;grid-column:8" href="#j-2026-11-08"><i></i><span>Rust: analog and LCD</span></a>
@@ -609,17 +703,20 @@ img.zoomable { cursor: zoom-in; }
             <a class="ln d-sw" style="grid-row:2;grid-column:17" href="#j-2026-11-17"><i></i><span>Settings menu</span></a>
             <a class="ln d-sw" style="grid-row:2;grid-column:19" href="#j-2026-11-19"><i></i><span>Calibration logic</span></a>
             <a class="ln d-sw" style="grid-row:2;grid-column:22" href="#j-2026-11-22"><i></i><span>Unit tests</span></a>
+            <a class="ln d-sw" style="grid-row:2;grid-column:23" href="#j-2026-11-23"><i></i><span>Calibration menu</span></a>
+            <a class="ln d-sw" style="grid-row:2;grid-column:24" href="#j-2026-11-24"><i></i><span>System check</span></a>
+            <a class="ln d-sw" style="grid-row:2;grid-column:28" href="#j-2026-11-28"><i></i><span>HMI menus and manual mode</span></a>
 
             <div class="ll d-ctl" style="grid-row:3">Embedded and controls<br>STM32</div>
-            <div class="lline d-ctl" style="grid-row:3;grid-column:4/13"></div>
+            <div class="lline d-ctl" style="grid-row:3;grid-column:4/11"></div>
             <a class="ln d-ctl" style="grid-row:3;grid-column:4" href="#j-2026-11-04"><i></i><span>STM32 and GPIO</span></a>
             <a class="ln d-ctl" style="grid-row:3;grid-column:5" href="#j-2026-11-05"><i></i><span>First STM32 program</span></a>
-            <a class="ln d-ctl" style="grid-row:3;grid-column:9" href="#j-2026-11-09"><i></i><span>Control loop start</span></a>
+            <a class="ln d-sw" style="grid-row:2;grid-column:9" href="#j-2026-11-09"><i></i><span>Control loop start</span></a>
             <a class="ln d-ctl" style="grid-row:3;grid-column:10" href="#j-2026-11-10"><i></i><span>Data logging</span></a>
-            <a class="ln d-ctl" style="grid-row:3;grid-column:12" href="#j-2026-11-12"><i></i><span>Control loop logic</span></a>
+            <a class="ln d-sw" style="grid-row:2;grid-column:12" href="#j-2026-11-12"><i></i><span>Control loop logic</span></a>
 
             <div class="ll d-el" style="grid-row:4">Electrical and PCB<br>KiCad</div>
-            <div class="lline d-el" style="grid-row:4;grid-column:3/23"></div>
+            <div class="lline d-el" style="grid-row:4;grid-column:3/29"></div>
             <a class="ln d-el" style="grid-row:4;grid-column:3" href="#j-2026-11-03"><i></i><span>TinkerCAD sim</span></a>
             <a class="ln d-el" style="grid-row:4;grid-column:16" href="#j-2026-11-16"><i></i><span>MOSFET circuits</span></a>
             <a class="ln d-el" style="grid-row:4;grid-column:17" href="#j-2026-11-17"><i></i><span>Learning KiCad</span></a>
@@ -628,6 +725,10 @@ img.zoomable { cursor: zoom-in; }
             <a class="ln d-el" style="grid-row:4;grid-column:20" href="#j-2026-11-20"><i></i><span>Wiring harness</span></a>
             <a class="ln d-el" style="grid-row:4;grid-column:21" href="#j-2026-11-21"><i></i><span>Full schematic</span></a>
             <a class="ln d-el" style="grid-row:4;grid-column:22" href="#j-2026-11-22"><i></i><span>Main board protoboard</span></a>
+            <a class="ln d-el" style="grid-row:4;grid-column:23" href="#j-2026-11-23"><i></i><span>Sensor harnesses</span></a>
+            <a class="ln d-el" style="grid-row:4;grid-column:24" href="#j-2026-11-24"><i></i><span>Reservoir harness</span></a>
+            <a class="ln d-el" style="grid-row:4;grid-column:25" href="#j-2026-11-25"><i></i><span>MOSFET PCB and harnesses</span></a>
+            <a class="ln d-el" style="grid-row:4;grid-column:28" href="#j-2026-11-28"><i></i><span>Debugging a short</span></a>
 
             <div class="ll d-me" style="grid-row:5">Mechanical<br>CAD and 3D printing</div>
             <div class="lline d-me" style="grid-row:5;grid-column:2/20"></div>
@@ -637,6 +738,7 @@ img.zoomable { cursor: zoom-in; }
             <a class="ln d-me" style="grid-row:5;grid-column:15" href="#j-2026-11-15"><i></i><span>V2</span></a>
             <a class="ln d-me" style="grid-row:5;grid-column:16" href="#j-2026-11-16"><i></i><span>V3</span></a>
             <a class="ln d-me" style="grid-row:5;grid-column:17" href="#j-2026-11-17"><i></i><span>V4</span></a>
+            <a class="ln d-me" style="grid-row:5;grid-column:18" href="#j-2026-11-18"><i></i><span>V5</span></a>
             <a class="ln d-me" style="grid-row:5;grid-column:19" href="#j-2026-11-19"><i></i><span>Enclosure sealed</span></a>
 
             <div class="ll d-tl" style="grid-row:6">Linux and tools</div>
@@ -647,8 +749,8 @@ img.zoomable { cursor: zoom-in; }
         <div class="label" style="margin-top: 22px">Skills</div>
         <div class="lchips">
           <span class="dtag d-sw">Rust syntax</span><span class="dtag d-sw">C</span>
-          <span class="dtag d-ctl">STM32</span><span class="dtag d-ctl">Control loops</span>
-          <span class="dtag d-el">KiCad</span><span class="dtag d-el">PCB design</span><span class="dtag d-el">Hand soldering</span>
+          <span class="dtag d-ctl">STM32</span><span class="dtag d-sw">Control loops</span>
+          <span class="dtag d-el">KiCad</span><span class="dtag d-el">PCB design</span><span class="dtag d-el">Hand soldering</span><span class="dtag d-el">Wire harnesses</span><span class="dtag d-el">Hardware debugging</span>
           <span class="dtag d-me">CAD</span><span class="dtag d-me">3D printing</span>
           <span class="dtag d-tl">Linux install</span><span class="dtag d-tl">Terminal</span><span class="dtag d-tl">GitHub</span><span class="dtag d-tl">Claude</span><span class="dtag d-tl">Integrations</span>
         </div>
@@ -670,6 +772,8 @@ img.zoomable { cursor: zoom-in; }
               <tr class="main d-sw"><th scope="row">The STM32 has 512k of flash, and the plant settings need to be saved.</th><td>Space has to be kept back for the saved settings.</td><td>Program space reduced to 384k, and the flash is used to save the plant settings.<span class="src"><a href="#j-2026-11-11">11/11</a></span></td></tr>
               <tr class="main d-sw"><th scope="row">New hardware and a new language at the same time.</th><td>Separating the project inputs, simulating in the meantime, and starting with C makes it easier to learn and troubleshoot.</td><td>Hardware built and verified first with an Arduino, C and TinkerCAD, then moved to the STM32 and Rust.<span class="src"><a href="#j-2026-11-03">11/03</a> · <a href="#j-2026-11-07">11/07</a></span></td></tr>
               <tr class="main d-ctl"><th scope="row">Water amount against soil moisture is unknown, and probably not linear.</th><td>A flow meter lets me compare the actual water out against the calculated amount.</td><td>Use a curve parameter and tune it from the measured data.<span class="src"><a href="#c0-tune">Tuning and modeling</a></span></td></tr>
+              <tr class="main d-el"><th scope="row">Sensors, LEDs and valves need to be easy to replace.</th><td>Uniform connectors let any one of them be swapped without rewiring.</td><td>Uniform sensor, LED and valve harnesses and connectors.<span class="src"><a href="#j-2026-11-23">11/23</a> · <a href="#j-2026-11-25">11/25</a></span></td></tr>
+              <tr class="main d-el"><th scope="row">The STM32F411 black pill has fewer pins than the Nucleo.</th><td>It is cheaper and ships faster (Nov 30th), but the GPIO and the main board PCB have to be redone for the new pin locations.</td><td>Ordered 2 black pills, redo the GPIO and the PCB, and build the mechanical in the meantime.<span class="src"><a href="#j-2026-11-28">11/28</a></span></td></tr>
             </tbody>
           </table>
         </div>
@@ -678,6 +782,9 @@ img.zoomable { cursor: zoom-in; }
           <table class="bomtable fp">
             <thead><tr><th>Issue Faced</th><th>Corrective Action</th><th>Lessons Learned</th></tr></thead>
             <tbody>
+              <tr class="main d-el"><th scope="row">The STM32 stopped working: it was heating up with no output, the 3.3V output measured 1.5V, and 3.3V to GND measured 17 ohms, which is a hard short (<a href="#j-2026-11-28">11/28</a>)</th><td>Ordered 2 STM32F411 black pills, which are cheaper and ship faster (Nov 30th). The GPIO has to be redone for the fewer pins, and the PCB has to be redone for the new pin locations. The mechanical can be built in the meantime.</td><td>The cause of the short is unknown, so diagnose the wiring before plugging a board back in.</td></tr>
+              <tr class="main d-el"><th scope="row">After the first full install, 3 of 6 valves worked, 0 of 6 LEDs worked and the pump did not run, even after a solder fix (<a href="#j-2026-11-24">11/24</a>, <a href="#j-2026-11-25">11/25</a>)</th><td>Fixed the pump wiring, all of the valve wiring and 4 of the 6 LED wiring (<a href="#j-2026-11-28">11/28</a>). Added a manual mode to the HMI that shows all live inputs and turns each output on on command.</td><td>Color coding the pod locations on the wiring helped tremendously.</td></tr>
+              <tr class="main d-sw"><th scope="row">The plant present logic needed a fix (<a href="#j-2026-11-23">11/23</a>)</th><td>Fixed it, then tested all the sensors in a pot of soil and added a calibration menu, tested in a dry and a wet pot.</td><td>Calibration is only needed with new or moved sensors.</td></tr>
               <tr class="main d-sw"><th scope="row">Analog stick drift (<a href="#j-2026-11-19">11/19</a>)</th><td>Added to the relearn menu: it measures the static offsets and saves them. The cause turned out to be a wiring issue, so the HMI PCB was rewired to add a 3.3V wire and a 9th pin was added to the HMI harness. The analog now works predictably and consistently (<a href="#j-2026-11-22">11/22</a>).</td><td>The offset logic is still useful, so keep it in the firmware.</td></tr>
               <tr class="main d-el"><th scope="row">The first soldered HMI PCB failed on test: power issues, 2 broken pins, 2 bad solder joints and a burned out LED (<a href="#j-2026-11-19">11/19</a>)</th><td>Fixed the pins and solder joints, and added a connector for the LED.</td><td>Use connectors for the parts that are likely to be replaced. It was the first hand soldered proto-board, so check joints before testing.</td></tr>
               <tr class="main d-me"><th scope="row">The analog stick was sticking and contacting the case (<a href="#j-2026-11-18">11/18</a>, <a href="#j-2026-11-19">11/19</a>)</th><td>Dropped it 1 mm, offset the center and changed the mount points to reduce contact. The HMI enclosure went through V2 and V3 prints with test fits.</td><td>Test fit the moving parts in printed versions early.</td></tr>
@@ -1059,25 +1166,12 @@ img.zoomable { cursor: zoom-in; }
           <article class="chapter" id="c0-exec" data-chapter>
             <span class="eyebrow">Phase 3</span>
             <h3>Execution</h3>
-            <p class="lead">The build itself: requirements and a dated journal.</p>
+            <p class="lead">The build itself: the aBOM and a dated journal.</p>
             <script>(function(){var a=document.getElementById('c0-abom'),s=document.currentScript;if(a&&s&&s.parentNode)s.parentNode.insertBefore(a,s);})();</script>
             <section class="part" id="c0-regs">
 <h4>Requirements</h4>
 <h5 class="rh">System: Plant Wall</h5><div class="label">Main Plant Wall System Requirements</div><ul class="list"><li class="rq"><span class="id">rSys1</span><div>Limited user inputs needed<ul class="list" style="margin-top:8px"><li>Plant the plant in the Plant Pod, connect the hygrometer wire</li><li>Plant Pod simple to move from one Plant Row to another</li><li>Select how much water, and, light(TBD), feed time</li><li>Fill the water reservoir when LED flashes for it</li><li>Empty the drip tray if needed</li></ul></div></li><li class="rq"><span class="id">rSys2</span><div>Safety: if the power goes out, water doesn’t flow</div></li><li class="rq"><span class="id">rSys3</span><div>Prove out with 2 rows, 3 plant pods</div></li></ul><div class="label">Future Requirements:</div><ul class="list"><li class="rq"><span class="id">rSys4</span><div>Visual: I want it to physically look good</div></li><li class="rq"><span class="id">rSys5</span><div>Lights per pod with proper control loops and light guiding</div></li><li class="rq"><span class="id">rSys6</span><div>5 plants per row</div></li><li class="rq"><span class="id">rSys7</span><div>Water tank to feed for minimum of 1 week with full fill</div></li></ul><h5 class="rh">Sub-System: Mechanical</h5><div class="label">Main Mechanical Subsystem Requirements:</div><ul class="list"><li class="rq"><span class="id">rMech1</span><div>Use of common hardware for ease of repair</div></li><li class="rq"><span class="id">rMech2</span><div>Valves to be normally closed to limit power draw, or allow water though when power loss</div></li><li class="rq"><span class="id">rMech3</span><div>Easy refill option</div></li><li class="rq"><span class="id">rMech4</span><div>Pod install/uninstall to be quick and easy</div></li></ul><div class="label">Future Requirements</div><ul class="list"><li class="rq"><span class="id">rMech5</span><div>Adjustable height for the plant row to accommodate different sized plants</div></li><li class="rq"><span class="id">rMech6</span><div>Look good</div></li></ul><h5 class="rh">Sub-System: Electrical</h5><div class="label">Main Electrical Subsystem Requirements:</div><ul class="list"><li class="rq"><span class="id">rElec1</span><div>12V power for valves</div></li><li class="rq"><span class="id">rElec2</span><div>12V power for pump</div></li><li class="rq"><span class="id">rElec3</span><div>3.3-12V power for Hygrometers</div></li><li class="rq"><span class="id">rElec4</span><div>5-24V for flow meter</div></li><li class="rq"><span class="id">rElec5</span><div>HMI<ul class="list" style="margin-top:8px"><li>Clock using 4 digit 7 segment display</li><li>LCD display for user interaction</li><li>D-pad or Analog stick for user control</li><li>2x buttons for user control</li></ul></div></li></ul><div class="label">Future Requirements</div><p class="faintp">None listed yet.</p><h5 class="rh">Sub-System: Software</h5><div class="label">Main Software Subsystem Requirements:</div><ul class="list"><li class="rq"><span class="id">rSw1</span><div>Built in RUST</div></li><li class="rq"><span class="id">rSw2</span><div>Control row lights based on timer for prove out project</div></li><li class="rq"><span class="id">rSw3</span><div>Control loop from Hygrometer:<ul class="list" style="margin-top:8px"><li>Control pump for water flow</li><li>Control valves for individual plant pod control</li><li>Flow rate input for modeling and knowledge of water amount - removes need for valves at every row</li><li>Hygrometer input for soil humidity level</li></ul></div></li><li class="rq"><span class="id">rSw4</span><div>HMI:<ul class="list" style="margin-top:8px"><li>Settings are able to be saved</li><li>Select watering amount</li><li>Select lighting, in time</li><li>Current time shown</li><li>Selectable time of day to water</li></ul></div></li></ul><div class="label">Future Requirements:</div><ul class="list"><li class="rq"><span class="id">rSw5</span><div>Selectable profiles for the type of plant it is</div></li><li class="rq"><span class="id">rSw6</span><div>Control loop for lighting with sensor for lighting amount</div></li></ul>
 </section>
-            <section class="part" id="c0-abom">
-            <h4>aBOM</h4>
-            <p class="lead">As-built bill of materials, filled in as the build comes together. Compare against the eBOM in Planning.</p>
-            <div class="scroll-x" style="margin-top: 16px">
-              <table class="bomtable">
-                <thead><tr><th>Item</th><th>Use</th><th class="n">Cost + tax</th><th class="n">Qty</th><th class="n">Total</th><th>Comment</th></tr></thead>
-                <tbody>
-                  <tr class="main"><td colspan="6" style="padding: 28px 0; color: var(--faint)">No entries yet.</td></tr>
-                </tbody>
-              </table>
-            </div>
-          </section>
-
             <section class="part" id="c0-journal">
               <h4>Journal</h4>
               <p class="lead">Dated notes on how the build is going. Each entry is stamped with its date, and new entries are added at the bottom.</p>
@@ -1101,6 +1195,10 @@ img.zoomable { cursor: zoom-in; }
                 <li class="entry has-img" id="j-2026-11-20"><div class="eb"><time datetime="2026-11-20">11/20/2026</time><h4>Electrical</h4><ul class="list"><li>Electrical schematic for entire project being worked on in KiCad</li><li>Created final wiring harness for the soil moisture sensors</li></ul></div><figure class="ef"><img src="journal-1120-desk.jpg" width="1274" height="959" alt="A desk with two monitors showing code and the KiCad schematic, wire spools, a wiring harness and a multimeter in front, and a person working at the bench in the background." loading="lazy"></figure></li>
                 <li class="entry has-img" id="j-2026-11-21"><div class="eb"><time datetime="2026-11-21">11/21/2026</time><ul class="list" style="margin-top: 10px"><li>Electrical Schematic V1 completed</li><li>Created LED wiring harness</li><li>Control loop logic - Settling on PID (PI) for control using PWM for the motor control though the MOSFET, with intended testing of lower voltages based on the flow rate</li><li>New issue: joystick should be 3.3V not 5V. Protoboard created is only running the 5V, so I'll need to add 3.3 input and fix the soldered connections. Bummer<ul class="list" style="margin-top: 6px"><li>At least there is an open pin in the connector, since I'm using only 8 of the 9. Should be an easy fix</li></ul></li><li>Implemented initial PID control - calculates in the evaluate state, runs the pumps and valves in the Active state</li><li>Implemented states: Standby, Evaluate, Active - PreControl, Active - Flow Active, Slowdown, and Hold</li></ul></div><figure class="ef"><img src="journal-1121-full-schematic.png" width="1683" height="1185" alt="KiCad schematic of the entire plant wall project, V1: six plant pod blocks (R1P1 to R2P3) each with a grow light and valve driven through MOSFETs, the HMI, the STM32 Nucleo F446, the soil moisture sensor inputs, the power supply and the water reservoir with the pump and level sensor." loading="lazy"></figure></li>
                 <li class="entry has-img" id="j-2026-11-22"><div class="eb"><time datetime="2026-11-22">11/22/2026</time><h4>Electrical, Software, Testing</h4><ul class="list"><li>Rewired HMI PCB to add 3.3V wire</li><li>Added 9th pin to HMI harness - analog working predictably and consistently!</li><li>Added 100ohm resistors to the MOSFET circuits for the valves and motors as a precaution (and since I may be running PWM controls for one or the other)</li><li>Added flow rate sensor to diagram w/ pull up resistor</li><li>Started PCB protoboard creation for the main board, housing the STM32.</li><li>Added Claude code to VS Code, learned how to use it on the terminal, and set it to work with my GitHub</li><li>Used Claude to create initial unit tests for the system to run each committed change. Practicing building strong software fundamentals.</li></ul></div><figure class="ef"><img src="journal-1122-protoboards-2.gif" width="540" height="720" alt="Building the main board protoboards for the STM32: headers soldered on, the Nucleo seated on top, and the HMI harness wired to the boards." loading="lazy"><img src="journal-1122-desk.jpg" width="1274" height="959" alt="Overhead view of the desk during the build: the HMI enclosure and wiring harness, the two main board protoboards, a soldering iron, wire spools, crimpers and parts bins." loading="lazy"></figure></li>
+                <li class="entry has-img" id="j-2026-11-23"><div class="eb"><time datetime="2026-11-23">11/23/2026</time><h4>Electrical, Software</h4><ul class="list"><li>Created harness for soil humidity sensor, wired to main PCB, and made uniform sensor harnesses and connectors</li><li>Tested all sensors in a pot of soil</li><li>Fixed plant present logic</li><li>Created and tested the calibration menu for the sensors in a dry and wet pot</li></ul></div><figure class="ef"><img src="journal-1123-harness.jpg" width="1274" height="959" alt="The STM32 Nucleo seated on the main board protoboard, with the HMI enclosure and the uniform sensor harnesses and connectors laid out on the desk." loading="lazy"><img src="journal-1123-soil-test.jpg" width="1274" height="959" alt="Six soil humidity sensors on their harnesses pushed into a pot of soil, with the HMI and the Nucleo behind it." loading="lazy"><video controls muted playsinline preload="metadata" poster="journal-1123-hmi-poster.jpg" width="720" height="1280" aria-label="The HMI enclosure with the analog stick being pressed, and the LCD showing LOW WATER REFILL."><source src="journal-1123-hmi.mp4" type="video/mp4"></video></figure></li>
+                <li class="entry has-img" id="j-2026-11-24"><div class="eb"><time datetime="2026-11-24">11/24/2026</time><h4>Electrical, Software</h4><ul class="list"><li>Created harness for water reservoir - level sensor, pump, water flow.</li><li>Pump not working using system check</li><li>Working on PCB that holds MOSFETs for the LEDs and Valves</li></ul></div><figure class="ef"><img src="journal-1124-bench.jpg" width="1274" height="959" alt="Overhead view of the bench: the pot of soil with the sensor harnesses, the HMI enclosure, two main board protoboards on a cardboard mat, a soldering iron, pliers and a cordless drill." loading="lazy"><img src="journal-1124-main-pcb.jpg" width="1274" height="959" alt="Close view of the STM32 Nucleo on the main board protoboard, with wires and resistors soldered across it and the harness leaving to the right." loading="lazy"><img src="journal-1124-mosfet-pcb.jpg" width="722" height="959" alt="The MOSFET protoboard in progress: eight power MOSFETs in a row with resistors soldered underneath and yellow wires leading away." loading="lazy"><video controls muted playsinline preload="metadata" poster="journal-1124-pump-poster.jpg" width="720" height="406" aria-label="The HMI enclosure showing the system check on its LCD while the pump is held in the other hand."><source src="journal-1124-pump.mp4" type="video/mp4"></video></figure></li>
+                <li class="entry has-img" id="j-2026-11-25"><div class="eb"><time datetime="2026-11-25">11/25/2026</time><h4>Electrical</h4><ul class="list"><li>Finished MOSFET Valve and LED MOSFET PCB</li><li>Created wiring harness for LEDs and Valves, to use uniform LED and Valve outputs for easy replacement</li><li>Installed all components together, testing all<ul class="list" style="margin-top: 6px"><li>3/6 Valves working</li><li>0/6 LEDs working</li><li>Pump not working, solder fixed, still not</li><li>Level sensor OK</li><li>Unable to test flow rate (water not installed)</li></ul></li></ul></div><figure class="ef"><img src="journal-1125-layout.jpg" width="722" height="959" alt="A white board on the floor with the plant wall layout drawn in marker: two rows of three pods, the water level sensor and flow positions, and the wiring harness taped down along each row." loading="lazy"><img src="journal-1125-valves.jpg" width="1274" height="959" alt="Six solenoid valves laid out on the desk, each with a red and blue crimped lead going into a black harness with a uniform white connector." loading="lazy"><img src="journal-1125-mosfet-pcb.jpg" width="722" height="959" alt="The finished MOSFET protoboard with twelve MOSFETs, two harness leads with white connectors, and many long colored wires hanging off it." loading="lazy"><img src="journal-1125-test-setup.jpg" width="722" height="959" alt="The whole system laid out for testing on a table: the board with the pot of soil, valves and HMI, the main board, the MOSFET board and an adjustable power supply reading 12 volts." loading="lazy"></figure></li>
+                <li class="entry has-img" id="j-2026-11-28"><div class="eb"><time datetime="2026-11-28">11/28/2026</time><h4>Electrical, Software</h4><ul class="list"><li>Redid HMI interface, main menu and new submenus:<ul class="list" style="margin-top: 6px"><li>Profile (select water level, light level)</li><li>Relearn (current logic + select pod with new plant, will run logic to calculate flow rate to humidity increase relationship)</li><li>Calibrate (unchanged, set sensors in dry and wet to calibrate low and high point. Only needed with new or moved sensors)</li><li>Time (set clock and watering time)</li><li>Fault (list of all possible faults, and current active ones)</li><li>Manual mode (seeing all live inputs, enabling each output on command)</li></ul></li><li>Fixed pump wiring</li><li>Fixed all valves wiring (color coding of pod location helped tremendously with this)</li><li>Fixed 4/6 LED wiring</li><li>!!!STM32 not working!!!<ul class="list" style="margin-top: 6px"><li>heating up, no output</li><li>3.3V output measuring at 1.5V</li><li>3.3V to GND measuring 17 ohms, hard short expected</li></ul></li><li>What to do:<ul class="list" style="margin-top: 6px"><li>Ordered new STM32F411 black pills (2x of them, cheaper, faster shipping (Nov 30th))</li><li>Short cause unknown, need to diagnose wiring before plugging it back in</li><li>Less pins, need to redo GPIO for it</li><li>PCB won't work due to pin location change, will need to redo</li><li>Can build the mechanical in the meantime</li><li>Will need entire system to be complete for the delivery on the 30th</li></ul></li></ul></div><figure class="ef"><video controls muted playsinline preload="metadata" poster="journal-1128-manual-mode-poster.jpg" width="720" height="1280" aria-label="The HMI in manual mode, with PUMP and VLV R1P1 listed on the LCD, held in front of the valves on the layout board. Has sound, muted by default."><source src="journal-1128-manual-mode.mp4" type="video/mp4"></video><img src="journal-1128-mosfet-pcb.jpg" width="722" height="959" alt="Close view of the MOSFET protoboard with the rewired valve and LED outputs, wires taped in color-coded bundles." loading="lazy"><img src="journal-1128-boards.jpg" width="1274" height="959" alt="The three main protoboards wired together with many colored wires, a label reading WATER RESERVOIR, and a power board with screw terminals in front." loading="lazy"><img src="journal-1128-nucleo.jpg" width="722" height="959" alt="The STM32 Nucleo board removed from the protoboards and powered over USB." loading="lazy"><img src="journal-1128-table.jpg" width="722" height="959" alt="The components spread out on a table over the layout board: the pot of soil with sensor harnesses, the HMI enclosure, the boards on a cardboard mat, a multimeter, tools, wire spools and the flow sensors." loading="lazy"></figure></li>
               </ol>
             </section>
           </article>
@@ -2048,8 +2146,37 @@ for /f "tokens=2 delims=:" %P in ('adb shell pm list packages -3') do adb shell 
       i = (n + slides.length) % slides.length;
       for (var k = 0; k < slides.length; k++) slides[k].classList.toggle('on', k === i);
       count.textContent = (i + 1) + ' / ' + slides.length;
+      if (box._thumbs) box._thumbs();
     }
     function user(n) { done = true; go(n); }
+    /* thumbnail strip over the bottom of the image: scroll sideways and pick any slide */
+    var strip = document.createElement('div');
+    strip.className = 'lthumbs';
+    strip.setAttribute('aria-label', 'Choose a slide');
+    var tbs = [];
+    Array.prototype.forEach.call(slides, function (s, n) {
+      var im = s.querySelector('img'), vd = s.querySelector('video');
+      var src = im ? im.getAttribute('src') : (vd ? vd.getAttribute('poster') : '');
+      if (!src) return;
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'lthumb' + (vd ? ' isvid' : '');
+      var cap = s.querySelector('figcaption');
+      b.setAttribute('aria-label', 'Show slide ' + (n + 1) + (cap ? ': ' + cap.textContent : ''));
+      var t = document.createElement('img');
+      t.src = src; t.alt = ''; t.loading = 'lazy'; t.decoding = 'async';
+      b.appendChild(t);
+      b.addEventListener('click', function () { user(n); });
+      strip.appendChild(b); tbs[n] = b;
+    });
+    var shost = box.querySelector('.lslides');
+    if (shost) shost.appendChild(strip);
+    box._thumbs = function () {
+      tbs.forEach(function (b, n) { if (b) b.classList.toggle('on', n === i); });
+      if (shost) shost.classList.toggle('onvid', !!slides[i].querySelector('video'));
+      var a = tbs[i];
+      if (a && strip.scrollTo) strip.scrollTo({ left: a.offsetLeft - (strip.clientWidth - a.offsetWidth) / 2, behavior: still ? 'auto' : 'smooth' });
+    };
+    box._thumbs();
     box.querySelector('.lprev').addEventListener('click', function () { user(i - 1); });
     box.querySelector('.lnext').addEventListener('click', function () { user(i + 1); });
     box.addEventListener('keydown', function (e) {
@@ -2392,7 +2519,12 @@ for /f "tokens=2 delims=:" %P in ('adb shell pm list packages -3') do adb shell 
     var t0 = times[0], t1 = times[times.length - 1], span = Math.max(1, t1 - t0);
     var strip = document.createElement('div');
     strip.className = 'jstrip';
-    strip.innerHTML = '<div class="jline"></div><div class="jtrack"></div>';
+    var DAY = 86400000;
+    var fmtM = function (t, o) { return new Date(t).toLocaleString('en-US', Object.assign({ timeZone: 'UTC' }, o)); };
+    var monthLbl = fmtM(t0, { month: 'long', year: 'numeric' });
+    if (fmtM(t0, { month: 'numeric', year: 'numeric' }) !== fmtM(t1, { month: 'numeric', year: 'numeric' })) monthLbl = fmtM(t0, { month: 'short', year: 'numeric' }) + ' to ' + fmtM(t1, { month: 'short', year: 'numeric' });
+    var nDays = Math.round((t1 - t0) / DAY) + 1;
+    strip.innerHTML = '<div class="jhead"><b>' + monthLbl + '</b><span>' + ents.length + ' journal entries over ' + nDays + ' days, ' + fmtM(t0, { month: 'short', day: 'numeric' }) + ' to ' + fmtM(t1, { month: 'short', day: 'numeric' }) + '. Select a day to open it.</span></div><div class="jbody"><div class="jline"></div><div class="jtrack"></div></div>';
     var track = strip.querySelector('.jtrack');
     var dots = ents.map(function (en, k) {
       var b = document.createElement('button');
@@ -2406,17 +2538,22 @@ for /f "tokens=2 delims=:" %P in ('adb shell pm list packages -3') do adb shell 
       track.appendChild(b);
       return b;
     });
-    [[0, 'left'], [ents.length - 1, 'right']].forEach(function (x) {
+    var nums = [];
+    for (var dd = 0; dd < nDays; dd++) {
+      var tt = t0 + dd * DAY;
       var e = document.createElement('span');
-      e.className = 'jend'; e.style[x[1]] = '0';
-      var tm = ents[x[0]].querySelector('time');
-      e.textContent = tm ? tm.textContent.replace(/\/\d{4}$/, '') : '';
-      strip.appendChild(e);
-    });
+      e.className = 'jnum' + (times.indexOf(tt) >= 0 ? ' has' : '') + (dd % 2 ? ' alt' : '');
+      e.style.left = (nDays > 1 ? dd / (nDays - 1) * 100 : 0) + '%';
+      e.textContent = String(new Date(tt).getUTCDate());
+      e.setAttribute('aria-hidden', 'true');
+      track.appendChild(e);
+      nums.push([tt, e]);
+    }
     var wrap = pager.querySelector('.pg-wrap');
     pager.insertBefore(strip, wrap);
     var sync = function () {
       for (var k = 0; k < ents.length; k++) dots[k].classList.toggle('on', ents[k].classList.contains('on'));
+      nums.forEach(function (n) { var hit = false; for (var q = 0; q < ents.length; q++) if (times[q] === n[0] && ents[q].classList.contains('on')) hit = true; n[1].classList.toggle('on', hit); });
     };
     if (window.MutationObserver) {
       var mo = new MutationObserver(sync);
@@ -2551,6 +2688,91 @@ for /f "tokens=2 delims=:" %P in ('adb shell pm list packages -3') do adb shell 
   box.innerHTML = '<span class="k">Running total</span><span class="v">' + txt + '</span><span class="n">planned cost + tax, ' + rows + ' rows</span>';
   var wrap = tbl.closest('.scroll-x');
   if (wrap && wrap.parentNode) wrap.parentNode.insertBefore(box, wrap);
+})();
+</script>
+
+<script>
+(function () {
+  /* Plant Wall: the other left panel stays on screen as a tab, so it is always visible and selectable */
+  var introGrid = document.getElementById('c0-intro-top');
+  var init = document.getElementById('c0-init');
+  if (!introGrid || !init) return;
+  var phaseGrid = init.closest('.chapters');
+  if (!phaseGrid) return;
+  var introRail = introGrid.querySelector('.rail'), phaseRail = phaseGrid.querySelector('.rail');
+  if (!introRail || !phaseRail) return;
+  phaseRail.classList.add('phase-rail');
+  function links(rail) {
+    return Array.prototype.map.call(rail.querySelectorAll('ol > li > a:first-child'), function (a) {
+      return { t: a.textContent.trim(), h: a.getAttribute('href') };
+    });
+  }
+  var el = document.createElement('aside');
+  el.className = 'rail peeker'; el.hidden = true;
+  el.innerHTML = '<div class="rt"></div><ol></div></ol>'.replace('</div></ol>', '</ol>');
+  document.body.appendChild(el);
+  var head = el.querySelector('.rt'), ol = el.querySelector('ol');
+  var mode = '';
+  function render(m) {
+    if (m === mode) return;
+    mode = m;
+    var inIntro = m === 'phases'; /* reading the intro: peek the first phases */
+    var all = links(inIntro ? phaseRail : introRail);
+    var pick = inIntro ? all.slice(0, 1) : all.slice(-2);
+    head.textContent = '';
+    var ha = document.createElement('a');
+    ha.href = pick.length ? pick[0].h : '#';
+    ha.textContent = inIntro ? 'Phases' : 'Intro';
+    head.appendChild(ha);
+    el.setAttribute('aria-label', (inIntro ? 'Phases' : 'Intro') + ' navigation');
+    ol.innerHTML = '';
+    pick.forEach(function (x, k) {
+      var li = document.createElement('li');
+      var far = inIntro ? k === pick.length - 1 : k === 0;
+      var a = document.createElement('a');
+      a.href = x.h; a.textContent = x.t;
+      li.appendChild(a);
+      ol.appendChild(li);
+    });
+  }
+  function sync() {
+    var view = introGrid.closest('[data-view]');
+    if (!view || view.hidden) { el.hidden = true; document.body.classList.remove('has-peek'); return; }
+    /* a peek shows only while the real tree it stands in for is off screen, so the two never overlap */
+    var ir = introRail.getBoundingClientRect();
+    var pr2 = phaseRail.getBoundingClientRect();
+    var gr = phaseGrid.getBoundingClientRect();
+    var ig = introGrid.getBoundingClientRect();
+    /* once the intro ends, the Intro tree slides up and stops with only its last item (Roadblocks) showing */
+    var showTop = false;
+    var lastLi = introRail.querySelector('ol > li:last-child');
+    var is = introRail.style;
+    var h = introRail.offsetHeight;
+    if (lastLi && ig.bottom - h < 96 && gr.bottom > 160) {
+      var lt = lastLi.offsetTop, lh = lastLi.offsetHeight;
+      var top = Math.max(ig.bottom - h, 96 - lt);
+      is.position = 'fixed'; is.left = pr2.left + 'px'; is.width = '190px'; is.top = top + 'px';
+      is.clipPath = 'inset(' + Math.max(0, 96 - top) + 'px 0 0 0)';
+      phaseRail.style.top = (96 + lh + 24) + 'px';
+    } else {
+      is.position = ''; is.left = ''; is.width = ''; is.top = ''; is.clipPath = '';
+      phaseRail.style.top = '';
+    }
+    var showLow = !showTop && pr2.top > window.innerHeight - 24 - (el.offsetHeight || 54);
+    document.body.classList.toggle('has-peek', showTop);
+    document.body.classList.toggle('has-peek-low', showLow);
+    if (!showTop && !showLow) { el.hidden = true; return; }
+    render(showTop ? 'intro' : 'phases');
+    el.classList.toggle('low', showLow);
+    el.style.left = (showTop ? phaseRail : introRail).getBoundingClientRect().left + 'px';
+    el.hidden = false;
+  }
+  var tick = false;
+  function onS() { if (tick) return; tick = true; requestAnimationFrame(function () { tick = false; sync(); }); }
+  window.addEventListener('scroll', onS, { passive: true });
+  window.addEventListener('resize', onS);
+  window.addEventListener('hashchange', onS);
+  sync();
 })();
 </script>
 
