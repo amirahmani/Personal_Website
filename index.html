@@ -269,6 +269,11 @@ a:focus-visible, button:focus-visible, .gallery:focus-visible, .code:focus-visib
 .jstrip .jnum.has { color: var(--fg); font-weight: 700; }
 .jstrip .jnum.on { color: var(--accent); }
 .jstrip .jnum.alt { top: 47px; }
+@media (max-width: 640px) {
+  .jstrip .jbs { overflow-x: auto; scrollbar-width: none; margin: 0 -6px; padding: 8px 6px 0; }
+  .jstrip .jbs::-webkit-scrollbar { display: none; }
+  .jstrip .jbs .jbody { min-width: 760px; }
+}
 .jstrip .jthumbs { display: flex; gap: 6px; margin: 8px 0 0; padding: 4px 2px 6px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; }
 .jstrip .jthumbs::-webkit-scrollbar { display: none; }
 .jstrip .jtw { position: relative; }
@@ -429,6 +434,7 @@ footer { margin-top: 80px; padding-block: 24px 48px; border-top: 1px solid var(-
 
 @media (max-width: 960px) {
   .chapters { grid-template-columns: minmax(0, 1fr); }
+  .introgrid > .content { grid-column: 1; }
   .rail { display: none; }
 }
 @media (max-width: 720px) {
@@ -3073,6 +3079,24 @@ for /f "tokens=2 delims=:" %P in ('adb shell pm list packages -3') do adb shell 
     if (e.key === 'Escape') close();
     else if (e.key === 'ArrowLeft') show(cur - 1);
     else if (e.key === 'ArrowRight') show(cur + 1);
+  });
+})();
+</script>
+<script>
+(function () {
+  /* phones: the day strip scrolls sideways so the dates stay readable, and follows the selected day */
+  var bodies = document.querySelectorAll('.jstrip .jbody');
+  Array.prototype.forEach.call(bodies, function (jb) {
+    var w = document.createElement('div'); w.className = 'jbs';
+    jb.parentNode.insertBefore(w, jb); w.appendChild(jb);
+    function follow() {
+      var d = jb.querySelector('.jdot.on'); if (!d || w.scrollWidth <= w.clientWidth) return;
+      var x = d.offsetLeft + jb.querySelector('.jtrack').offsetLeft - w.clientWidth / 2;
+      w.scrollLeft = Math.max(0, x);
+    }
+    new MutationObserver(follow).observe(jb, { subtree: true, attributes: true, attributeFilter: ['class'] });
+    window.addEventListener('resize', follow);
+    follow();
   });
 })();
 </script>
