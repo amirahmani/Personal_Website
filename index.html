@@ -280,15 +280,17 @@ a:focus-visible, button:focus-visible, .gallery:focus-visible, .code:focus-visib
 .dtag { display: inline-flex; align-items: center; gap: 6px; font-family: var(--font-mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--fg); border: 1px solid var(--c); border-radius: 999px; padding: 2px 10px 2px 8px; }
 .dtag::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--c); }
 .lscroll { overflow-x: auto; margin-top: 16px; border: 1px solid var(--glass-line); border-radius: 10px; padding: 14px 10px 8px; background: rgba(0,0,0,.25); scrollbar-width: thin; }
-.lgrid { display: grid; grid-template-columns: 130px repeat(29, 64px); grid-template-rows: 24px repeat(5, 84px); min-width: max-content; }
-.lgrid .lh, .lgrid .ld { font-family: var(--font-mono); font-size: 11px; color: var(--faint); text-align: center; align-self: start; }
-.lgrid .lh { text-align: left; }
-.lgrid .ll { grid-column: 1; align-self: start; font-size: 13px; font-weight: 600; line-height: 1.2; color: var(--c); }
-.lgrid .lline { align-self: start; margin: 6px 32px 0; height: 2px; background: var(--c); opacity: .55; }
-.lgrid .lline.lon { margin-top: 4px; height: 6px; opacity: .9; background: repeating-linear-gradient(90deg, var(--c) 0 12px, transparent 12px 18px); }
-.lgrid .lon-lab { align-self: end; justify-self: end; font-family: var(--font-mono); font-size: 11px; color: var(--c); text-align: right; padding-bottom: 2px; }
-.lgrid .ln { align-self: start; display: flex; flex-direction: column; align-items: center; gap: 6px; text-decoration: none; color: var(--fg); font-size: 11px; line-height: 1.2; text-align: center; padding: 0 2px; position: relative; z-index: 1; }
-.lgrid .ln i { width: 14px; height: 14px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 3px #05050a; }
+.lgrid { display: grid; grid-template-columns: 40px repeat(5, 132px); grid-template-rows: auto repeat(29, 40px); min-width: max-content; }
+.lgrid .lh, .lgrid .ld { font-family: var(--font-mono); font-size: 11px; color: var(--faint); }
+.lgrid .lh { align-self: end; padding-bottom: 10px; }
+.lgrid .ld { align-self: center; text-align: right; padding-right: 10px; }
+.lgrid .ll { grid-row: 1; align-self: end; padding: 0 8px 10px 0; font-size: 13px; font-weight: 600; line-height: 1.2; color: var(--c); }
+.lgrid .lline { justify-self: start; margin: 20px 0 0 13px; width: 2px; background: var(--c); opacity: .55; }
+.lgrid .lline.lon { margin-left: 11px; width: 6px; opacity: .9; background: repeating-linear-gradient(180deg, var(--c) 0 12px, transparent 12px 18px); }
+.lgrid .lon-lab { justify-self: start; align-self: center; margin-left: 118px; writing-mode: vertical-rl; transform: rotate(180deg); font-family: var(--font-mono); font-size: 11px; color: var(--c); }
+.lgrid .ln { position: relative; z-index: 1; justify-self: start; align-self: center; display: block; width: 14px; height: 14px; margin-left: 7px; color: var(--fg); text-decoration: none; }
+.lgrid .ln span { position: absolute; left: 24px; top: 50%; transform: translateY(-50%); width: 98px; font-size: 11px; line-height: 1.15; text-align: left; }
+.lgrid .ln i { display: block; width: 14px; height: 14px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 3px #05050a; }
 .lgrid .ln:hover i, .lgrid .ln:focus-visible i { box-shadow: 0 0 0 3px #05050a, 0 0 0 5px var(--c); }
 .lgrid .ln:hover span { text-decoration: underline; }
 .jstrip { position: relative; margin: 6px 0 12px; padding: 12px 14px 10px; border: 1px solid var(--glass-line); border-radius: 10px; background: rgba(0,0,0,.25); }
@@ -343,10 +345,19 @@ a:focus-visible, button:focus-visible, .gallery:focus-visible, .code:focus-visib
 .rtrack { display: flex; flex-wrap: wrap; gap: 6px 10px; margin-top: 8px; font-family: var(--font-mono); font-size: 11px; color: var(--faint); }
 .rtrack .st { display: inline-flex; gap: 6px; align-items: center; border: 1px solid var(--glass-line); border-radius: 999px; padding: 1px 9px; color: var(--muted); }
 .rtrack .st-ip { border-color: #ffd166; color: #ffd166; }
+.rtrack .st-x { border-color: #ff6b6b; color: #ff6b6b; }
 .rtrack .st-ok { border-color: #92f0c6; color: #92f0c6; }
 .rtrack a { color: inherit; }
 .rtrack .rnote { color: var(--muted); }
 #c0-summary > p + p { margin-top: 10px; }
+
+/* requirement subtasks */
+.list li.ck { padding-left: 26px; }
+.list li.ck::before { display: none; }
+.list li.ck .mk { position: absolute; left: 0; top: 0; font-family: var(--font-mono); font-weight: 700; }
+.list li.ck.ok .mk { color: #92f0c6; }
+.list li.ck.no .mk { color: #ff6b6b; }
+.list li.ck .snote { display: block; margin-top: 3px; font-family: var(--font-mono); font-size: 11px; color: var(--muted); }
 .rtrack .rnote.empty { color: var(--faint); font-style: italic; }
 .rprog { margin: 0 0 20px; padding: 14px 16px; border: 1px solid var(--glass-line); border-radius: 10px; background: rgba(0,0,0,.25); }
 .rprog .rbar { display: flex; height: 10px; border-radius: 999px; overflow: hidden; background: rgba(255,255,255,.08); }
@@ -621,6 +632,243 @@ img.zoomable { cursor: zoom-in; }
 .ph figcaption b { color: var(--fg); font-weight: 600; }
 .row .ph img { aspect-ratio: 16 / 10; object-fit: cover; object-position: var(--pos, 50% 50%); }
 .card .cover.photo img { object-fit: cover; background: none; border: 1px solid rgba(255,255,255,0.28); }
+
+/* early-web personal site theme, after the Apple site of 2000: gray tabs, big light serif titles, hairline borders */
+:root {
+  --fg: #ffffff; --muted: #e4ecff; --faint: #c2d2ff;
+  --glass: rgba(0, 0, 40, .62); --glass-line: #9fb4ff; --bar: #b4b4b4;
+  --font-display: "Times New Roman", Times, "Liberation Serif", serif;
+  --font-body: "Lucida Grande", Verdana, Geneva, Tahoma, "DejaVu Sans", sans-serif;
+  --font-mono: "Courier New", Courier, "Liberation Mono", monospace;
+}
+*, *::before, *::after { border-radius: 0 !important; }
+body { background: #000; font-size: 13.5px; line-height: 1.55; }
+h1, h2, h3 { letter-spacing: -.025em; font-weight: 400; text-wrap: initial; text-shadow: none; }
+.v-home, .v-about { --accent: #66ccff; --glass: rgba(0, 0, 0, .7); }
+.v-plant { --accent: #66ff66; --glass: rgba(0, 48, 20, .68); --glass-line: #9dffa0; }
+.v-razr { --accent: #66ccff; --glass: rgba(0, 0, 60, .62); }
+.v-beamng { --accent: #e0a0ff; --glass: rgba(34, 0, 64, .66); }
+p a:visited, li a:visited, td a:visited, figcaption a:visited { color: #e3a8ff; }
+
+/* top bar: gray tab strip */
+.top { background: linear-gradient(#d9d9d9, #9a9a9a); border-bottom: 3px ridge #e6e6e6; box-shadow: 0 1px 0 #000; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.top .inner { padding: 8px 0 0; align-items: flex-end; gap: 0 20px; }
+.top .who { font-size: 22px; color: #000; letter-spacing: -.02em; padding-bottom: 6px; }
+.top nav { gap: 0 3px; }
+.top nav a { color: #000; text-decoration: none; font-size: 13px; padding: 7px 16px 6px; background: linear-gradient(#f4f4f4, #c4c4c4); border: 1px solid #333; border-bottom: 0; border-top: 2px solid #fff; }
+.top nav a:hover { color: #000; background: linear-gradient(#fff, #dcdcdc); }
+.top nav a[aria-current="page"] { background: #fff; color: #000; padding-top: 9px; margin-bottom: -1px; font-weight: bold; }
+
+/* big light serif titles, gray secondary text, like the reference */
+.intro { max-width: none; border: 2px ridge #c0c0c0; padding: 26px 30px 30px; background: #000; }
+.intro h1 { font-size: clamp(38px, 7vw, 76px); line-height: 1; margin-top: 10px; }
+.v-home .intro .lede, .v-about .intro .lede { color: #a0a0a0; font-weight: bold; font-size: 16px; }
+.eyebrow, .label { color: #ffff66; letter-spacing: .08em; }
+.v-home .intro .eyebrow { display: inline-block; background: #7a7440; color: #fff; border: 2px outset #b8b078; padding: 2px 10px; letter-spacing: .04em; }
+.head { border: 2px ridge #c0c0c0; padding: 18px 24px 22px; background: var(--glass); }
+.head h2 { font-size: clamp(36px, 6vw, 64px); line-height: 1; }
+
+/* project cards: same colour as the project's own page, joined as one strip with hairlines */
+.cards { gap: 0; border: 2px ridge #c0c0c0; margin-top: 28px; }
+.card { border: 0; border-right: 1px solid #fff; box-shadow: none; background: var(--cp) !important; color: #fff; }
+.card:last-child { border-right: 0; }
+.card:hover { box-shadow: inset 0 0 0 3px var(--c); }
+.card .cover { background: none; border-bottom: 2px solid rgba(255, 255, 255, .6); }
+.card .cover.pair figure + figure { }
+.card .cover img { border: 2px solid #c0c0c0; }
+.card p, .card h3 { color: #fff; }
+.card h3 { font-size: 26px; letter-spacing: -.02em; }
+.card .num { color: #fff; }
+.card .go { color: #fff; text-decoration: underline; }
+.card.c-plant { --cp: rgb(131, 159, 175); --c: #1b3c0e; }
+.card.c-plant, .card.c-plant p, .card.c-plant h3, .card.c-plant .num, .card.c-plant .go { color: #0b1a06; }
+.card.c-plant .cover { border-bottom-color: #696a6a; }
+.card.c-plant:hover { box-shadow: inset 0 0 0 3px #1b3c0e; }
+@media (max-width: 860px) { .card { border-right: 0; border-bottom: 1px solid #fff; } .card:last-child { border-bottom: 0; } }
+
+/* more borders */
+.panel, .callout, .sk, .lscroll, .jstrip, .pg-track > .part, .pg-track > .board, .phasebox, .slot { border: 2px solid var(--glass-line); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .28); }
+.phasebox { border-color: var(--pc); border-style: ridge; border-width: 4px; background: rgba(0, 0, 0, .3); }
+.phasetabs { border-bottom-style: ridge; border-bottom-width: 4px; border-bottom-color: var(--pc); }
+.ptab .ring { opacity: .9; box-shadow: none; border-style: solid; background: rgba(0, 0, 0, .55); }
+.ptab[aria-selected="true"] .ring { box-shadow: 3px 3px 0 #000; transform: none; background: var(--rc); color: #000; }
+.ptab .pt { color: #fff; }
+.ptab[aria-selected="true"] .pt { text-decoration: underline; }
+.pedge, .head .jumpm a { background: #c8c8c8 !important; color: #000 !important; border: 3px outset #fff !important; font-family: var(--font-body); }
+.pedge:hover, .head .jumpm a:hover { background: #e4e4e4 !important; }
+.pedge:active { border-style: inset !important; }
+.pill, .chips li, .dtag { border-width: 2px; }
+.mth { border: 2px solid #c0c0c0; }
+figure img, figure video, .latest img, .latest video, .latest .lmedia { border: 2px solid #c0c0c0; }
+.latest .lmedia img, .latest .lmedia video { border: 0; }
+figcaption { border-top: 1px solid rgba(255, 255, 255, .4); padding-top: 4px; }
+.rail { border-right: 2px ridge #c0c0c0; padding-right: 10px; }
+.entries .entry { border-top: 2px ridge #9fb4ff; padding-top: 14px; }
+.facts { border: 2px ridge #c0c0c0; padding: 18px 20px; }
+.reqs > li { border: 1px solid rgba(255, 255, 255, .4); padding: 8px 10px; }
+.specs { border: 2px solid #c0c0c0; }
+.specs th, .specs td { border: 1px solid rgba(255, 255, 255, .4); padding: 8px 10px; }
+.bomtable, .bomtable th, .bomtable td, .fp, .fp th, .fp td { border: 1px solid rgba(255, 255, 255, .4); border-collapse: collapse; }
+.v-about .about-text { border: 2px ridge #c0c0c0; padding: 18px 22px; background: #000; }
+/* Plant Wall palette, from the pixel-art plant: slate sky, greens for blocks and tables, white text in green blocks, black text on the slate */
+.v-plant { --fg: #000; --muted: #000; --faint: #111; --glass: #294e14; --glass-line: #6da123; --accent: #0a2a04; }
+.v-plant .eyebrow, .v-plant .label { color: var(--fg); }
+.v-plant h1, .v-plant h2, .v-plant h3, .v-plant h4, .v-plant strong, .v-plant b { color: var(--fg); text-shadow: none; }
+.v-plant .panel, .v-plant .callout, .v-plant .sk, .v-plant .lscroll, .v-plant .jstrip, .v-plant .pg-track > .part, .v-plant .pg-track > .board, .v-plant .slot,
+.v-plant .head, .v-plant .intro, .v-plant .facts, .v-plant .specs, .v-plant .bomtable, .v-plant .fp, .v-plant .reqs > li, .v-plant .about-text { --fg: #fff; --muted: #fff; --faint: #e8f0e0; --accent: #b6f06a; background: #294e14; color: #fff; border-color: #6da123; box-shadow: inset 0 0 0 1px #3f6c1e; }
+.v-plant .phasebox { --fg: #fff; --muted: #fff; --faint: #e8f0e0; --accent: #b6f06a; background: #3f6c1e; color: #fff; }
+.v-plant .phasebox .pg-track > .part, .v-plant .phasebox .pg-track > .board { background: #294e14; }
+.v-plant .ptab .pt { color: #fff; }
+.v-plant .ptab .ring { background: #294e14; color: #fff; }
+.v-plant .pill { background: #88c236; color: #000; border-color: #3f6c1e; }
+.v-plant figure img, .v-plant figure video, .v-plant .latest img, .v-plant .latest video, .v-plant .latest .lmedia, .v-plant .mth { border-color: #6da123; }
+.v-plant figcaption, .v-plant .specs th, .v-plant .specs td, .v-plant .bomtable th, .v-plant .bomtable td, .v-plant .fp th, .v-plant .fp td { border-color: #6da123; }
+.v-plant .rail, .v-plant .entries .entry { border-color: #000; }
+.rail.peeker { --fg: #000; --muted: #000; --faint: #111; --accent: #0a2a04; }
+.rail.peeker a, .rail.peeker .rt { color: #000; }
+.card.c-plant, .card.c-plant p, .card.c-plant h3, .card.c-plant .num, .card.c-plant .go { color: #000; }
+.card.c-plant .pill { background: #88c236; color: #000; border-color: #3f6c1e; }
+.v-plant p, .v-plant li, .v-plant dd, .v-plant dt, .v-plant td, .v-plant th, .v-plant figcaption { color: var(--fg); }
+.phase-rail ol { gap: 4px; }
+.phase-rail .sub { gap: 1px; margin-top: 2px; }
+.phase-rail .sub a { padding: 0; line-height: 1.18; font-size: 12px; }
+.phase-rail .rt { margin-bottom: 8px; }
+.phase-rail li::before { top: .35em; }
+.v-plant a { color: #000; }
+.v-plant .rail li .sub a.on { color: #000; font-weight: 700; }
+.v-plant .panel a, .v-plant .callout a, .v-plant .sk a, .v-plant .lscroll a, .v-plant .jstrip a, .v-plant .pg-track > .part a, .v-plant .pg-track > .board a, .v-plant .slot a, .v-plant .head a, .v-plant .intro a, .v-plant .facts a, .v-plant .specs a, .v-plant .bomtable a, .v-plant .fp a, .v-plant .reqs > li a, .v-plant .about-text a, .v-plant .phasebox a { color: #fff; }
+.v-plant .phasebox .rail a { color: #fff; }
+/* phase colour: thicker border and more presence */
+.phasebox, .v-plant .phasebox { border: 6px solid var(--pc); }
+.phasetabs { border-bottom: 6px solid var(--pc); margin-bottom: 18px; padding-top: 0; }
+.ptab { border-bottom-width: 6px; margin-bottom: -6px; padding-top: 22px; }
+.ptab[aria-selected="true"] { background: color-mix(in srgb, var(--rc) 30%, transparent); }
+.ptab .ring { border-width: 6px; }
+@media (max-width: 560px) { .phasebox, .v-plant .phasebox { border-width: 8px; } .phasetabs { border-bottom-width: 8px; } .ptab { border-bottom-width: 6px; margin-bottom: -6px; padding-top: 22px; } }
+.rail .rt, .rail .rt a, .rail.peeker .rt { font-weight: 700; }
+#c0-media-top .rail ol { display: none; }
+#c0-media-top .rail { border-right: 0; }
+/* Initiation: sketches and comments sit directly in the page, no boxes inside the page */
+#c0-init .pg-page .sk, #c0-init .pg-page .panel { border: 0; box-shadow: none; background: transparent; padding: 0; margin: 18px 0 0; }
+#c0-init .pg-page .sk figcaption { border-top: 0; padding-top: 0; }
+#c0-init .pg-page .panel h4 { margin-top: 0; }
+/* top bar: early-2000s grey desktop toolbar with raised, selectable buttons */
+.top { background: #d4d0c8; border-bottom: 2px solid #808080; box-shadow: 0 2px 0 #fff, inset 0 1px 0 #fff; }
+.top .inner { padding: 6px 0; align-items: center; gap: 6px 14px; }
+.top .who { font-family: Tahoma, Verdana, Geneva, "DejaVu Sans", sans-serif; font-size: 16px; font-weight: 700; color: #000; letter-spacing: 0; padding: 0; }
+.top nav { gap: 4px; }
+.top nav a { font-family: Tahoma, Verdana, Geneva, "DejaVu Sans", sans-serif; font-size: 12.5px; color: #000; background: #d4d0c8; text-decoration: none; padding: 5px 14px; margin: 0; border: 0; border-radius: 0; box-shadow: inset -1px -1px 0 #404040, inset 1px 1px 0 #fff, inset -2px -2px 0 #808080, inset 2px 2px 0 #d4d0c8; }
+.top nav a:hover { background: #e4e1da; color: #000; }
+.top nav a:active, .top nav a[aria-current="page"] { background: #e9e7e1; font-weight: 700; padding: 6px 13px 4px 15px; box-shadow: inset 1px 1px 0 #404040, inset -1px -1px 0 #fff, inset 2px 2px 0 #808080, inset -2px -2px 0 #d4d0c8; }
+.top nav a:focus-visible { outline: 1px dotted #000; outline-offset: -5px; }
+@media (max-width: 560px) { .top .inner { gap: 4px 8px; } .top .who { font-size: 14px; } .top nav { gap: 2px; } .top nav a { padding: 5px 5px; font-size: 11px; } .top nav a[aria-current="page"] { padding: 6px 4px 4px 6px; } }
+
+/* summary sketch and latest: same colour as the other green boxes, same size and alignment */
+#c0-summary .sk { background: #3f6c1e; display: flex; flex-direction: column; }
+#c0-summary .sk figcaption { min-height: 3.4em; }
+#c0-summary .sk img, #c0-summary .sk img[src^="journal-"] { display: block; width: 100%; height: 440px; max-width: 100%; margin: 0; object-fit: contain; object-position: 50% 50%; }
+#c0-summary .sk img[src="plant-concept.png"] { object-fit: cover; object-position: 30% 50%; background: #fff; }
+#c0-summary .sk img[src^="journal-"] { background: #05050a; }
+/* razr: same scheme as the Plant Wall, on its own hue */
+.v-razr { --fg: #000; --muted: #000; --faint: #111; --glass: #182f62; --glass-line: #6189e5; --accent: #0c1731; }
+.v-razr .eyebrow, .v-razr .label { color: var(--fg); }
+.v-razr h1, .v-razr h2, .v-razr h3, .v-razr h4, .v-razr strong, .v-razr b { color: var(--fg); text-shadow: none; }
+.v-razr .panel, .v-razr .callout, .v-razr .sk, .v-razr .lscroll, .v-razr .jstrip, .v-razr .pg-track > .part, .v-razr .pg-track > .board, .v-razr .slot,
+.v-razr .head, .v-razr .intro, .v-razr .facts, .v-razr .specs, .v-razr .bomtable, .v-razr .fp, .v-razr .reqs > li, .v-razr .about-text { --fg: #fff; --muted: #fff; --faint: #e8f0e0; --accent: #b8cdff; background: #182f62; color: #fff; border-color: #6189e5; box-shadow: inset 0 0 0 1px #264282; }
+.v-razr .phasebox { --fg: #fff; --muted: #fff; --faint: #e8f0e0; --accent: #b8cdff; background: #264282; color: #fff; }
+.v-razr .phasebox .pg-track > .part, .v-razr .phasebox .pg-track > .board { background: #182f62; }
+.v-razr .ptab .pt { color: #fff; }
+.v-razr .ptab .ring { background: #182f62; color: #fff; }
+.v-razr .pill { background: #7ea1f1; color: #000; border-color: #264282; }
+.v-razr figure img, .v-razr figure video, .v-razr .latest img, .v-razr .latest video, .v-razr .latest .lmedia, .v-razr .mth { border-color: #6189e5; }
+.v-razr figcaption, .v-razr .specs th, .v-razr .specs td, .v-razr .bomtable th, .v-razr .bomtable td, .v-razr .fp th, .v-razr .fp td { border-color: #6189e5; }
+.v-razr .rail, .v-razr .entries .entry { border-color: #000; }
+.v-razr p, .v-razr li, .v-razr dd, .v-razr dt, .v-razr td, .v-razr th, .v-razr figcaption { color: var(--fg); }
+.v-razr a { color: #000; }
+.v-razr .rail li .sub a.on { color: #000; font-weight: 700; }
+.v-razr .panel a, .v-razr .callout a, .v-razr .sk a, .v-razr .lscroll a, .v-razr .jstrip a, .v-razr .pg-track > .part a, .v-razr .pg-track > .board a, .v-razr .slot a, .v-razr .head a, .v-razr .intro a, .v-razr .facts a, .v-razr .specs a, .v-razr .bomtable a, .v-razr .fp a, .v-razr .reqs > li a, .v-razr .about-text a, .v-razr .phasebox a { color: #fff; }
+.v-razr .phasebox .rail a { color: #fff; }
+.phasebox, .v-razr .phasebox { border: 6px solid var(--pc); }
+@media (max-width: 560px) { .phasebox, .v-razr .phasebox { border-width: 8px; } .phasetabs { border-bottom-width: 8px; } .ptab { border-bottom-width: 6px; margin-bottom: -6px; padding-top: 22px; } }
+/* beamng: same scheme as the Plant Wall, on its own hue */
+.v-beamng { --fg: #000; --muted: #000; --faint: #111; --glass: #421f5c; --glass-line: #b176db; --accent: #220c31; }
+.v-beamng .eyebrow, .v-beamng .label { color: var(--fg); }
+.v-beamng h1, .v-beamng h2, .v-beamng h3, .v-beamng h4, .v-beamng strong, .v-beamng b { color: var(--fg); text-shadow: none; }
+.v-beamng .panel, .v-beamng .callout, .v-beamng .sk, .v-beamng .lscroll, .v-beamng .jstrip, .v-beamng .pg-track > .part, .v-beamng .pg-track > .board, .v-beamng .slot,
+.v-beamng .head, .v-beamng .intro, .v-beamng .facts, .v-beamng .specs, .v-beamng .bomtable, .v-beamng .fp, .v-beamng .reqs > li, .v-beamng .about-text { --fg: #fff; --muted: #fff; --faint: #e8f0e0; --accent: #e8c7ff; background: #421f5c; color: #fff; border-color: #b176db; box-shadow: inset 0 0 0 1px #5d307e; }
+.v-beamng .phasebox { --fg: #fff; --muted: #fff; --faint: #e8f0e0; --accent: #e8c7ff; background: #5d307e; color: #fff; }
+.v-beamng .phasebox .pg-track > .part, .v-beamng .phasebox .pg-track > .board { background: #421f5c; }
+.v-beamng .ptab .pt { color: #fff; }
+.v-beamng .ptab .ring { background: #421f5c; color: #fff; }
+.v-beamng .pill { background: #c997ed; color: #000; border-color: #5d307e; }
+.v-beamng figure img, .v-beamng figure video, .v-beamng .latest img, .v-beamng .latest video, .v-beamng .latest .lmedia, .v-beamng .mth { border-color: #b176db; }
+.v-beamng figcaption, .v-beamng .specs th, .v-beamng .specs td, .v-beamng .bomtable th, .v-beamng .bomtable td, .v-beamng .fp th, .v-beamng .fp td { border-color: #b176db; }
+.v-beamng .rail, .v-beamng .entries .entry { border-color: #000; }
+.v-beamng p, .v-beamng li, .v-beamng dd, .v-beamng dt, .v-beamng td, .v-beamng th, .v-beamng figcaption { color: var(--fg); }
+.v-beamng a { color: #000; }
+.v-beamng .rail li .sub a.on { color: #000; font-weight: 700; }
+.v-beamng .panel a, .v-beamng .callout a, .v-beamng .sk a, .v-beamng .lscroll a, .v-beamng .jstrip a, .v-beamng .pg-track > .part a, .v-beamng .pg-track > .board a, .v-beamng .slot a, .v-beamng .head a, .v-beamng .intro a, .v-beamng .facts a, .v-beamng .specs a, .v-beamng .bomtable a, .v-beamng .fp a, .v-beamng .reqs > li a, .v-beamng .about-text a, .v-beamng .phasebox a { color: #fff; }
+.v-beamng .phasebox .rail a { color: #fff; }
+.phasebox, .v-beamng .phasebox { border: 6px solid var(--pc); }
+@media (max-width: 560px) { .phasebox, .v-beamng .phasebox { border-width: 8px; } .phasetabs { border-bottom-width: 8px; } .ptab { border-bottom-width: 6px; margin-bottom: -6px; padding-top: 22px; } }
+.card.c-razr { --cp: #8192bb; --c: #0c1731; }
+.card.c-razr, .card.c-razr p, .card.c-razr h3, .card.c-razr .num, .card.c-razr .go { color: #000; }
+.card.c-razr .cover { border-bottom-color: #6189e5; }
+.card.c-razr:hover { box-shadow: inset 0 0 0 3px #0c1731; }
+.card.c-razr .pill { background: #7ea1f1; color: #000; border-color: #264282; }
+.card.c-beamng { --cp: #a78db9; --c: #220c31; }
+.card.c-beamng, .card.c-beamng p, .card.c-beamng h3, .card.c-beamng .num, .card.c-beamng .go { color: #000; }
+.card.c-beamng .cover { border-bottom-color: #b176db; }
+.card.c-beamng:hover { box-shadow: inset 0 0 0 3px #220c31; }
+.card.c-beamng .pill { background: #c997ed; color: #000; border-color: #5d307e; }
+.latest .lbar button { color: #fff; }
+/* top bar: 8-bit deep space, starfield with a gold ornament edge */
+.top { background-color: #000;
+  background-image:
+    radial-gradient(1px 1px at 12px 9px, #fff, transparent), radial-gradient(1px 1px at 47px 31px, #9fd0ff, transparent),
+    radial-gradient(2px 2px at 83px 14px, #fff, transparent), radial-gradient(1px 1px at 121px 40px, #ffd27a, transparent),
+    radial-gradient(1px 1px at 156px 8px, #ff8fb0, transparent), radial-gradient(2px 2px at 192px 33px, #cfe3ff, transparent),
+    radial-gradient(1px 1px at 233px 20px, #fff, transparent), radial-gradient(1px 1px at 264px 44px, #8fffd0, transparent),
+    radial-gradient(1px 1px at 301px 12px, #fff, transparent), radial-gradient(2px 2px at 338px 38px, #b7a8ff, transparent),
+    radial-gradient(9px 9px at 70px 30px, rgba(60, 60, 150, .45), transparent), radial-gradient(9px 9px at 250px 12px, rgba(60, 60, 150, .4), transparent);
+  background-size: 360px 56px; border-bottom: 3px solid #e8962a; box-shadow: inset 0 -1px 0 #fff, 0 1px 0 #fff, 0 2px 0 #000; }
+.top::after { content: ""; position: absolute; left: 50%; bottom: -9px; width: 14px; height: 14px; margin-left: -7px; background: #e8962a; clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); box-shadow: none; pointer-events: none; }
+.top::before { content: ""; position: absolute; left: 190px; top: 10px; width: 18px; height: 18px; background: radial-gradient(circle at 35% 35%, #ffd27a, #e8602a 60%, #7a1a00); clip-path: circle(50%); pointer-events: none; opacity: .95; }
+.top .inner { padding: 8px 0 10px; }
+.top .who { font-family: "Courier New", Courier, monospace; font-size: 16px; font-weight: 700; color: #ffcf5a; text-transform: uppercase; letter-spacing: .08em; text-shadow: 2px 2px 0 #7a3a00; }
+.top nav a { font-family: "Courier New", Courier, monospace; font-weight: 700; font-size: 12.5px; text-transform: uppercase; letter-spacing: .06em; color: #fff; background: #0a0a2e; border: 2px solid #e8962a; box-shadow: 2px 2px 0 #000, inset 0 0 0 1px #000; padding: 4px 12px; }
+.top nav a:hover { background: #1a1a5a; color: #ffe08a; }
+.top nav a:active, .top nav a[aria-current="page"] { background: #e8962a; color: #000; font-weight: 700; padding: 4px 12px; box-shadow: 2px 2px 0 #000, inset 0 0 0 1px #fff3c0; }
+.top nav a:focus-visible { outline: 2px dotted #fff; outline-offset: 2px; }
+@media (max-width: 560px) { .top::before { display: none; } .top .who { font-size: 13px; } .top nav a { font-size: 10px; letter-spacing: 0; padding: 4px 4px; } .top nav a[aria-current="page"] { padding: 4px 4px; } .top nav { gap: 3px; } }
+/* top bar tweaks: no planet or diamond, bigger name, centred button text, quieter borders */
+.top::before, .top::after { display: none; }
+.top { border-bottom: 2px solid #5a4020; box-shadow: 0 1px 0 #000; }
+.top .who { font-size: 26px; letter-spacing: .06em; }
+.top nav a { display: inline-flex; align-items: center; justify-content: center; text-align: center; border-color: #6b4a22; }
+.top nav a[aria-current="page"] { border-color: #e8962a; }
+@media (max-width: 560px) { .top .who { font-size: 18px; } }
+/* RAZR and BeamNG follow the Plant Wall layout */
+#c1-media-top .rail ol, #c2-media-top .rail ol { display: none; }
+#c1-media-top .rail, #c2-media-top .rail { border-right: 0; }
+#c1-summary .sk, #c2-summary .sk { display: flex; flex-direction: column; }
+#c1-summary .sk figcaption, #c2-summary .sk figcaption { min-height: 3.4em; }
+#c1-summary .sk img, #c2-summary .sk img { display: block; width: 100%; height: 440px; max-width: 100%; margin: 0; object-fit: contain; border-radius: 0; }
+#c1-summary .sk:first-child img { object-fit: cover; object-position: 50% 50%; background: #fff; }
+#c2-summary .sk:first-child img { background: #05050a; }
+#c1-summary .sk:last-child img, #c2-summary .sk:last-child img { background: #05050a; }
+.v-razr #c1-summary .sk { background: #264282; }
+.v-beamng #c2-summary .sk { background: #5d307e; }
+.v-razr #c1-summary .sk, .v-beamng #c2-summary .sk { --fg: #fff; --muted: #fff; --faint: #e8f0e0; }
+.v-home .intro { border-color: #6b4a22; }
+footer { border-top: 2px solid #6b4a22; }
+#c1-summary > ul, #c2-summary > ul { margin-top: 12px; }
+::selection { background: #ffff66; color: #000; }
+@media (max-width: 560px) {
+  .ptab .pt { font-size: 10.5px; } .ptab .ring { width: 48px; }
+  .top nav { flex-wrap: nowrap; gap: 0 2px; } .top nav a { padding: 6px 5px 5px; font-size: 11px; white-space: nowrap; } .top .inner { gap: 0 10px; } .top .who { font-size: 18px; }
+  .intro { padding: 16px 16px 20px; } .head { padding: 14px 14px 18px; }
+}
 </style>
 
 <div class="sky" id="sky" aria-hidden="true"></div>
@@ -642,8 +890,7 @@ img.zoomable { cursor: zoom-in; }
   <main>
     <section class="view sec v-home" data-view="home">
       <div class="intro">
-        <span class="eyebrow">Engineering portfolio</span>
-        <h1>Welcome! Enjoy the projects I've made, just because</h1>
+        <h1>Welcome! I am Amir, please enjoy the projects I've made, just because</h1>
         <p class="lede">Click a project below, or a tab above to join me on my journey.</p>
       </div>
 
@@ -693,7 +940,6 @@ img.zoomable { cursor: zoom-in; }
           <ol>
             <li data-irail="c0-summary"><a href="#c0-summary">Summary</a></li>
             <li data-irail="c0-links"><a href="#c0-links">Links</a></li>
-            <li data-irail="c0-learn"><a href="#c0-learn">Learning Path</a></li>
           </ol>
         </aside>
         <div class="content">
@@ -724,74 +970,6 @@ img.zoomable { cursor: zoom-in; }
         </ul>
       </div>
 
-      <div class="latest" id="c0-learn">
-        <div class="label">Learning Path</div>
-        <p>Each dot is a journal day where I learned or built something new. One color is one discipline, here and in the journal. Select a dot to open that day.</p>
-        <div class="lscroll">
-          <div class="lgrid" data-from="2" data-to="30">
-            <div class="ll d-sw" style="grid-row:2">Software<br>Rust and C</div>
-            <div class="lline d-sw" style="grid-row:2;grid-column:3/31"></div>
-            <div class="lline lon d-sw" style="grid-row:2;grid-column:9/31"></div>
-            <span class="lon-lab d-sw" style="grid-row:2;grid-column:24/30">Control loop and logic: ongoing</span>
-            <a class="ln d-sw" style="grid-row:2;grid-column:3" href="#j-2026-11-03"><i></i><span>Arduino and C</span></a>
-            <a class="ln d-sw" style="grid-row:2;grid-column:7" href="#j-2026-11-07"><i></i><span>Switch to Rust</span></a>
-            <a class="ln d-sw" style="grid-row:2;grid-column:8" href="#j-2026-11-08"><i></i><span>Rust: analog and LCD</span></a>
-            <a class="ln d-sw" style="grid-row:2;grid-column:11" href="#j-2026-11-11"><i></i><span>Flash storage</span></a>
-            <a class="ln d-sw" style="grid-row:2;grid-column:17" href="#j-2026-11-17"><i></i><span>Settings menu</span></a>
-            <a class="ln d-sw" style="grid-row:2;grid-column:19" href="#j-2026-11-19"><i></i><span>Calibration logic</span></a>
-            <a class="ln d-sw" style="grid-row:2;grid-column:22" href="#j-2026-11-22"><i></i><span>Unit tests</span></a>
-            <a class="ln d-sw" style="grid-row:2;grid-column:23" href="#j-2026-11-23"><i></i><span>Calibration menu</span></a>
-            <a class="ln d-sw" style="grid-row:2;grid-column:24" href="#j-2026-11-24"><i></i><span>System check</span></a>
-            <a class="ln d-sw" style="grid-row:2;grid-column:28" href="#j-2026-11-28"><i></i><span>HMI menus and manual mode</span></a>
-            <a class="ln d-sw" style="grid-row:2;grid-column:30" href="#j-2026-11-30"><i></i><span>PWM flow and LED logic</span></a>
-
-            <div class="ll d-ctl" style="grid-row:3">Embedded and controls<br>STM32</div>
-            <div class="lline d-ctl" style="grid-row:3;grid-column:4/11"></div>
-            <a class="ln d-ctl" style="grid-row:3;grid-column:4" href="#j-2026-11-04"><i></i><span>STM32 and GPIO</span></a>
-            <a class="ln d-ctl" style="grid-row:3;grid-column:5" href="#j-2026-11-05"><i></i><span>First STM32 program</span></a>
-            <a class="ln d-sw" style="grid-row:2;grid-column:9" href="#j-2026-11-09"><i></i><span>Control loop start</span></a>
-            <a class="ln d-el" style="grid-row:4;grid-column:10" href="#j-2026-11-10"><i></i><span>MOSFET valve test</span></a>
-                <a class="ln d-ctl" style="grid-row:3;grid-column:10" href="#j-2026-11-10"><i></i><span>Data logging</span></a>
-            <a class="ln d-sw" style="grid-row:2;grid-column:12" href="#j-2026-11-12"><i></i><span>Control loop logic</span></a>
-
-            <div class="ll d-el" style="grid-row:4">Electrical and PCB<br>KiCad</div>
-            <div class="lline d-el" style="grid-row:4;grid-column:3/31"></div>
-            <a class="ln d-el" style="grid-row:4;grid-column:3" href="#j-2026-11-03"><i></i><span>TinkerCAD sim</span></a>
-            <a class="ln d-el" style="grid-row:4;grid-column:16" href="#j-2026-11-16"><i></i><span>MOSFET circuits</span></a>
-            <a class="ln d-el" style="grid-row:4;grid-column:17" href="#j-2026-11-17"><i></i><span>Learning KiCad</span></a>
-            <a class="ln d-el" style="grid-row:4;grid-column:18" href="#j-2026-11-18"><i></i><span>First soldered PCB</span></a>
-            <a class="ln d-el" style="grid-row:4;grid-column:19" href="#j-2026-11-19"><i></i><span>PCB debug</span></a>
-            <a class="ln d-el" style="grid-row:4;grid-column:20" href="#j-2026-11-20"><i></i><span>Wiring harness</span></a>
-            <a class="ln d-el" style="grid-row:4;grid-column:21" href="#j-2026-11-21"><i></i><span>Full schematic</span></a>
-            <a class="ln d-el" style="grid-row:4;grid-column:22" href="#j-2026-11-22"><i></i><span>Main board protoboard</span></a>
-            <a class="ln d-el" style="grid-row:4;grid-column:23" href="#j-2026-11-23"><i></i><span>Sensor harnesses</span></a>
-            <a class="ln d-tl" style="grid-row:6;grid-column:24" href="#j-2026-11-24"><i></i><span>Schematic V2</span></a>
-                <a class="ln d-el" style="grid-row:4;grid-column:24" href="#j-2026-11-24"><i></i><span>Reservoir harness</span></a>
-            <a class="ln d-el" style="grid-row:4;grid-column:25" href="#j-2026-11-25"><i></i><span>MOSFET PCB and harnesses</span></a>
-            <a class="ln d-el" style="grid-row:4;grid-column:28" href="#j-2026-11-28"><i></i><span>Debugging a short</span></a>
-            <a class="ln d-el" style="grid-row:4;grid-column:30" href="#j-2026-11-30"><i></i><span>Connectors and rewiring</span></a>
-            <div class="lline d-ctl" style="grid-row:3;grid-column:30;margin: 6px 0 0"></div>
-            <a class="ln d-ctl" style="grid-row:3;grid-column:30" href="#j-2026-11-30"><i></i><span>Flashing the F411</span></a>
-            <div class="lline d-me" style="grid-row:5;grid-column:30;margin: 6px 0 0"></div>
-            <a class="ln d-me" style="grid-row:5;grid-column:30" href="#j-2026-11-30"><i></i><span>Shelf build and plumbing</span></a>
-
-            <div class="ll d-me" style="grid-row:5">Mechanical<br>CAD and 3D printing</div>
-            <div class="lline d-me" style="grid-row:5;grid-column:2/20"></div>
-            <a class="ln d-me" style="grid-row:5;grid-column:2" href="#j-2026-11-02"><i></i><span>Pod CAD</span></a>
-            <a class="ln d-me" style="grid-row:5;grid-column:12" href="#j-2026-11-12"><i></i><span>HMI CAD</span></a>
-            <a class="ln d-me" style="grid-row:5;grid-column:14" href="#j-2026-11-14"><i></i><span>V1 print</span></a>
-            <a class="ln d-me" style="grid-row:5;grid-column:15" href="#j-2026-11-15"><i></i><span>V2</span></a>
-            <a class="ln d-me" style="grid-row:5;grid-column:16" href="#j-2026-11-16"><i></i><span>V3</span></a>
-            <a class="ln d-me" style="grid-row:5;grid-column:17" href="#j-2026-11-17"><i></i><span>V4</span></a>
-            <a class="ln d-me" style="grid-row:5;grid-column:18" href="#j-2026-11-18"><i></i><span>V5</span></a>
-            <a class="ln d-me" style="grid-row:5;grid-column:19" href="#j-2026-11-19"><i></i><span>Enclosure sealed</span></a>
-
-            <div class="ll d-tl" style="grid-row:6">Linux and tools</div>
-            <a class="ln d-tl" style="grid-row:6;grid-column:7" href="#j-2026-11-07"><i></i><span>Ubuntu install</span></a>
-            <a class="ln d-tl" style="grid-row:6;grid-column:22" href="#j-2026-11-22"><i></i><span>Claude Code, terminal, GitHub</span></a>
-          </div>
-        </div>
-      </div>
         </div>
       </div>
 
@@ -803,7 +981,7 @@ img.zoomable { cursor: zoom-in; }
             <li data-rail="c0-plan"><a href="#c0-plan">Planning</a><div class="sub"><a href="#c0-vee" data-sub="c0-vee">Development Cycle</a><a href="#c0-board" data-sub="c0-board">Kanban board</a><a href="#c0-scope" data-sub="c0-scope">Scope</a><a href="#c0-sched" data-sub="c0-sched">Schedule</a><a href="#c0-bom" data-sub="c0-bom">eBOM</a></div></li>
             <li data-rail="c0-exec"><a href="#c0-exec">Execution</a><div class="sub"><a href="#c0-latest" data-sub="c0-latest">Journal</a><a href="#c0-abom" data-sub="c0-abom">aBOM</a></div></li>
             <li data-rail="c0-mc"><a href="#c0-mc">Monitoring & Control</a><div class="sub"><a href="#c0-regs" data-sub="c0-regs">Requirements</a></div></li>
-            <li data-rail="c0-close"><a href="#c0-close">Closure</a><div class="sub"><a href="#c0-first" data-sub="c0-first">Roadblocks</a><a href="#c0-open" data-sub="c0-open">Open Topics</a></div></li>
+            <li data-rail="c0-close"><a href="#c0-close">Closure</a><div class="sub"><a href="#c0-first" data-sub="c0-first">Roadblocks</a><a href="#c0-issues" data-sub="c0-issues">Issues</a><a href="#c0-open" data-sub="c0-open">Open Topics</a><a href="#c0-learn" data-sub="c0-learn">Learning Path</a></div></li>
           </ol>
         </aside>
         <div class="content">
@@ -1228,7 +1406,7 @@ img.zoomable { cursor: zoom-in; }
             <script>(function(){var a=document.getElementById('c0-abom'),s=document.currentScript;if(a&&s&&s.parentNode)s.parentNode.insertBefore(a,s);})();</script>
             <section class="part" id="c0-regs">
 <h4>Requirements</h4>
-<h5 class="rh">System: Plant Wall</h5><div class="label">Main Plant Wall System Requirements</div><ul class="list"><li class="rq"><span class="id">rSys1</span><div>Limited user inputs needed<ul class="list" style="margin-top:8px"><li>Plant the plant in the Plant Pod, connect the hygrometer wire</li><li>Plant Pod simple to move from one Plant Row to another</li><li>Select how much water, and, light(TBD), feed time</li><li>Fill the water reservoir when LED flashes for it</li><li>Empty the drip tray if needed</li></ul></div></li><li class="rq"><span class="id">rSys2</span><div>Safety: if the power goes out, water doesn’t flow</div></li><li class="rq"><span class="id">rSys3</span><div>Prove out with 2 rows, 3 plant pods</div></li></ul><div class="label">Future Requirements:</div><ul class="list"><li class="rq"><span class="id">rSys4</span><div>Visual: I want it to physically look good</div></li><li class="rq"><span class="id">rSys5</span><div>Lights per pod with proper control loops and light guiding</div></li><li class="rq"><span class="id">rSys6</span><div>5 plants per row</div></li><li class="rq"><span class="id">rSys7</span><div>Water tank to feed for minimum of 1 week with full fill</div></li></ul><h5 class="rh">Sub-System: Mechanical</h5><div class="label">Main Mechanical Subsystem Requirements:</div><ul class="list"><li class="rq"><span class="id">rMech1</span><div>Use of common hardware for ease of repair</div></li><li class="rq"><span class="id">rMech2</span><div>Valves to be normally closed to limit power draw, or allow water though when power loss</div></li><li class="rq"><span class="id">rMech3</span><div>Easy refill option</div></li><li class="rq"><span class="id">rMech4</span><div>Pod install/uninstall to be quick and easy</div></li></ul><div class="label">Future Requirements</div><ul class="list"><li class="rq"><span class="id">rMech5</span><div>Adjustable height for the plant row to accommodate different sized plants</div></li><li class="rq"><span class="id">rMech6</span><div>Look good</div></li></ul><h5 class="rh">Sub-System: Electrical</h5><div class="label">Main Electrical Subsystem Requirements:</div><ul class="list"><li class="rq"><span class="id">rElec1</span><div>12V power for valves</div></li><li class="rq"><span class="id">rElec2</span><div>12V power for pump</div></li><li class="rq"><span class="id">rElec3</span><div>3.3-12V power for Hygrometers</div></li><li class="rq"><span class="id">rElec4</span><div>5-24V for flow meter</div></li><li class="rq"><span class="id">rElec5</span><div>HMI<ul class="list" style="margin-top:8px"><li>Clock using 4 digit 7 segment display</li><li>LCD display for user interaction</li><li>D-pad or Analog stick for user control</li><li>2x buttons for user control</li></ul></div></li></ul><div class="label">Future Requirements</div><p class="faintp">None listed yet.</p><h5 class="rh">Sub-System: Software</h5><div class="label">Main Software Subsystem Requirements:</div><ul class="list"><li class="rq"><span class="id">rSw1</span><div>Built in RUST</div></li><li class="rq"><span class="id">rSw2</span><div>Control row lights based on timer for prove out project</div></li><li class="rq"><span class="id">rSw3</span><div>Control loop from Hygrometer:<ul class="list" style="margin-top:8px"><li>Control pump for water flow</li><li>Control valves for individual plant pod control</li><li>Flow rate input for modeling and knowledge of water amount - removes need for valves at every row</li><li>Hygrometer input for soil humidity level</li></ul></div></li><li class="rq"><span class="id">rSw4</span><div>HMI:<ul class="list" style="margin-top:8px"><li>Settings are able to be saved</li><li>Select watering amount</li><li>Select lighting, in time</li><li>Current time shown</li><li>Selectable time of day to water</li></ul></div></li></ul><div class="label">Future Requirements:</div><ul class="list"><li class="rq"><span class="id">rSw5</span><div>Selectable profiles for the type of plant it is</div></li><li class="rq"><span class="id">rSw6</span><div>Control loop for lighting with sensor for lighting amount</div></li></ul>
+<h5 class="rh">System: Plant Wall</h5><div class="label">Main Plant Wall System Requirements</div><ul class="list"><li class="rq"><span class="id">rSys1</span><div>Limited user inputs needed<ul class="list" style="margin-top:8px"><li class="ck ok"><span class="mk" aria-label="Done">✓</span>Plant the plant in the Plant Pod, connect the hygrometer wire</li><li class="ck ok"><span class="mk" aria-label="Done">✓</span>Plant Pod simple to move from one Plant Row to another</li><li class="ck ok"><span class="mk" aria-label="Done">✓</span>Select how much water, and, light, feed time</li><li class="ck ok"><span class="mk" aria-label="Done">✓</span>Fill the water reservoir when LED flashes for it</li><li class="ck no"><span class="mk" aria-label="Not done">✗</span>Empty the drip tray if needed<span class="snote">Note: Plant pod system changed to allow varying sized, drip tray removed</span></li></ul></div></li><li class="rq"><span class="id">rSys2</span><div>Safety: if the power goes out, water doesn’t flow</div></li><li class="rq"><span class="id">rSys3</span><div>Prove out with 2 rows, 3 plant pods</div></li></ul><div class="label">Future Requirements:</div><ul class="list"><li class="rq"><span class="id">rSys4</span><div>Visual: I want it to physically look good</div></li><li class="rq"><span class="id">rSys5</span><div>Lights per pod with proper control loops and light guiding</div></li><li class="rq"><span class="id">rSys6</span><div>5 plants per row</div></li><li class="rq"><span class="id">rSys7</span><div>Water tank to feed for minimum of 1 week with full fill</div></li></ul><h5 class="rh">Sub-System: Mechanical</h5><div class="label">Main Mechanical Subsystem Requirements:</div><ul class="list"><li class="rq"><span class="id">rMech1</span><div>Use of common hardware for ease of repair</div></li><li class="rq"><span class="id">rMech2</span><div>Valves to be normally closed to limit power draw, or allow water though when power loss</div></li><li class="rq"><span class="id">rMech3</span><div>Easy refill option</div></li><li class="rq"><span class="id">rMech4</span><div>Pod install/uninstall to be quick and easy</div></li></ul><div class="label">Future Requirements</div><ul class="list"><li class="rq"><span class="id">rMech5</span><div>Adjustable height for the plant row to accommodate different sized plants</div></li></ul><h5 class="rh">Sub-System: Electrical</h5><div class="label">Main Electrical Subsystem Requirements:</div><ul class="list"><li class="rq"><span class="id">rElec1</span><div>12V power for valves</div></li><li class="rq"><span class="id">rElec2</span><div>12V power for pump</div></li><li class="rq"><span class="id">rElec3</span><div>3.3-12V power for Hygrometers</div></li><li class="rq"><span class="id">rElec4</span><div>5-24V for flow meter</div></li><li class="rq"><span class="id">rElec5</span><div>HMI<ul class="list" style="margin-top:8px"><li class="ck ok"><span class="mk" aria-label="Done">✓</span>Clock using 4 digit 7 segment display<span class="snote">Note: Implemented into LCD control, design change</span></li><li class="ck ok"><span class="mk" aria-label="Done">✓</span>LCD display for user interaction</li><li class="ck ok"><span class="mk" aria-label="Done">✓</span>D-pad or Analog stick for user control</li><li class="ck ok"><span class="mk" aria-label="Done">✓</span>2x buttons for user control<span class="snote">Note: Single button needed, used analog stick. Second button is redundant, corrected for the functionality in the software</span></li></ul></div></li></ul><div class="label">Future Requirements</div><p class="faintp">None listed yet.</p><h5 class="rh">Sub-System: Software</h5><div class="label">Main Software Subsystem Requirements:</div><ul class="list"><li class="rq"><span class="id">rSw1</span><div>Built in RUST</div></li><li class="rq"><span class="id">rSw2</span><div>Control row lights based on timer for prove out project</div></li><li class="rq"><span class="id">rSw3</span><div>Control loop from Hygrometer:<ul class="list" style="margin-top:8px"><li class="ck ok"><span class="mk" aria-label="Done">✓</span>Control pump for water flow</li><li class="ck ok"><span class="mk" aria-label="Done">✓</span>Control valves for individual plant pod control</li><li class="ck ok"><span class="mk" aria-label="Done">✓</span>Flow rate input for modeling and knowledge of water amount - removes need for valves at every row</li><li class="ck ok"><span class="mk" aria-label="Done">✓</span>Hygrometer input for soil humidity level</li></ul></div></li><li class="rq"><span class="id">rSw4</span><div>HMI:<ul class="list" style="margin-top:8px"><li class="ck ok"><span class="mk" aria-label="Done">✓</span>Settings are able to be saved<span class="snote">Note: Flash storage used to save settings, EEPROM chip not needed</span></li><li class="ck ok"><span class="mk" aria-label="Done">✓</span>Select watering amount</li><li class="ck ok"><span class="mk" aria-label="Done">✓</span>Select lighting, in time</li><li class="ck ok"><span class="mk" aria-label="Done">✓</span>Current time shown</li><li class="ck ok"><span class="mk" aria-label="Done">✓</span>Selectable time of day to water</li></ul></div></li></ul><div class="label">Future Requirements:</div><ul class="list"><li class="rq"><span class="id">rSw5</span><div>Selectable profiles for the type of plant it is</div></li><li class="rq"><span class="id">rSw6</span><div>Control loop for lighting with sensor for lighting amount</div></li></ul>
 </section>
           </article>
 
@@ -1244,9 +1422,9 @@ img.zoomable { cursor: zoom-in; }
             <h3>Closure</h3>
             <p class="lead">Wrap-up, results and lessons learned.</p>
 
-          <div class="latest" id="c0-first">
-            <div class="label">Roadblocks</div>
-            <p>Roadblocks are the constraints I had to work from and the issues I hit. The links go to the journal day or section where each was written down.</p>
+          <section class="part" id="c0-first">
+            <h4>Roadblocks</h4>
+            <p>The constraints I had to work from. The links go to the journal day or section where each was written down.</p>
             <div class="label" style="margin: 22px 0 0">Design Constraints</div>
             <div class="scroll-x" style="margin-top: 16px">
               <table class="bomtable fp">
@@ -1265,7 +1443,11 @@ img.zoomable { cursor: zoom-in; }
                 </tbody>
               </table>
             </div>
-            <div class="label" style="margin: 28px 0 0">Issues Faced</div>
+          </section>
+
+          <section class="part" id="c0-issues">
+            <h4>Issues Faced</h4>
+            <p>The issues I hit and what I did about them. The links go to the journal day where each was written down.</p>
             <div class="scroll-x" style="margin-top: 16px">
               <table class="bomtable fp">
                 <thead><tr><th>Issue Faced</th><th>Corrective Action</th><th>Lessons Learned</th></tr></thead>
@@ -1285,17 +1467,84 @@ img.zoomable { cursor: zoom-in; }
                 </tbody>
               </table>
             </div>
-          </div>
+          </section>
 
-            <div class="latest" id="c0-open">
-              <div class="label">Open Topics</div>
+          <section class="part" id="c0-open">
+              <h4>Open Topics</h4>
               <p>Issues still open from the latest journal entry, <a href="#j-2026-11-30">11/30</a>.</p>
               <ul class="list" style="margin-top: 14px">
                 <li>LEDs: R1P2 and R2P2 not turning on. MOSFETs receiving 3.3V, but not connecting pin 2 and 3.</li>
                 <li>Valve: R2P1 not working, previously worked.</li>
                 <li>Plumbing: R2P3 not connected, not enough hardware. Additional ordered.</li>
               </ul>
-            </div>
+          </section>
+
+          <section class="part" id="c0-learn">
+            <h4>Learning Path</h4>
+        <p>Each dot is a journal day where I learned or built something new. One color is one discipline, here and in the journal. Select a dot to open that day.</p>
+        <div class="lscroll">
+          <div class="lgrid" data-from="2" data-to="30">
+            <div class="ll d-sw" style="grid-column:2">Software<br>Rust and C</div>
+            <div class="lline d-sw" style="grid-column:2;grid-row:3/31"></div>
+            <div class="lline lon d-sw" style="grid-column:2;grid-row:9/31"></div>
+            <span class="lon-lab d-sw" style="grid-column:2;grid-row:24/30">Control loop and logic: ongoing</span>
+            <a class="ln d-sw" style="grid-column:2;grid-row:3" href="#j-2026-11-03"><i></i><span>Arduino and C</span></a>
+            <a class="ln d-sw" style="grid-column:2;grid-row:7" href="#j-2026-11-07"><i></i><span>Switch to Rust</span></a>
+            <a class="ln d-sw" style="grid-column:2;grid-row:8" href="#j-2026-11-08"><i></i><span>Rust: analog and LCD</span></a>
+            <a class="ln d-sw" style="grid-column:2;grid-row:11" href="#j-2026-11-11"><i></i><span>Flash storage</span></a>
+            <a class="ln d-sw" style="grid-column:2;grid-row:17" href="#j-2026-11-17"><i></i><span>Settings menu</span></a>
+            <a class="ln d-sw" style="grid-column:2;grid-row:19" href="#j-2026-11-19"><i></i><span>Calibration logic</span></a>
+            <a class="ln d-sw" style="grid-column:2;grid-row:22" href="#j-2026-11-22"><i></i><span>Unit tests</span></a>
+            <a class="ln d-sw" style="grid-column:2;grid-row:23" href="#j-2026-11-23"><i></i><span>Calibration menu</span></a>
+            <a class="ln d-sw" style="grid-column:2;grid-row:24" href="#j-2026-11-24"><i></i><span>System check</span></a>
+            <a class="ln d-sw" style="grid-column:2;grid-row:28" href="#j-2026-11-28"><i></i><span>HMI menus and manual mode</span></a>
+            <a class="ln d-sw" style="grid-column:2;grid-row:30" href="#j-2026-11-30"><i></i><span>PWM flow and LED logic</span></a>
+
+            <div class="ll d-ctl" style="grid-column:3">Embedded and controls<br>STM32</div>
+            <div class="lline d-ctl" style="grid-column:3;grid-row:4/11"></div>
+            <a class="ln d-ctl" style="grid-column:3;grid-row:4" href="#j-2026-11-04"><i></i><span>STM32 and GPIO</span></a>
+            <a class="ln d-ctl" style="grid-column:3;grid-row:5" href="#j-2026-11-05"><i></i><span>First STM32 program</span></a>
+            <a class="ln d-sw" style="grid-column:2;grid-row:9" href="#j-2026-11-09"><i></i><span>Control loop start</span></a>
+            <a class="ln d-el" style="grid-column:4;grid-row:10" href="#j-2026-11-10"><i></i><span>MOSFET valve test</span></a>
+                <a class="ln d-ctl" style="grid-column:3;grid-row:10" href="#j-2026-11-10"><i></i><span>Data logging</span></a>
+            <a class="ln d-sw" style="grid-column:2;grid-row:12" href="#j-2026-11-12"><i></i><span>Control loop logic</span></a>
+
+            <div class="ll d-el" style="grid-column:4">Electrical and PCB<br>KiCad</div>
+            <div class="lline d-el" style="grid-column:4;grid-row:3/31"></div>
+            <a class="ln d-el" style="grid-column:4;grid-row:3" href="#j-2026-11-03"><i></i><span>TinkerCAD sim</span></a>
+            <a class="ln d-el" style="grid-column:4;grid-row:16" href="#j-2026-11-16"><i></i><span>MOSFET circuits</span></a>
+            <a class="ln d-el" style="grid-column:4;grid-row:17" href="#j-2026-11-17"><i></i><span>Learning KiCad</span></a>
+            <a class="ln d-el" style="grid-column:4;grid-row:18" href="#j-2026-11-18"><i></i><span>First soldered PCB</span></a>
+            <a class="ln d-el" style="grid-column:4;grid-row:19" href="#j-2026-11-19"><i></i><span>PCB debug</span></a>
+            <a class="ln d-el" style="grid-column:4;grid-row:20" href="#j-2026-11-20"><i></i><span>Wiring harness</span></a>
+            <a class="ln d-el" style="grid-column:4;grid-row:21" href="#j-2026-11-21"><i></i><span>Full schematic</span></a>
+            <a class="ln d-el" style="grid-column:4;grid-row:22" href="#j-2026-11-22"><i></i><span>Main board protoboard</span></a>
+            <a class="ln d-el" style="grid-column:4;grid-row:23" href="#j-2026-11-23"><i></i><span>Sensor harnesses</span></a>
+            <a class="ln d-tl" style="grid-column:6;grid-row:24" href="#j-2026-11-24"><i></i><span>Schematic V2</span></a>
+                <a class="ln d-el" style="grid-column:4;grid-row:24" href="#j-2026-11-24"><i></i><span>Reservoir harness</span></a>
+            <a class="ln d-el" style="grid-column:4;grid-row:25" href="#j-2026-11-25"><i></i><span>MOSFET PCB and harnesses</span></a>
+            <a class="ln d-el" style="grid-column:4;grid-row:28" href="#j-2026-11-28"><i></i><span>Debugging a short</span></a>
+            <a class="ln d-el" style="grid-column:4;grid-row:30" href="#j-2026-11-30"><i></i><span>Connectors and rewiring</span></a>
+            <a class="ln d-ctl" style="grid-column:3;grid-row:30" href="#j-2026-11-30"><i></i><span>Flashing the F411</span></a>
+            <a class="ln d-me" style="grid-column:5;grid-row:30" href="#j-2026-11-30"><i></i><span>Shelf build and plumbing</span></a>
+
+            <div class="ll d-me" style="grid-column:5">Mechanical<br>CAD and 3D printing</div>
+            <div class="lline d-me" style="grid-column:5;grid-row:2/20"></div>
+            <a class="ln d-me" style="grid-column:5;grid-row:2" href="#j-2026-11-02"><i></i><span>Pod CAD</span></a>
+            <a class="ln d-me" style="grid-column:5;grid-row:12" href="#j-2026-11-12"><i></i><span>HMI CAD</span></a>
+            <a class="ln d-me" style="grid-column:5;grid-row:14" href="#j-2026-11-14"><i></i><span>V1 print</span></a>
+            <a class="ln d-me" style="grid-column:5;grid-row:15" href="#j-2026-11-15"><i></i><span>V2</span></a>
+            <a class="ln d-me" style="grid-column:5;grid-row:16" href="#j-2026-11-16"><i></i><span>V3</span></a>
+            <a class="ln d-me" style="grid-column:5;grid-row:17" href="#j-2026-11-17"><i></i><span>V4</span></a>
+            <a class="ln d-me" style="grid-column:5;grid-row:18" href="#j-2026-11-18"><i></i><span>V5</span></a>
+            <a class="ln d-me" style="grid-column:5;grid-row:19" href="#j-2026-11-19"><i></i><span>Enclosure sealed</span></a>
+
+            <div class="ll d-tl" style="grid-column:6">Linux and tools</div>
+            <a class="ln d-tl" style="grid-column:6;grid-row:7" href="#j-2026-11-07"><i></i><span>Ubuntu install</span></a>
+            <a class="ln d-tl" style="grid-column:6;grid-row:22" href="#j-2026-11-22"><i></i><span>Claude Code, terminal, GitHub</span></a>
+          </div>
+        </div>
+          </section>
           </article>
         </div>
       </div>
@@ -1327,33 +1576,44 @@ img.zoomable { cursor: zoom-in; }
       <div class="head">
         <a class="back" href="#home">← All projects</a><br><span class="eyebrow">Project 02</span><span class="pill live">Execution</span>
         <h2>Motorola RAZR with a slide-out QWERTY keyboard</h2>
-        <p class="sub">Retrofitting a flip Motorola RAZR into a modern Blackberry with a slide out keyboard, using a 2025 Motorola RAZR, a Blackberry Q10 keyboard, Arduino Micro, and Android dev tools to remove the RAZR internal screen and external screen application limitations and configurations.</p>
-        <ul class="list sub-list">
+        <p class="jumpm"><a href="#c1-media">Jump to Images and Videos &darr;</a></p>
+      </div>
+
+<div class="chapters introgrid" id="c1-intro-top">
+        <aside class="rail" aria-label="Project introduction">
+          <div class="rt">Intro</div>
+          <ol>
+            <li data-irail="c1-summary"><a href="#c1-summary">Summary</a></li>
+            <li data-irail="c1-links"><a href="#c1-links">Links</a></li>
+          </ol>
+        </aside>
+        <div class="content">
+      <div class="latest" id="c1-summary">
+        <div class="label">Summary</div>
+        <p>Retrofitting a flip Motorola RAZR into a modern Blackberry with a slide out keyboard, using a 2025 Motorola RAZR, a Blackberry Q10 keyboard, Arduino Micro, and Android dev tools to remove the RAZR internal screen and external screen application limitations and configurations.</p>
+        <ul class="list">
           <li>Arduino Micro to adapt Q10 board to Android system as USB keyboard.</li>
           <li>CAD to design for sliding mechanism created using OnShape.</li>
           <li>Using Android SDK tools to remove internal screen requirements.</li>
         </ul>
+        <div class="row" style="--n:2; margin-top: 20px">
+          <figure class="sk">
+            <figcaption><b>Initial sketch.</b> A RAZR phone sliding up to reveal a keyboard.</figcaption>
+            <img src="razr-cover.png" alt="Initial hand sketch of a RAZR phone sliding up to reveal a keyboard" loading="lazy">
+          </figure>
+          <figure class="sk">
+            <figcaption><b>Latest.</b> The donor RAZR torn apart, with its boards, cameras and batteries laid out on a table.</figcaption>
+            <img src="cover-razr-latest.jpg" alt="Latest: the donor RAZR torn apart, with its boards, cameras and batteries laid out on a table" loading="lazy">
+          </figure>
+        </div>
       </div>
 
-
-      <div class="latest" id="c1-latest">
-        <div class="label">Slideshow of Updates</div>
-        <div class="lshow" role="group" aria-roledescription="carousel" aria-label="RAZR process slideshow" tabindex="0">
-          <div class="lslides">
-            <figure class="lslide on"><figcaption><b><a href="#c1-intro">Goal.</a></b> Turn the Razr into a slide phone</figcaption><div class="lmedia"><img src="razr-goal.png" width="1628" height="825" alt="Handwritten goal: turn the Razr into a slide phone. No big screen, slide or rotate QWERTY, slightly taller, thinner than the full fold." loading="lazy"></div></figure>
-            <figure class="lslide"><figcaption><b><a href="#c1-intro">Initial design.</a></b> A slide-up mechanism with the Q10 keyboard under the screen</figcaption><div class="lmedia"><img src="razr-initial-design.png" width="1616" height="2140" alt="Sketch of the initial design: a slide-up mechanism with a BlackBerry Q10 keyboard under the screen, center of gravity marked, and a side view of the internal stack with keyboard, battery, Arduino, pass-through charger, main board and camera module." loading="lazy"></div></figure>
-            <figure class="lslide"><figcaption><b><a href="#c1-intro">Flat or hinge.</a></b> The first version will be flat</figcaption><div class="lmedia"><img src="razr-flat-vs-hinge.png" width="1541" height="1013" alt="Flat versus hinge comparison. Flat: sleek, easier to integrate screen wires, easier design. Hinge: super cool, size limited, physical position stops easier to implement. First version will be flat." loading="lazy"></div></figure>
-            <figure class="lslide"><figcaption><b><a href="#c1-intro">Rotated design.</a></b> A pivot-point idea, shelved for now</figcaption><div class="lmedia"><img src="razr-rotated-design.png" width="1603" height="1403" alt="Sketch of a rotated design with a pivot point, with open questions about where the battery and screen ribbon would go." loading="lazy"></div></figure>
-            <figure class="lslide"><figcaption><b><a href="#c1-intro">Open questions.</a></b> Batteries, a screen without camera bumps, screen orientation and the open and close sensor</figcaption><div class="lmedia"><img src="razr-open-questions.png" width="1788" height="1048" alt="Handwritten open questions: do I need both batteries, is there a screen without camera bumps, can the screen orientation be flipped, how does the open and close sensor work." loading="lazy"></div></figure>
-            <figure class="lslide"><figcaption><b><a href="#c1-teardown">Teardown.</a></b> Parts laid out, still connected by their ribbons</figcaption><div class="lmedia"><img src="razr-teardown-laid-out.jpg" width="1100" height="828" alt="The donor RAZR taken apart: the rear panel, main board with cameras, two batteries and the USB-C board laid out and joined by ribbon cables." loading="lazy"></div></figure>
-            <figure class="lslide"><figcaption><b><a href="#c1-teardown">Teardown.</a></b> Everything sorted into numbered bags</figcaption><div class="lmedia"><img src="razr-teardown-bags.jpg" width="1100" height="828" alt="Nine zip bags on a table, each labeled with a number and holding sorted parts: screws, main board, batteries, case, ribbons and the USB-C board." loading="lazy"></div></figure>
-            <figure class="lslide"><figcaption><b><a href="#c1-teardown">Teardown.</a></b> Rear half opened up: cameras, board and ribbon cables</figcaption><div class="lmedia"><img src="razr-teardown-rear.jpg" width="1100" height="828" alt="The opened rear half of the donor RAZR with cameras, board and ribbon cables" loading="lazy"></div></figure>
-            <figure class="lslide"><figcaption><b><a href="#c1-teardown">Teardown.</a></b> Both halves opened up, with a flat panel removed alongside</figcaption><div class="lmedia"><img src="razr-teardown-opened.jpg" width="722" height="959" alt="The opened phone with both halves showing internal parts, and a flat panel removed on the right." loading="lazy"></div></figure>
-            <figure class="lslide"><figcaption><b><a href="#c1-teardown">Teardown.</a></b> Main board with the cameras</figcaption><div class="lmedia"><img src="razr-teardown-mainboard.jpg" width="722" height="959" alt="The RAZR main board with copper shielding and a camera module, on a white table." loading="lazy"></div></figure>
-            <figure class="lslide"><figcaption><b><a href="#c1-teardown">Teardown.</a></b> Lower half: USB-C port, speaker and bottom board</figcaption><div class="lmedia"><img src="razr-teardown-lower.jpg" width="722" height="959" alt="The lower half of the phone with the USB-C port, speaker and bottom board in place." loading="lazy"></div></figure>
-            <figure class="lslide"><figcaption><b><a href="#c1-body">Body design.</a></b> Screen recording of the V3 assembly in Onshape</figcaption><div class="lmedia"><video controls muted playsinline preload="none" poster="poster.jpg" width="2550" height="1238" aria-label="Screen recording of the V3 body assembly in Onshape, viewed from the side, front and top"><source src="demo.mp4" type="video/mp4"></video></div></figure>
-          </div>
-          <div class="lbar"><button type="button" class="lprev" aria-label="Previous slide">&larr;</button><span class="lcount">1 / 12</span><button type="button" class="lnext" aria-label="Next slide">&rarr;</button></div>
+      <div class="latest" id="c1-links">
+        <div class="label">Links</div>
+        <ul class="list links-list">
+          <li><a href="https://drive.google.com/file/d/1E1YdGZxQlou4Xevd5c7-vfD_76FqWapn/view?usp=sharing">BOOX notebook with the sketches</a></li>
+        </ul>
+      </div>
         </div>
       </div>
 
@@ -1725,6 +1985,22 @@ for /f "tokens=2 delims=:" %P in ('adb shell pm list packages -3') do adb shell 
         </div>
       </div>
 
+      
+
+      <div class="chapters mediagrid" id="c1-media-top">
+        <aside class="rail" aria-label="Media">
+          <div class="rt">Media</div>
+          <ol><li data-mrail="m1-g1"><a href="#m1-g1">Design sketches</a></li><li data-mrail="m1-g2"><a href="#m1-g2">Teardown</a></li><li data-mrail="m1-g3"><a href="#m1-g3">Body design</a></li></ol>
+        </aside>
+        <div class="content">
+          <article class="chapter" id="c1-media">
+            <span class="eyebrow">Gallery</span>
+            <h3>Media</h3>
+            <div class="mdays"><section class="mday" id="m1-g1"><h4 class="mdh">Design sketches</h4><div class="mgrid"><button type="button" class="mth" data-k="img" data-src="razr-goal.png" aria-label="Goal. Turn the Razr into a slide phone. Open it larger."><img src="razr-goal.png" alt="" loading="lazy" decoding="async"></button><button type="button" class="mth" data-k="img" data-src="razr-initial-design.png" aria-label="Initial design. A slide-up mechanism with the Q10 keyboard under the screen. Open it larger."><img src="razr-initial-design.png" alt="" loading="lazy" decoding="async"></button><button type="button" class="mth" data-k="img" data-src="razr-flat-vs-hinge.png" aria-label="Flat or hinge. The first version will be flat. Open it larger."><img src="razr-flat-vs-hinge.png" alt="" loading="lazy" decoding="async"></button><button type="button" class="mth" data-k="img" data-src="razr-rotated-design.png" aria-label="Rotated design. A pivot-point idea, shelved for now. Open it larger."><img src="razr-rotated-design.png" alt="" loading="lazy" decoding="async"></button><button type="button" class="mth" data-k="img" data-src="razr-open-questions.png" aria-label="Open questions. Batteries, a screen without camera bumps, screen orientation and the open and close sensor. Open it larger."><img src="razr-open-questions.png" alt="" loading="lazy" decoding="async"></button></div></section><section class="mday" id="m1-g2"><h4 class="mdh">Teardown</h4><div class="mgrid"><button type="button" class="mth" data-k="img" data-src="razr-teardown-laid-out.jpg" aria-label="Teardown. Parts laid out, still connected by their ribbons. Open it larger."><img src="razr-teardown-laid-out.jpg" alt="" loading="lazy" decoding="async"></button><button type="button" class="mth" data-k="img" data-src="razr-teardown-bags.jpg" aria-label="Teardown. Everything sorted into numbered bags. Open it larger."><img src="razr-teardown-bags.jpg" alt="" loading="lazy" decoding="async"></button><button type="button" class="mth" data-k="img" data-src="razr-teardown-rear.jpg" aria-label="Teardown. Rear half opened up: cameras, board and ribbon cables. Open it larger."><img src="razr-teardown-rear.jpg" alt="" loading="lazy" decoding="async"></button><button type="button" class="mth" data-k="img" data-src="razr-teardown-opened.jpg" aria-label="Teardown. Both halves opened up, with a flat panel removed alongside. Open it larger."><img src="razr-teardown-opened.jpg" alt="" loading="lazy" decoding="async"></button><button type="button" class="mth" data-k="img" data-src="razr-teardown-mainboard.jpg" aria-label="Teardown. Main board with the cameras. Open it larger."><img src="razr-teardown-mainboard.jpg" alt="" loading="lazy" decoding="async"></button><button type="button" class="mth" data-k="img" data-src="razr-teardown-lower.jpg" aria-label="Teardown. Lower half: USB-C port, speaker and bottom board. Open it larger."><img src="razr-teardown-lower.jpg" alt="" loading="lazy" decoding="async"></button></div></section><section class="mday" id="m1-g3"><h4 class="mdh">Body design</h4><div class="mgrid"><button type="button" class="mth isvid" data-k="vid" data-src="demo.mp4" data-poster="poster.jpg" aria-label="Body design. Screen recording of the V3 assembly in Onshape. Open it larger."><img src="poster.jpg" alt="" loading="lazy" decoding="async"></button></div></section></div>
+          </article>
+        </div>
+      </div>
+
       <nav class="next" aria-label="Project navigation"><a href="#plant">← Previous: Autonomous Plant Wall</a><a href="#beamng">Next: BeamNG test track →</a></nav>
     </section>
 
@@ -1732,28 +2008,36 @@ for /f "tokens=2 delims=:" %P in ('adb shell pm list packages -3') do adb shell 
       <div class="head">
         <a class="back" href="#home">← All projects</a><br><span class="eyebrow">Project 03</span><span class="pill live">Execution</span>
         <h2>Creating a test track for BeamNG</h2>
-        <p class="sub">Added a test track to the soft-body simulation program, BeamNG.drive, in order to learn the BeamNG modding system. Focused on learning about the PBR texture system, track topography accuracy, and track surface behavior and friction accuracy. Long term goals include validating accuracy of real-world driving data compared to the model.</p>
-        <ul class="list sub-list">
+        <p class="jumpm"><a href="#c2-media">Jump to Images and Videos &darr;</a></p>
+      </div>
+
+<div class="chapters introgrid" id="c2-intro-top">
+        <aside class="rail" aria-label="Project introduction">
+          <div class="rt">Intro</div>
+          <ol>
+            <li data-irail="c2-summary"><a href="#c2-summary">Summary</a></li>
+          </ol>
+        </aside>
+        <div class="content">
+      <div class="latest" id="c2-summary">
+        <div class="label">Summary</div>
+        <p>Added a test track to the soft-body simulation program, BeamNG.drive, in order to learn the BeamNG modding system. Focused on learning about the PBR texture system, track topography accuracy, and track surface behavior and friction accuracy. Long term goals include validating accuracy of real-world driving data compared to the model.</p>
+        <ul class="list">
           <li>Pulled GPS data of real world track and implement into BeamNG as a new mod.</li>
           <li>Selected the Bosch Flat Rock proving ground as the location in order to compare the real-world experience to the modelled track.</li>
           <li>Future plans to the project involve integrating an active ESP System into BeamNG, using a wet bench with pressure transducers and Lua programs to integrate brake pressures, and Canalyzer for CAN communication.</li>
         </ul>
+        <div class="row" style="--n:2; margin-top: 20px">
+          <figure class="sk">
+            <figcaption><b>Initial.</b> The raw real-world terrain preview in MapNG.</figcaption>
+            <img src="cover-beamng-initial.jpg" alt="Initial: the raw real-world terrain preview in MapNG" loading="lazy">
+          </figure>
+          <figure class="sk">
+            <figcaption><b>Latest.</b> A car jumping the hills on the BeamNG test track.</figcaption>
+            <img src="cover-beamng-latest.jpg" alt="Latest: a car jumping the hills on the BeamNG test track" loading="lazy">
+          </figure>
+        </div>
       </div>
-
-      <div class="latest" id="c2-latest">
-        <div class="label">Slideshow of Updates</div>
-        <div class="lshow" role="group" aria-roledescription="carousel" aria-label="BeamNG process slideshow" tabindex="0">
-          <div class="lslides">
-            <figure class="lslide on"><figcaption><b><a href="#c2-data">Base map data.</a></b> MapNG 3D preview of the Flat Rock area</figcaption><div class="lmedia"><img src="beamng-mapng.jpg" width="1906" height="888" alt="MapNG 3D preview of the Flat Rock area with satellite imagery draped over the terrain, and the MapNG settings panel on the left." loading="lazy"></div></figure>
-            <figure class="lslide"><figcaption><b><a href="#c2-edit">Editing the base map.</a></b> The base map resolution up close in MS Paint: it is rough</figcaption><div class="lmedia"><img src="beamng-paint-smooth.jpg" width="1321" height="940" alt="MS Paint open on a zoomed in section of the base terrain texture, showing large blurry pixels of road, grass and trees." loading="lazy"></div></figure>
-            <figure class="lslide"><figcaption><b><a href="#c2-build">Terrain 1.</a></b> Early terrain painting and trees</figcaption><div class="lmedia"><img src="beamng-terrain-1.jpg" width="1800" height="698" alt="In-game view of the painted terrain, with a buggy on a pale gravel surface, grass and autumn trees" loading="lazy"></div></figure>
-            <figure class="lslide"><figcaption><b><a href="#c2-build">Terrain 2.</a></b> Early terrain painting and trees</figcaption><div class="lmedia"><img src="beamng-progress.jpg" width="1600" height="853" alt="In-game view of a buggy on a painted dirt track beside a line of autumn trees" loading="lazy"></div></figure>
-            <figure class="lslide"><figcaption><b><a href="#c2-spawn">Spawn points.</a></b> Adding a spawn in World Editor</figcaption><div class="lmedia"><img src="beamng-world-editor.jpg" width="2550" height="1338" alt="BeamNG World Editor with a spawn sphere named spawn_ESP selected on a gravel road beside a parked SUV, and its properties in the Inspector panel." loading="lazy"></div></figure>
-            <figure class="lslide"><figcaption><b><a href="#c2-spawn">Spawn points.</a></b> info.json</figcaption><div class="lmedia"><img src="beamng-infojson.png" width="404" height="219" alt="info.json excerpt: defaultSpawnPointName spawn_102, and a spawnPoints list with entries for 102 Building Parking Lot and ESP Runup, each with translationId, objectname and preview image." loading="lazy"></div></figure>
-            <figure class="lslide"><figcaption><b><a href="#c2-spawn">Spawn points.</a></b> Main menu</figcaption><div class="lmedia"><img src="beamng-spawn-menu.jpg" width="2526" height="1157" alt="BeamNG freeroam location menu for Bosch Flat Rock Proving Ground, with four spawn choices: 102 Building Parking Lot, ESP Runup, 20/30% Hills and VDA." loading="lazy"></div></figure>
-            <figure class="lslide"><figcaption><b><a href="#c2-spawn">Spawn points.</a></b> In-game menu</figcaption><div class="lmedia"><img src="beamng-spawn-ingame-menu.jpg" width="2136" height="1133" alt="BeamNG in-game map over Bosch Flat Rock with a Points of Interest list of quicktravel points: 102 Building Parking Lot, 20/30% Hills, ESP Runup and VDA." loading="lazy"></div></figure>
-          </div>
-          <div class="lbar"><button type="button" class="lprev" aria-label="Previous slide">&larr;</button><span class="lcount">1 / 8</span><button type="button" class="lnext" aria-label="Next slide">&rarr;</button></div>
         </div>
       </div>
 
@@ -2075,6 +2359,22 @@ for /f "tokens=2 delims=:" %P in ('adb shell pm list packages -3') do adb shell 
         </div>
       </div>
 
+      
+
+      <div class="chapters mediagrid" id="c2-media-top">
+        <aside class="rail" aria-label="Media">
+          <div class="rt">Media</div>
+          <ol><li data-mrail="m2-g1"><a href="#m2-g1">Base map</a></li><li data-mrail="m2-g2"><a href="#m2-g2">Terrain</a></li><li data-mrail="m2-g3"><a href="#m2-g3">Spawn points</a></li></ol>
+        </aside>
+        <div class="content">
+          <article class="chapter" id="c2-media">
+            <span class="eyebrow">Gallery</span>
+            <h3>Media</h3>
+            <div class="mdays"><section class="mday" id="m2-g1"><h4 class="mdh">Base map</h4><div class="mgrid"><button type="button" class="mth" data-k="img" data-src="beamng-mapng.jpg" aria-label="Base map data. MapNG 3D preview of the Flat Rock area. Open it larger."><img src="beamng-mapng.jpg" alt="" loading="lazy" decoding="async"></button><button type="button" class="mth" data-k="img" data-src="beamng-paint-smooth.jpg" aria-label="Editing the base map. The base map resolution up close in MS Paint: it is rough. Open it larger."><img src="beamng-paint-smooth.jpg" alt="" loading="lazy" decoding="async"></button></div></section><section class="mday" id="m2-g2"><h4 class="mdh">Terrain</h4><div class="mgrid"><button type="button" class="mth" data-k="img" data-src="beamng-terrain-1.jpg" aria-label="Terrain 1. Early terrain painting and trees. Open it larger."><img src="beamng-terrain-1.jpg" alt="" loading="lazy" decoding="async"></button><button type="button" class="mth" data-k="img" data-src="beamng-progress.jpg" aria-label="Terrain 2. Early terrain painting and trees. Open it larger."><img src="beamng-progress.jpg" alt="" loading="lazy" decoding="async"></button></div></section><section class="mday" id="m2-g3"><h4 class="mdh">Spawn points</h4><div class="mgrid"><button type="button" class="mth" data-k="img" data-src="beamng-world-editor.jpg" aria-label="Spawn points. Adding a spawn in World Editor. Open it larger."><img src="beamng-world-editor.jpg" alt="" loading="lazy" decoding="async"></button><button type="button" class="mth" data-k="img" data-src="beamng-infojson.png" aria-label="Spawn points. info.json. Open it larger."><img src="beamng-infojson.png" alt="" loading="lazy" decoding="async"></button><button type="button" class="mth" data-k="img" data-src="beamng-spawn-menu.jpg" aria-label="Spawn points. Main menu. Open it larger."><img src="beamng-spawn-menu.jpg" alt="" loading="lazy" decoding="async"></button><button type="button" class="mth" data-k="img" data-src="beamng-spawn-ingame-menu.jpg" aria-label="Spawn points. In-game menu. Open it larger."><img src="beamng-spawn-ingame-menu.jpg" alt="" loading="lazy" decoding="async"></button></div></section></div>
+          </article>
+        </div>
+      </div>
+
       <nav class="next" aria-label="Project navigation"><a href="#razr">← Previous: RAZR keyboard</a><a href="#about">About me →</a></nav>
     </section>
 
@@ -2113,11 +2413,11 @@ for /f "tokens=2 delims=:" %P in ('adb shell pm list packages -3') do adb shell 
 
   /* background per page: colours at the top (a) and bottom (b) of the page, base / horizon glow / upper tint, plus horizon height */
   var PAL = {
-    home:   { a: { base: [0, 0, 0],    g1: [34, 50, 78],  g2: [18, 28, 46] },  b: { base: [0, 0, 0],    g1: [44, 62, 100], g2: [22, 34, 58] },  hz: [72, 72] },
-    plant:   { a: { base: [3, 16, 12],  g1: [24, 136, 92], g2: [10, 72, 52] },  b: { base: [6, 18, 10],  g1: [88, 168, 88], g2: [44, 98, 54] },  hz: [76, 52] },
-    razr: { a: { base: [4, 10, 30],  g1: [34, 84, 196], g2: [16, 44, 108] }, b: { base: [4, 16, 30],  g1: [22, 152, 198], g2: [12, 88, 120] }, hz: [76, 52] },
-    beamng:  { a: { base: [10, 6, 24],  g1: [78, 44, 170], g2: [40, 22, 92] },  b: { base: [18, 6, 28],  g1: [160, 64, 176], g2: [92, 30, 112] }, hz: [76, 52] },
-    about:  { a: { base: [0, 0, 0],    g1: [34, 50, 78],  g2: [18, 28, 46] },  b: { base: [0, 0, 0],    g1: [34, 50, 78],  g2: [18, 28, 46] },  hz: [72, 72] }
+    home:   { a: { base: [0, 0, 0], g1: [0, 0, 0], g2: [0, 0, 0] },  b: { base: [0, 0, 0], g1: [0, 0, 0], g2: [0, 0, 0] },  hz: [72, 72] },
+    plant:   { a: { base: [131, 159, 175], g1: [131, 159, 175], g2: [131, 159, 175] },  b: { base: [131, 159, 175], g1: [131, 159, 175], g2: [131, 159, 175] },  hz: [76, 52] },
+    razr: { a: { base: [129, 146, 187], g1: [129, 146, 187], g2: [129, 146, 187] }, b: { base: [129, 146, 187], g1: [129, 146, 187], g2: [129, 146, 187] }, hz: [76, 52] },
+    beamng:  { a: { base: [167, 141, 185], g1: [167, 141, 185], g2: [167, 141, 185] },  b: { base: [167, 141, 185], g1: [167, 141, 185], g2: [167, 141, 185] }, hz: [76, 52] },
+    about:  { a: { base: [0, 0, 0], g1: [0, 0, 0], g2: [0, 0, 0] },  b: { base: [0, 0, 0], g1: [0, 0, 0], g2: [0, 0, 0] },  hz: [72, 72] }
   };
   var current = 'home';
   var cur = null, tgt = null, raf = 0;
@@ -2602,11 +2902,11 @@ for /f "tokens=2 delims=:" %P in ('adb shell pm list packages -3') do adb shell 
   if (grid) {
     var from = +grid.getAttribute('data-from'), to = +grid.getAttribute('data-to');
     var lh = document.createElement('div');
-    lh.className = 'lh'; lh.style.gridRow = '1'; lh.style.gridColumn = '1'; lh.textContent = 'Nov 2026';
+    lh.className = 'lh'; lh.style.gridRow = '1'; lh.style.gridColumn = '1'; lh.textContent = 'Nov';
     grid.insertBefore(lh, grid.firstChild);
     for (var d = from; d <= to; d++) {
       var c = document.createElement('div');
-      c.className = 'ld'; c.style.gridRow = '1'; c.style.gridColumn = String(d); c.textContent = String(d);
+      c.className = 'ld'; c.style.gridColumn = '1'; c.style.gridRow = String(d); c.textContent = String(d);
       grid.insertBefore(c, grid.children[1]);
     }
   }
@@ -2803,8 +3103,30 @@ for /f "tokens=2 delims=:" %P in ('adb shell pm list packages -3') do adb shell 
   /* Requirement tracking. When the requirements are linked to GitHub, fill this in, for example:
      'rSys1': { status: 'In progress', url: 'https://github.com/amirahmani/Plant_Wall/issues/19' }
      status is 'Not started', 'In progress' or 'Verified'. */
-  var REQ = {};
-  var SYM = { 'Not started': ['○', ''], 'In progress': ['◐', 'st-ip'], 'Verified': ['●', 'st-ok'] };
+  var REQ = {
+    'rSys1': { status: 'Implemented' },
+    'rSys2': { status: 'Implemented', note: "All valves are normally closed" },
+    'rSys3': { status: 'Implemented', note: "Project scope changed. Proven out with 4 plants on 2 rows" },
+    'rSys5': { status: 'Implemented', note: "Controls and functionality in place, working on 4/6 plants. Hardware issue for the remaining 2." },
+    'rSys6': { status: 'Cancelled', note: "Scope of project changed due to intended wall limitations, 2 rows of 3 plants as final design" },
+    'rSys7': { status: 'In progress', note: "Initial testing in progress, on track to pass" },
+    'rMech1': { status: 'Implemented', note: "All hardware readily available" },
+    'rMech2': { status: 'Implemented' },
+    'rMech3': { status: 'Implemented', note: "Reservoir can be filled easily with an additional container, or by removing using the quick disconnect hose." },
+    'rMech4': { status: 'Cancelled', note: "Scope of projects changed to allow user selected, plant pod and row designs removed from the project" },
+    'rMech5': { status: 'Cancelled', note: "Scope of project changed on 11/16, using a smaller wall with limited height. Scope adjusted for cooking based plants, final height set on this. System prove out not installed on the wall, and does not reflect the intended heights." },
+    'rElec1': { status: 'Implemented', note: "External 12V power supply used with MOSFETs" },
+    'rElec2': { status: 'Implemented', note: "External 12V power supply used with MOSFETs" },
+    'rElec3': { status: 'Implemented', note: "Using 5V with analog in" },
+    'rElec4': { status: 'Implemented', note: "Using 5V with analog in" },
+    'rElec5': { status: 'Implemented' },
+    'rSw1': { status: 'Implemented' },
+    'rSw2': { status: 'Implemented', note: "Light controls implemented to work per plant instead. Hardware broken out to the 6 plants." },
+    'rSw3': { status: 'Implemented', note: "Implemented feedback control with humidity sensors, feed forward with flow rate sensor. Implemented additional supporting logic for various learning and automation to limit user required concurrent actions." },
+    'rSw4': { status: 'Implemented' },
+    'rSw6': { status: 'Cancelled', note: "Scope changed, implemented software principle YAGNI. Overly complex and expensive with little to no benefit." }
+  };
+  var SYM = { 'Not started': ['○', ''], 'In progress': ['◐', 'st-ip'], 'Verified': ['●', 'st-ok'], 'Implemented': ['●', 'st-ok'], 'Cancelled': ['✕', 'st-x'] };
   ['c0-regs', 'c1-req', 'c2-req'].forEach(function (sid) {
     var sec = document.getElementById(sid);
     if (!sec) return;
@@ -2812,7 +3134,7 @@ for /f "tokens=2 delims=:" %P in ('adb shell pm list packages -3') do adb shell 
       return li.querySelector(':scope > .id') && li.children[1];
     });
     if (!items.length) return;
-    var cnt = { 'Verified': 0, 'In progress': 0, 'Not started': 0, none: 0 };
+    var cnt = { 'Implemented': 0, 'Cancelled': 0, 'Verified': 0, 'In progress': 0, 'Not started': 0, none: 0 };
     items.forEach(function (li) {
       var id = li.querySelector(':scope > .id').textContent.trim();
       var info = REQ[id] || {};
@@ -2823,10 +3145,13 @@ for /f "tokens=2 delims=:" %P in ('adb shell pm list packages -3') do adb shell 
       var chip = document.createElement('span');
       chip.className = 'st ' + SYM[st][1];
       chip.textContent = SYM[st][0] + ' ' + st;
-      var note = document.createElement('span');
-      note.className = 'rnote' + (info.note ? '' : ' empty');
-      note.textContent = 'Note: ' + (info.note || 'none yet');
-      box.appendChild(chip); box.appendChild(note);
+      box.appendChild(chip);
+      if (info.note) {
+        var note = document.createElement('span');
+        note.className = 'rnote';
+        note.textContent = 'Note: ' + info.note;
+        box.appendChild(note);
+      }
       var body = li.children[1], sub = body.querySelector(':scope > ul');
       if (sub) body.insertBefore(box, sub); else body.appendChild(box);
     });
@@ -2891,9 +3216,10 @@ for /f "tokens=2 delims=:" %P in ('adb shell pm list packages -3') do adb shell 
 
 <script>
 (function () {
+['c0', 'c1', 'c2'].forEach(function (P) {
   /* Plant Wall: the other left panel stays on screen as a tab, so it is always visible and selectable */
-  var introGrid = document.getElementById('c0-intro-top');
-  var init = document.getElementById('c0-init');
+  var introGrid = document.getElementById(P + '-intro-top');
+  var init = document.getElementById(P + '-init');
   if (!introGrid || !init) return;
   var phaseGrid = init.closest('.chapters');
   if (!phaseGrid) return;
@@ -2935,13 +3261,23 @@ for /f "tokens=2 delims=:" %P in ('adb shell pm list packages -3') do adb shell 
     var old = el.querySelector('.rt2'); if (old) old.remove();
     if (inIntro) { /* Media is not a phase: it gets its own heading under the phase */
       var h2 = document.createElement('div'); h2.className = 'rt rt2'; h2.style.marginTop = '18px';
-      var ma = document.createElement('a'); ma.href = '#c0-media'; ma.textContent = 'Media'; h2.appendChild(ma);
+      var ma = document.createElement('a'); ma.href = '#' + P + '-media'; ma.textContent = 'Media'; h2.appendChild(ma);
       el.appendChild(h2);
     }
   }
   function sync() {
     var view = introGrid.closest('[data-view]');
     if (!view || view.hidden) { el.hidden = true; document.body.classList.remove('has-peek'); return; }
+    /* in the media section only the media tree shows: no intro or phases panes, no peek */
+    var mgrid = document.getElementById(P + '-media-top');
+    if (mgrid && mgrid.getBoundingClientRect().top < window.innerHeight * 0.5) {
+      var s0 = introRail.style;
+      s0.position = ''; s0.left = ''; s0.width = ''; s0.top = ''; s0.clipPath = ''; phaseRail.style.top = '';
+      introRail.style.visibility = 'hidden'; phaseRail.style.visibility = 'hidden';
+      el.hidden = true; document.body.classList.remove('has-peek'); document.body.classList.remove('has-peek-low');
+      return;
+    }
+    introRail.style.visibility = ''; phaseRail.style.visibility = '';
     /* a peek shows only while the real tree it stands in for is off screen, so the two never overlap */
     var ir = introRail.getBoundingClientRect();
     var pr2 = phaseRail.getBoundingClientRect();
@@ -2977,6 +3313,7 @@ for /f "tokens=2 delims=:" %P in ('adb shell pm list packages -3') do adb shell 
   window.addEventListener('resize', onS);
   window.addEventListener('hashchange', onS);
   sync();
+});
 })();
 </script>
 
@@ -3129,7 +3466,8 @@ for /f "tokens=2 delims=:" %P in ('adb shell pm list packages -3') do adb shell 
 <script>
 (function () {
   /* media gallery: one viewer for every photo and video, with arrows and the keyboard */
-  var items = Array.prototype.slice.call(document.querySelectorAll('#c0-media .mth'));
+  ['#c0-media', '#c1-media', '#c2-media'].forEach(function (sel) {
+  var items = Array.prototype.slice.call(document.querySelectorAll(sel + ' .mth'));
   if (!items.length) return;
   var lb = document.createElement('div');
   lb.className = 'mlb'; lb.hidden = true;
@@ -3164,6 +3502,7 @@ for /f "tokens=2 delims=:" %P in ('adb shell pm list packages -3') do adb shell 
     if (e.key === 'Escape') close();
     else if (e.key === 'ArrowLeft') show(cur - 1);
     else if (e.key === 'ArrowRight') show(cur + 1);
+  });
   });
 })();
 </script>
