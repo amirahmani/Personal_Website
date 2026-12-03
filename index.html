@@ -873,6 +873,37 @@ footer { margin-inline: -16px; padding-inline: 16px; }
 @media (max-width: 860px) { .v-home, .v-about { max-width: none; } }
 .top .inner { max-width: none; margin: 0; }
 .rail .rt, .rail .rt a, .rail.peeker .rt, .rail.peeker .rt a { font-weight: 900; font-size: 13.5px; letter-spacing: .1em; -webkit-text-stroke: .7px currentColor; }
+/* consistent reading width on every screen; home text at the summary's size */
+.v-home, .v-about { max-width: 1100px; }
+@media (min-width: 961px) {
+  .chapters { grid-template-columns: minmax(var(--railw, 140px), 1fr) minmax(0, 1100px) minmax(0, 1fr); }
+  .chapters > .rail { grid-column: 1; }
+  .chapters > .content { grid-column: 2; max-width: none; width: auto; }
+  .introgrid > .content { grid-column: 2; }
+}
+.v-home .intro h1 { font-family: var(--font-body); font-size: 13.5px; font-weight: 700; line-height: 1.55; letter-spacing: 0; margin: 0; }
+.v-home .intro .lede { font-size: 13.5px; font-weight: 400; margin-top: 8px; }
+.v-home .intro { padding: 18px 22px; }
+.card h3 { font-family: var(--font-body); font-size: 13.5px; font-weight: 700; letter-spacing: 0; }
+.card p, .card .go { font-size: 13.5px; }
+.card .num { font-size: 12px; }
+.card .cover.pair { aspect-ratio: 4 / 3; }
+.head { max-width: 1100px; }
+@media (min-width: 961px) {
+  .v-plant, .v-razr, .v-beamng { display: grid; grid-template-columns: minmax(var(--railw, 140px), 1fr) minmax(0, 1100px) minmax(0, 1fr); column-gap: 36px; align-content: start; }
+  .v-plant[hidden], .v-razr[hidden], .v-beamng[hidden] { display: none; }
+  .v-plant > .head, .v-razr > .head, .v-beamng > .head { grid-column: 2; max-width: none; margin: 0; width: auto; }
+  .v-plant > nav.next, .v-razr > nav.next, .v-beamng > nav.next { grid-column: 2; }
+  .v-plant > .chapters, .v-razr > .chapters, .v-beamng > .chapters { grid-column: 1 / -1; grid-template-columns: subgrid; }
+  .chapters > .content { grid-column: 2; }
+  .chapters > .rail { width: var(--railw, 140px); justify-self: start; }
+}
+.v-plant a:visited { color: #000; }
+.v-plant .panel a:visited, .v-plant .callout a:visited, .v-plant .sk a:visited, .v-plant .lscroll a:visited, .v-plant .jstrip a:visited, .v-plant .pg-track > .part a:visited, .v-plant .pg-track > .board a:visited, .v-plant .slot a:visited, .v-plant .head a:visited, .v-plant .intro a:visited, .v-plant .facts a:visited, .v-plant .specs a:visited, .v-plant .bomtable a:visited, .v-plant .fp a:visited, .v-plant .reqs > li a:visited, .v-plant .about-text a:visited, .v-plant .phasebox a:visited { color: #fff; }
+.v-razr a:visited { color: #000; }
+.v-razr .panel a:visited, .v-razr .callout a:visited, .v-razr .sk a:visited, .v-razr .lscroll a:visited, .v-razr .jstrip a:visited, .v-razr .pg-track > .part a:visited, .v-razr .pg-track > .board a:visited, .v-razr .slot a:visited, .v-razr .head a:visited, .v-razr .intro a:visited, .v-razr .facts a:visited, .v-razr .specs a:visited, .v-razr .bomtable a:visited, .v-razr .fp a:visited, .v-razr .reqs > li a:visited, .v-razr .about-text a:visited, .v-razr .phasebox a:visited { color: #fff; }
+.v-beamng a:visited { color: #000; }
+.v-beamng .panel a:visited, .v-beamng .callout a:visited, .v-beamng .sk a:visited, .v-beamng .lscroll a:visited, .v-beamng .jstrip a:visited, .v-beamng .pg-track > .part a:visited, .v-beamng .pg-track > .board a:visited, .v-beamng .slot a:visited, .v-beamng .head a:visited, .v-beamng .intro a:visited, .v-beamng .facts a:visited, .v-beamng .specs a:visited, .v-beamng .bomtable a:visited, .v-beamng .fp a:visited, .v-beamng .reqs > li a:visited, .v-beamng .about-text a:visited, .v-beamng .phasebox a:visited { color: #fff; }
 ::selection { background: #ffff66; color: #000; }
 @media (max-width: 560px) {
   .ptab .pt { font-size: 10.5px; } .ptab .ring { width: 48px; }
