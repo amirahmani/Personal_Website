@@ -393,7 +393,7 @@ a:focus-visible, button:focus-visible, .gallery:focus-visible, .code:focus-visib
   .vee .vc span { font-size: 12.5px; }
   .vee .vlink { margin: 0 4px; }
 }
-.rail.peeker { position: fixed; top: 96px; bottom: auto; width: 140px; max-height: none; overflow: visible; z-index: 15; padding-right: 0; }
+.rail.peeker { position: fixed; top: 96px; bottom: auto; width: var(--railw, 140px); max-height: none; overflow: visible; z-index: 15; padding-right: 0; }
 .rail.peeker[hidden] { display: none; }
 .rail.peeker li.dim { opacity: .4; }
 .rail.peeker li.dim:hover { opacity: 1; }
@@ -420,7 +420,7 @@ a:focus-visible, button:focus-visible, .gallery:focus-visible, .code:focus-visib
 .pager .pedge { position: absolute; top: 120px; right: 6px; z-index: 2; height: 56px; width: 44px; background: rgba(5,5,10,.85); }
 .pager .pedge[hidden] { display: none; }
 @media (prefers-reduced-motion: reduce) { .pg-track { transition: none; } .pg-track > .pg-page { transition: none; } }
-.chapters { display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 36px; margin-top: 56px; }
+.chapters { display: grid; grid-template-columns: var(--railw, 140px) minmax(0, 1fr); gap: 36px; margin-top: 56px; }
 .rail { position: sticky; top: 96px; align-self: start; font-size: 13px; }
 .rail ol { padding-left: 14px; gap: 10px; }
 .rail .sub { margin-left: 0; }
@@ -863,6 +863,16 @@ figcaption { border-top: 1px solid rgba(255, 255, 255, .4); padding-top: 4px; }
 .v-home .intro { border-color: #6b4a22; }
 footer { border-top: 2px solid #6b4a22; }
 #c1-summary > ul, #c2-summary > ul { margin-top: 12px; }
+/* full-width page: header and footer reach the screen edges, the left tree sits at the screen's left edge and scales with the screen */
+:root { --railw: clamp(140px, 11vw, 240px); }
+.wrap { max-width: none; }
+.v-home, .v-about { max-width: 1240px; margin-inline: auto; }
+.introgrid .latest { max-width: 1100px; }
+footer { margin-inline: -16px; padding-inline: 16px; }
+.vee .vc { height: auto; min-height: 112px; overflow: visible; }
+@media (max-width: 860px) { .v-home, .v-about { max-width: none; } }
+.top .inner { max-width: none; margin: 0; }
+.rail .rt, .rail .rt a, .rail.peeker .rt, .rail.peeker .rt a { font-weight: 900; font-size: 13.5px; letter-spacing: .1em; -webkit-text-stroke: .7px currentColor; }
 ::selection { background: #ffff66; color: #000; }
 @media (max-width: 560px) {
   .ptab .pt { font-size: 10.5px; } .ptab .ring { width: 48px; }
@@ -3291,7 +3301,7 @@ for /f "tokens=2 delims=:" %P in ('adb shell pm list packages -3') do adb shell 
     if (lastLi && ig.bottom - h < 96 && gr.bottom > Math.min(phaseRail.offsetHeight, window.innerHeight - 190) + 150) {
       var lt = lastLi.offsetTop, lh = lastLi.offsetHeight;
       var top = Math.max(ig.bottom - h, 96 - lt);
-      is.position = 'fixed'; is.left = pr2.left + 'px'; is.width = '140px'; is.top = top + 'px';
+      is.position = 'fixed'; is.left = pr2.left + 'px'; is.width = pr2.width + 'px'; is.top = top + 'px';
       is.clipPath = 'inset(' + Math.max(0, 96 - top) + 'px 0 0 0)';
       phaseRail.style.top = (96 + lh + 24) + 'px';
     } else {
