@@ -976,6 +976,80 @@ html[data-page=plant] .sky, html[data-page=razr] .sky, html[data-page=beamng] .s
 .v-home .intro .lede { font-size: 17px; margin-top: 10px; }
 .v-home .intro { padding: 22px 26px; }
 @media (max-width: 560px) { .v-home .intro h1 { font-size: 18px; } .v-home .intro .lede { font-size: 15px; } }
+/* summary: key photos gallery between Initial and Latest */
+#c0-summary .row, #c1-summary .row, #c2-summary .row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.sk.gal .gview { position: relative; }
+.sk.gal .gtrack { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; height: 440px; }
+.sk.gal .gtrack::-webkit-scrollbar { display: none; }
+.sk.gal .gslide { flex: 0 0 100%; scroll-snap-align: start; display: flex; flex-direction: column; height: 100%; min-width: 0; }
+.sk.gal .gslide img { flex: 1 1 auto; min-height: 0; height: auto !important; width: 100% !important; object-fit: contain; background: #05050a; }
+.sk.gal .gslide img[src$=".png"] { background: #fff; }
+.sk.gal .gcap { font-size: 12.5px; line-height: 1.4; color: #fff; padding: 8px 2px 0; min-height: 3.9em; }
+.sk.gal .gcap b { font-weight: 700; }
+.sk.gal .gcount { float: right; margin-left: 8px; font-family: "Courier New", monospace; font-size: 12px; }
+.sk.gal .gbtn { position: absolute; top: calc(50% - 40px); width: 34px; height: 54px; border: 2px solid #fff; background: rgba(0,0,0,.55); color: #fff; font-size: 26px; line-height: 1; cursor: pointer; border-radius: 0; padding: 0; }
+.sk.gal .gbtn:hover { background: rgba(0,0,0,.8); }
+.sk.gal .gprev { left: 6px; } .sk.gal .gnext { right: 6px; }
+@media (max-width: 860px) { #c0-summary .row, #c1-summary .row, #c2-summary .row { grid-template-columns: minmax(0, 1fr); } }
+#c0-summary .sk figcaption { min-height: 6.3em; }
+#c1-summary .sk figcaption, #c2-summary .sk figcaption { min-height: 4.8em; }
+/* key photos: a vertical feed */
+.sk.gal .gtrack { flex-direction: column; overflow-x: hidden; overflow-y: auto; scroll-snap-type: y mandatory; scrollbar-width: thin; scrollbar-color: rgba(255,255,255,.5) transparent; }
+.sk.gal .gtrack::-webkit-scrollbar { display: block; width: 6px; }
+.sk.gal .gtrack::-webkit-scrollbar-thumb { background: rgba(255,255,255,.5); }
+.sk.gal .gslide { flex: 0 0 100%; height: 100%; padding-right: 10px; }
+.sk.gal .gbtn { display: none; }
+/* key photos feed: natural photo height, no bars */
+.sk.gal .gtrack { scroll-snap-type: y proximity; }
+.sk.gal .gslide { flex: 0 0 auto; height: auto; margin-bottom: 18px; }
+.sk.gal .gslide img { flex: 0 0 auto; width: 100% !important; height: auto !important; object-fit: initial; background: transparent; }
+.sk.gal .gslide img[src$=".png"] { background: #fff; }
+.sk.gal .gslide { margin-bottom: 6px; }
+.sk.gal .gcap { min-height: 0; padding: 6px 2px 4px; }
+/* initial sketches: fit the whole drawing */
+#c0-summary .sk img[src="plant-concept.png"], #c1-summary .sk:first-child img { object-fit: contain; object-position: 50% 50%; background: #fff; }
+
+.sk.gal .gcount { float: none; display: block; text-align: right; margin: 0; }
+/* key photos: the feed fills the whole box, counter floats on top */
+.sk.gal { position: relative; }
+.sk.gal figcaption { position: absolute; top: 26px; right: 26px; z-index: 2; min-height: 0 !important; margin: 0; padding: 2px 8px; border: 0 !important; background: rgba(0,0,0,.6); color: #fff; }
+.sk.gal .gcount { display: inline; float: none; }
+.sk.gal .gview { flex: 1 1 auto; min-height: 440px; }
+.sk.gal .gtrack { position: absolute; inset: 0; height: auto; }
+/* plant initial sketch: zoomed inside a clipping frame (works in every browser) */
+#c0-summary .zw { height: 440px; overflow: hidden; background: #fff; }
+#c0-summary .zw img { display: block; width: 100%; height: 100%; max-width: none; object-fit: contain; transform: scale(1.65); transform-origin: 42% 50%; }
+
+.v-plant .phase-rail li:not(.done):not(.active)::before { background: #294e14; border-color: #6da123; }
+.v-razr .phase-rail li:not(.done):not(.active)::before { background: #182f62; border-color: #6189e5; }
+.v-beamng .phase-rail li:not(.done):not(.active)::before { background: #421f5c; border-color: #b176db; }
+
+.v-plant .phase-rail li.done::before, .v-plant .phase-rail li.active::before { background: #6da123; border-color: #b6f06a; }
+.v-razr .phase-rail li.done::before, .v-razr .phase-rail li.active::before { background: #6189e5; border-color: #b8cdff; }
+.v-beamng .phase-rail li.done::before, .v-beamng .phase-rail li.active::before { background: #b176db; border-color: #e8c7ff; }
+
+.v-plant .rail.peeker li::before, .v-plant .rail.peeker li.done::before, .v-plant .rail.peeker li.active::before { background: #294e14; border-color: #6da123; box-shadow: none; }
+.v-razr .rail.peeker li::before, .v-razr .rail.peeker li.done::before, .v-razr .rail.peeker li.active::before { background: #182f62; border-color: #6189e5; box-shadow: none; }
+.v-beamng .rail.peeker li::before, .v-beamng .rail.peeker li.done::before, .v-beamng .rail.peeker li.active::before { background: #421f5c; border-color: #b176db; box-shadow: none; }
+html[data-page=plant] .rail.peeker li::before { background: #294e14 !important; border-color: #6da123 !important; box-shadow: none !important; }
+html[data-page=razr] .rail.peeker li::before { background: #182f62 !important; border-color: #6189e5 !important; box-shadow: none !important; }
+html[data-page=beamng] .rail.peeker li::before { background: #421f5c !important; border-color: #b176db !important; box-shadow: none !important; }
+
+.rail[aria-label="Project introduction"] li::before, .rail[aria-label="Project introduction"] li.done::before, .rail[aria-label="Project introduction"] li.active::before { background: #0b0b10 !important; border: 1px solid #6da123 !important; box-shadow: none !important; }
+html[data-page=razr] .rail[aria-label="Project introduction"] li::before { border-color: #6189e5 !important; }
+html[data-page=beamng] .rail[aria-label="Project introduction"] li::before { border-color: #b176db !important; }
+
+.rail li::before, .rail li.done::before, .rail li.active::before, .rail.peeker li::before { background: #0b0b10 !important; border: 1px solid #6da123 !important; box-shadow: none !important; }
+html[data-page=razr] .rail li::before, html[data-page=razr] .rail li.done::before, html[data-page=razr] .rail li.active::before { border-color: #6189e5 !important; }
+html[data-page=beamng] .rail li::before, html[data-page=beamng] .rail li.done::before, html[data-page=beamng] .rail li.active::before { border-color: #b176db !important; }
+html[data-page=plant] .rail.peeker li::before { background: #0b0b10 !important; border-color: #6da123 !important; }
+html[data-page=plant] .rail ol, html[data-page=plant] .rail.peeker ol { border-left-color: #6da123 !important; }
+html[data-page=razr] .rail.peeker li::before { background: #0b0b10 !important; border-color: #6189e5 !important; }
+html[data-page=razr] .rail ol, html[data-page=razr] .rail.peeker ol { border-left-color: #6189e5 !important; }
+html[data-page=beamng] .rail.peeker li::before { background: #0b0b10 !important; border-color: #b176db !important; }
+html[data-page=beamng] .rail ol, html[data-page=beamng] .rail.peeker ol { border-left-color: #b176db !important; }
+html[data-page] .rail.peeker li::before, html[data-page] .rail.peeker li.done::before, html[data-page] .rail.peeker li.active::before { background: transparent !important; box-shadow: none !important; }
+html[data-page] .rail.peeker li::before { clip-path: none; left: -21px; width: 5px; box-sizing: content-box; background: #0b0b10 !important; border-left: 0 !important; }
 ::selection { background: #ffff66; color: #000; }
 @media (max-width: 560px) {
   .ptab .pt { font-size: 10.5px; } .ptab .ring { width: 48px; }
@@ -1040,7 +1114,6 @@ html[data-page=plant] .sky, html[data-page=razr] .sky, html[data-page=beamng] .s
 
     <section class="view sec v-plant" data-view="plant" hidden>
       <div class="head">
-        <a class="back" href="#home">← All projects</a><br>
         <span class="eyebrow">Project 01</span>
         <h2>Autonomous Plant Wall</h2>
         <p class="jumpm"><a href="#c0-media">Jump to Images and Videos &darr;</a></p>
@@ -1062,11 +1135,12 @@ html[data-page=plant] .sky, html[data-page=razr] .sky, html[data-page=beamng] .s
         <p>It uses an STM32 programmed in Rust, which runs a control loop for each plant, giving them water and light. Humidity sensors provide a feedback loop, and a flow rate sensor mounted after the pump provides a feed-forward control, to make sure plants aren't overwatered. The water is distributed using an automotive windshield washer pump and a series of valves. The user uses the HMI with an LCD and an analog stick to select profiles, change settings, check faults, and more.</p>
         <p>This project is intended to primarily be a sprint, spanning the month of November 2026, from design, to build, to prove out.</p>
         <p>Please read through my process of learning embedded systems from scratch: the hardware, firmware, controls, electrical, and mechanical processes. The <a href="#j-2026-11-02">journal</a> has each step.</p>
-        <div class="row" style="--n:2; margin-top: 20px">
+        <div class="row" style="--n:3; margin-top: 20px">
           <figure class="sk">
             <figcaption><b>Initial sketch.</b> The first concept: a water tank on top, stacked planter rows with lights, and a valve at each layer.</figcaption>
-            <img src="plant-concept.png" alt="Initial hand sketch of the plant wall: a tank on top, stacked planter rows with lights and a pump down one side" loading="lazy">
+            <div class="zw"><img src="plant-concept.png" alt="Initial hand sketch of the plant wall: a tank on top, stacked planter rows with lights and a pump down one side" loading="lazy"></div>
           </figure>
+          <figure class="sk gal"><figcaption><span class="gcount">1 / 23</span></figcaption><div class="gview"><div class="gtrack" tabindex="0" aria-label="Key photos"><div class="gslide"><img src="journal-1103-tinkercad.jpg" alt="TinkerCAD simulation of the HMI: an Arduino Uno with a 16x2 LCD and five buttons." loading="lazy"><div class="gcap"><b>11/3</b> · TinkerCAD simulation of the HMI: an Arduino Uno with a 16x2 LCD and five buttons.</div></div><div class="gslide"><img src="journal-1104-arduino-lcd.jpg" alt="An Arduino Uno wired to a breadboard and a 16x2 LCD." loading="lazy"><div class="gcap"><b>11/4</b> · An Arduino Uno wired to a breadboard and a 16x2 LCD.</div></div><div class="gslide"><img src="journal-1105-nucleo.jpg" alt="An STM32 Nucleo board powered over USB, with its status LEDs lit." loading="lazy"><div class="gcap"><b>11/5</b> · An STM32 Nucleo board powered over USB, with its status LEDs lit.</div></div><div class="gslide"><img src="journal-1110-mosfet-valve.jpg" alt="A MOSFET on a breadboard switching a solenoid valve." loading="lazy"><div class="gcap"><b>11/10</b> · A MOSFET on a breadboard switching a solenoid valve.</div></div><div class="gslide"><img src="journal-1112-bench.jpg" alt="The bench with the STM32 Nucleo, breadboards, LCD, analog stick, a valve and a flow sensor." loading="lazy"><div class="gcap"><b>11/12</b> · The bench with the STM32 Nucleo, breadboards, LCD, analog stick, a valve and a flow sensor.</div></div><div class="gslide"><img src="journal-1114-hmi-v1.jpg" alt="The V1 printed HMI enclosure with the LCD, LED and analog stick." loading="lazy"><div class="gcap"><b>11/14</b> · The V1 printed HMI enclosure with the LCD, LED and analog stick.</div></div><div class="gslide"><img src="media/20261114-230723523.jpg" alt="The 3D-printed HMI plate lying on its side with the blue 16x2 LCD and analog stick mounted in it, wired to breadboards, with stringy filament beside it." loading="lazy"><div class="gcap"><b>11/14</b> · The 3D-printed HMI plate lying on its side with the blue 16x2 LCD and analog stick mounted in it, wired to breadboards, with stringy filament beside it.</div></div><div class="gslide"><img src="journal-1116-hmi-print.jpg" alt="The printed HMI enclosure base on the 3D printer bed, a tan frame with screw posts and a mount for the analog stick, with its brim outline on blue tape." loading="lazy"><div class="gcap"><b>11/16</b> · The printed HMI enclosure base on the 3D printer bed, a tan frame with screw posts and a mount for the analog stick, with its brim outline on blue tape.</div></div><div class="gslide"><img src="media/20261117-031914989.jpg" alt="The printed HMI enclosure with the LCD, red Fault LED and analog stick installed, wired to the Nucleo and two breadboards with MOSFETs." loading="lazy"><div class="gcap"><b>11/16</b> · The printed HMI enclosure with the LCD, red Fault LED and analog stick installed, wired to the Nucleo and two breadboards with MOSFETs.</div></div><div class="gslide"><img src="journal-1118-hmi-pcb.jpg" alt="The hand soldered HMI proto-board." loading="lazy"><div class="gcap"><b>11/18</b> · The hand soldered HMI proto-board.</div></div><div class="gslide"><img src="journal-1119-calibration.jpg" alt="A dried out potted plant with a capacitive moisture sensor, wired to the HMI." loading="lazy"><div class="gcap"><b>11/19</b> · A dried out potted plant with a capacitive moisture sensor, wired to the HMI.</div></div><div class="gslide"><img src="media/20261121-031701542.jpg" alt="Working at the desk, with code on the monitor and spools of red wire, pliers and a mouse on the desk." loading="lazy"><div class="gcap"><b>11/20</b> · Working at the desk, with code on the monitor and spools of red wire, pliers and a mouse on the desk.</div></div><div class="gslide"><img src="media/20261123-012217140.jpg" alt="Two perfboards with female headers, resistors and jumper wires, joined to a black wrapped wire harness." loading="lazy"><div class="gcap"><b>11/22</b> · Two perfboards with female headers, resistors and jumper wires, joined to a black wrapped wire harness.</div></div><div class="gslide"><img src="journal-1123-soil-test.jpg" alt="Six soil humidity sensors on their harnesses pushed into a pot of soil." loading="lazy"><div class="gcap"><b>11/23</b> · Six soil humidity sensors on their harnesses pushed into a pot of soil.</div></div><div class="gslide"><img src="journal-1124-full-schematic-v2.png" alt="KiCad schematic of the whole plant wall, V2, with the water reservoir." loading="lazy"><div class="gcap"><b>11/24</b> · KiCad schematic of the whole plant wall, V2, with the water reservoir.</div></div><div class="gslide"><img src="journal-1125-valves.jpg" alt="Six solenoid valves laid out on the desk, each with a crimped lead into a harness." loading="lazy"><div class="gcap"><b>11/25</b> · Six solenoid valves laid out on the desk, each with a crimped lead into a harness.</div></div><div class="gslide"><img src="journal-1125-test-setup.jpg" alt="The whole system laid out for testing on a table." loading="lazy"><div class="gcap"><b>11/25</b> · The whole system laid out for testing on a table.</div></div><div class="gslide"><img src="media/20261127-070000651.jpg" alt="The MOSFET perfboard with TO-220 MOSFETs, resistors and diodes, wired to two black wrapped harnesses with blue tape holding the wires." loading="lazy"><div class="gcap"><b>11/27</b> · The MOSFET perfboard with TO-220 MOSFETs, resistors and diodes, wired to two black wrapped harnesses with blue tape holding the wires.</div></div><div class="gslide"><img src="journal-1128-boards.jpg" alt="The three main protoboards wired together." loading="lazy"><div class="gcap"><b>11/28</b> · The three main protoboards wired together.</div></div><div class="gslide"><img src="journal-1130-reservoir.jpg" alt="A windshield washer fluid jug as the water reservoir, with the pump mounted low." loading="lazy"><div class="gcap"><b>11/30</b> · A windshield washer fluid jug as the water reservoir, with the pump mounted low.</div></div><div class="gslide"><img src="journal-1130-shelf-wiring.jpg" alt="The old shelving unit with the valve and LED harnesses laid along the shelves." loading="lazy"><div class="gcap"><b>11/30</b> · The old shelving unit with the valve and LED harnesses laid along the shelves.</div></div><div class="gslide"><img src="journal-1130-shelf-lit.jpg" alt="The shelving unit with the LEDs lit under the shelves and the HMI showing its LCD." loading="lazy"><div class="gcap"><b>11/30</b> · The shelving unit with the LEDs lit under the shelves and the HMI showing its LCD.</div></div><div class="gslide"><img src="journal-1130-shelf-final.jpg" alt="The plant wall in place with the LEDs lit and the HMI on top." loading="lazy"><div class="gcap"><b>11/30</b> · The plant wall in place with the LEDs lit and the HMI on top.</div></div></div><button type="button" class="gbtn gprev" aria-label="Previous photo">&#8249;</button><button type="button" class="gbtn gnext" aria-label="Next photo">&#8250;</button></div></figure>
           <figure class="sk">
             <figcaption><b>Latest.</b> The plant wall set up on a shelving unit: the valves, tubing, LEDs, plants, water reservoir and HMI, all running together.</figcaption>
             <img src="journal-1202-latest.jpg" alt="Latest: the plant wall on a shelving unit, with the HMI on top, potted plants with soil sensors and white tubing on the upper shelves, and the water jug and power strip at the bottom." loading="lazy">
@@ -1708,7 +1782,7 @@ html[data-page=plant] .sky, html[data-page=razr] .sky, html[data-page=beamng] .s
 
     <section class="view sec v-razr" data-view="razr" hidden>
       <div class="head">
-        <a class="back" href="#home">← All projects</a><br><span class="eyebrow">Project 02</span>
+        <span class="eyebrow">Project 02</span>
         <h2>Motorola RAZR with a slide-out QWERTY keyboard</h2>
         <p class="jumpm"><a href="#c1-media">Jump to Images and Videos &darr;</a></p>
       </div>
@@ -1730,11 +1804,12 @@ html[data-page=plant] .sky, html[data-page=razr] .sky, html[data-page=beamng] .s
           <li>CAD to design for sliding mechanism created using OnShape.</li>
           <li>Using Android SDK tools to remove internal screen requirements.</li>
         </ul>
-        <div class="row" style="--n:2; margin-top: 20px">
+        <div class="row" style="--n:3; margin-top: 20px">
           <figure class="sk">
             <figcaption><b>Initial sketch.</b> A RAZR phone sliding up to reveal a keyboard.</figcaption>
             <img src="razr-cover.png" alt="Initial hand sketch of a RAZR phone sliding up to reveal a keyboard" loading="lazy">
           </figure>
+          <figure class="sk gal"><figcaption><span class="gcount">1 / 11</span></figcaption><div class="gview"><div class="gtrack" tabindex="0" aria-label="Key photos"><div class="gslide"><img src="razr-goal.png" alt="Goal. Turn the Razr into a slide phone." loading="lazy"><div class="gcap">Goal. Turn the Razr into a slide phone.</div></div><div class="gslide"><img src="razr-initial-design.png" alt="Initial design. A slide-up mechanism with the Q10 keyboard under the screen." loading="lazy"><div class="gcap">Initial design. A slide-up mechanism with the Q10 keyboard under the screen.</div></div><div class="gslide"><img src="razr-flat-vs-hinge.png" alt="Flat or hinge. The first version will be flat." loading="lazy"><div class="gcap">Flat or hinge. The first version will be flat.</div></div><div class="gslide"><img src="razr-rotated-design.png" alt="Rotated design. A pivot-point idea, shelved for now." loading="lazy"><div class="gcap">Rotated design. A pivot-point idea, shelved for now.</div></div><div class="gslide"><img src="razr-open-questions.png" alt="Open questions. Batteries, a screen without camera bumps, screen orientation and the open and close sensor." loading="lazy"><div class="gcap">Open questions. Batteries, a screen without camera bumps, screen orientation and the open and close sensor.</div></div><div class="gslide"><img src="razr-teardown-laid-out.jpg" alt="Teardown. Parts laid out, still connected by their ribbons." loading="lazy"><div class="gcap">Teardown. Parts laid out, still connected by their ribbons.</div></div><div class="gslide"><img src="razr-teardown-bags.jpg" alt="Teardown. Everything sorted into numbered bags." loading="lazy"><div class="gcap">Teardown. Everything sorted into numbered bags.</div></div><div class="gslide"><img src="razr-teardown-rear.jpg" alt="Teardown. Rear half opened up: cameras, board and ribbon cables." loading="lazy"><div class="gcap">Teardown. Rear half opened up: cameras, board and ribbon cables.</div></div><div class="gslide"><img src="razr-teardown-opened.jpg" alt="Teardown. Both halves opened up, with a flat panel removed alongside." loading="lazy"><div class="gcap">Teardown. Both halves opened up, with a flat panel removed alongside.</div></div><div class="gslide"><img src="razr-teardown-mainboard.jpg" alt="Teardown. Main board with the cameras." loading="lazy"><div class="gcap">Teardown. Main board with the cameras.</div></div><div class="gslide"><img src="razr-teardown-lower.jpg" alt="Teardown. Lower half: USB-C port, speaker and bottom board." loading="lazy"><div class="gcap">Teardown. Lower half: USB-C port, speaker and bottom board.</div></div></div><button type="button" class="gbtn gprev" aria-label="Previous photo">&#8249;</button><button type="button" class="gbtn gnext" aria-label="Next photo">&#8250;</button></div></figure>
           <figure class="sk">
             <figcaption><b>Latest.</b> The donor RAZR torn apart, with its boards, cameras and batteries laid out on a table.</figcaption>
             <img src="cover-razr-latest.jpg" alt="Latest: the donor RAZR torn apart, with its boards, cameras and batteries laid out on a table" loading="lazy">
@@ -2140,7 +2215,7 @@ for /f "tokens=2 delims=:" %P in ('adb shell pm list packages -3') do adb shell 
 
     <section class="view sec v-beamng" data-view="beamng" hidden>
       <div class="head">
-        <a class="back" href="#home">← All projects</a><br><span class="eyebrow">Project 03</span>
+        <span class="eyebrow">Project 03</span>
         <h2>Creating a test track for BeamNG</h2>
         <p class="jumpm"><a href="#c2-media">Jump to Images and Videos &darr;</a></p>
       </div>
@@ -2161,11 +2236,12 @@ for /f "tokens=2 delims=:" %P in ('adb shell pm list packages -3') do adb shell 
           <li>Selected the Bosch Flat Rock proving ground as the location in order to compare the real-world experience to the modelled track.</li>
           <li>Future plans to the project involve integrating an active ESP System into BeamNG, using a wet bench with pressure transducers and Lua programs to integrate brake pressures, and Canalyzer for CAN communication.</li>
         </ul>
-        <div class="row" style="--n:2; margin-top: 20px">
+        <div class="row" style="--n:3; margin-top: 20px">
           <figure class="sk">
             <figcaption><b>Initial.</b> The raw real-world terrain preview in MapNG.</figcaption>
             <img src="cover-beamng-initial.jpg" alt="Initial: the raw real-world terrain preview in MapNG" loading="lazy">
           </figure>
+          <figure class="sk gal"><figcaption><span class="gcount">1 / 8</span></figcaption><div class="gview"><div class="gtrack" tabindex="0" aria-label="Key photos"><div class="gslide"><img src="beamng-mapng.jpg" alt="Base map data. MapNG 3D preview of the Flat Rock area." loading="lazy"><div class="gcap">Base map data. MapNG 3D preview of the Flat Rock area.</div></div><div class="gslide"><img src="beamng-paint-smooth.jpg" alt="Editing the base map. The base map resolution up close in MS Paint: it is rough." loading="lazy"><div class="gcap">Editing the base map. The base map resolution up close in MS Paint: it is rough.</div></div><div class="gslide"><img src="beamng-terrain-1.jpg" alt="Terrain 1. Early terrain painting and trees." loading="lazy"><div class="gcap">Terrain 1. Early terrain painting and trees.</div></div><div class="gslide"><img src="beamng-progress.jpg" alt="Terrain 2. Early terrain painting and trees." loading="lazy"><div class="gcap">Terrain 2. Early terrain painting and trees.</div></div><div class="gslide"><img src="beamng-world-editor.jpg" alt="Spawn points. Adding a spawn in World Editor." loading="lazy"><div class="gcap">Spawn points. Adding a spawn in World Editor.</div></div><div class="gslide"><img src="beamng-infojson.png" alt="Spawn points. info.json." loading="lazy"><div class="gcap">Spawn points. info.json.</div></div><div class="gslide"><img src="beamng-spawn-menu.jpg" alt="Spawn points. Main menu." loading="lazy"><div class="gcap">Spawn points. Main menu.</div></div><div class="gslide"><img src="beamng-spawn-ingame-menu.jpg" alt="Spawn points. In-game menu." loading="lazy"><div class="gcap">Spawn points. In-game menu.</div></div></div><button type="button" class="gbtn gprev" aria-label="Previous photo">&#8249;</button><button type="button" class="gbtn gnext" aria-label="Next photo">&#8250;</button></div></figure>
           <figure class="sk">
             <figcaption><b>Latest.</b> A car jumping the hills on the BeamNG test track.</figcaption>
             <img src="cover-beamng-latest.jpg" alt="Latest: a car jumping the hills on the BeamNG test track" loading="lazy">
@@ -3713,5 +3789,15 @@ for /f "tokens=2 delims=:" %P in ('adb shell pm list packages -3') do adb shell 
   var t = id && document.getElementById(id);
   if (t && t.closest('[data-chapter]')) { window.phaseSelect(t); t.scrollIntoView(); }
 })();
+
+/* summary key-photos galleries */
+document.querySelectorAll('.sk.gal').forEach(function (g) {
+  var tr = g.querySelector('.gtrack'), n = tr.children.length, cnt = g.querySelector('.gcount');
+  function idx() { var t = tr.scrollTop + 8, k = 0; for (var i = 0; i < n; i++) if (tr.children[i].offsetTop - tr.offsetTop <= t) k = i; return k; }
+  function show() { cnt.textContent = (idx() + 1) + ' / ' + n; }
+  function go(d) { var k = Math.max(0, Math.min(n - 1, idx() + d)); tr.scrollTo({ top: tr.children[k].offsetTop - tr.offsetTop, behavior: 'smooth' }); }
+  tr.addEventListener('scroll', show);
+  tr.addEventListener('keydown', function (e) { if (e.key === 'ArrowDown') { go(1); e.preventDefault(); } if (e.key === 'ArrowUp') { go(-1); e.preventDefault(); } });
+});
 </script>
 </body></html>
