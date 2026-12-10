@@ -1103,6 +1103,9 @@ footer span:first-child { font-size: 1.1em; font-weight: 600; }
 .about-table th:first-child, .about-table td:last-child { }
 .about-table tr > :first-child { border-left: 0; } .about-table tr > :last-child { border-right: 0; }
 @media (max-width: 560px) { .about-table th { width: 72px; } .about-table th, .about-table td { padding: 12px; } }
+.about-table th { font-size: 75%; }
+.about-table th { text-align: center; vertical-align: middle; }
+.about-table th, .about-table td { font-size: 13.5px; }
 ::selection { background: #ffff66; color: #000; }
 @media (max-width: 560px) {
   .ptab .pt { font-size: 10.5px; } .ptab .ring { width: 48px; }
@@ -2658,10 +2661,7 @@ for /f "tokens=2 delims=:" %P in ('adb shell pm list packages -3') do adb shell 
           <tr><th scope="row">who</th><td>I love to learn, I love to design, and I love to create. In my personal time, I am always tinkering, testing, making, and learning. I hope you join me!</td></tr>
         </table>
       </div>
-      <ul class="chips" style="margin-top: 28px">
-        <li>ME</li><li>Myself</li><li>I</li><li>Yours Truly</li>
-      </ul>
-      <div class="gallery abg" tabindex="0" role="group" aria-label="Photo gallery, scroll sideways">
+            <div class="gallery abg" tabindex="0" role="group" aria-label="Photo gallery, scroll sideways">
         <figure class="ab"><img src="about-04.jpg" alt="Amir, photo 1" loading="lazy"></figure>
         <figure class="ab"><img src="about-03.jpg" alt="Amir, photo 2" loading="lazy"></figure>
         <figure class="ab"><img src="about-01.jpg" alt="Amir, photo 3" loading="lazy"></figure>
