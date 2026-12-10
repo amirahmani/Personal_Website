@@ -1091,6 +1091,18 @@ footer span:first-child { font-size: 1.1em; font-weight: 600; }
 .abg { align-items: flex-start; }
 .abg .ab { margin: 0; flex: 0 0 auto; scroll-snap-align: start; border: 3px solid #5e1b31; background: #12141e; }
 .abg .ab img { display: block; height: min(460px, 70vh); width: auto; max-width: 86vw; object-fit: contain; }
+.v-about .about-text { background: #5e1b31 !important; border: 2px solid #c9a549 !important; border-radius: 0 !important; color: #f1dfe6; }
+.v-about .chips li { border: 2px solid #c9a549 !important; border-radius: 0 !important; }
+.abg .ab { border-color: #c9a549 !important; }
+.v-about .about-text { padding: 0 !important; max-width: 860px; }
+.about-table { width: 100%; border-collapse: collapse; }
+.about-table th, .about-table td { border: 2px solid #c9a549; padding: 16px 20px; vertical-align: top; text-align: left; font-weight: normal; line-height: 1.55; }
+.about-table th { width: 110px; font-weight: bold; color: #fff; text-transform: lowercase; }
+.about-table tr:first-child th, .about-table tr:first-child td { border-top: 0; }
+.about-table tr:last-child th, .about-table tr:last-child td { border-bottom: 0; }
+.about-table th:first-child, .about-table td:last-child { }
+.about-table tr > :first-child { border-left: 0; } .about-table tr > :last-child { border-right: 0; }
+@media (max-width: 560px) { .about-table th { width: 72px; } .about-table th, .about-table td { padding: 12px; } }
 ::selection { background: #ffff66; color: #000; }
 @media (max-width: 560px) {
   .ptab .pt { font-size: 10.5px; } .ptab .ring { width: 48px; }
@@ -2640,23 +2652,27 @@ for /f "tokens=2 delims=:" %P in ('adb shell pm list packages -3') do adb shell 
       <span class="eyebrow">About</span>
       <h2>About me</h2>
       <div class="about-text">
-        <p>Hi, it's-a me.</p>
-        <p>I like making things. And learning.</p>
+        <table class="about-table">
+          <tr><th scope="row">hello</th><td>Hi, I am Amir Rahmani. I graduated from the University of Michigan in 2019, and have spent my time in the automotive industry as a manufacturing engineer, a test engineer, and as an applications engineer.</td></tr>
+          <tr><th scope="row">now</th><td>I have spent the last 5 years tuning control systems in Active Safety, with heavy focus in ABS (Anti-Lock Braking). My work relies on a high understanding of vehicle dynamics, and teeters on the balance of providing state of the art performance without sacrificing vehicle safety and stability.</td></tr>
+          <tr><th scope="row">who</th><td>I love to learn, I love to design, and I love to create. In my personal time, I am always tinkering, testing, making, and learning. I hope you join me!</td></tr>
+        </table>
       </div>
       <ul class="chips" style="margin-top: 28px">
         <li>ME</li><li>Myself</li><li>I</li><li>Yours Truly</li>
       </ul>
       <div class="gallery abg" tabindex="0" role="group" aria-label="Photo gallery, scroll sideways">
-        <figure class="ab"><img src="about-01.jpg" alt="Amir, photo 1" loading="lazy"></figure>
-        <figure class="ab"><img src="about-02.jpg" alt="Amir, photo 2" loading="lazy"></figure>
-        <figure class="ab"><img src="about-03.jpg" alt="Amir, photo 3" loading="lazy"></figure>
-        <figure class="ab"><img src="about-04.jpg" alt="Amir, photo 4" loading="lazy"></figure>
-        <figure class="ab"><img src="about-05.jpg" alt="Amir, photo 5" loading="lazy"></figure>
+        <figure class="ab"><img src="about-04.jpg" alt="Amir, photo 1" loading="lazy"></figure>
+        <figure class="ab"><img src="about-03.jpg" alt="Amir, photo 2" loading="lazy"></figure>
+        <figure class="ab"><img src="about-01.jpg" alt="Amir, photo 3" loading="lazy"></figure>
+        <figure class="ab"><img src="about-02.jpg" alt="Amir, photo 4" loading="lazy"></figure>
+        <figure class="ab"><img src="about-07.jpg" alt="Amir, photo 5" loading="lazy"></figure>
         <figure class="ab"><img src="about-06.jpg" alt="Amir, photo 6" loading="lazy"></figure>
-        <figure class="ab"><img src="about-07.jpg" alt="Amir, photo 7" loading="lazy"></figure>
-        <figure class="ab"><img src="about-08.jpg" alt="Amir, photo 8" loading="lazy"></figure>
-        <figure class="ab"><img src="about-09.jpg" alt="Amir, photo 9" loading="lazy"></figure>
-        <figure class="ab"><img src="about-10.jpg" alt="Amir, photo 10" loading="lazy"></figure>
+        <figure class="ab"><img src="about-05.jpg" alt="Amir, photo 7" loading="lazy"></figure>
+        <figure class="ab"><img src="about-11.jpg" alt="Amir, photo 8" loading="lazy"></figure>
+        <figure class="ab"><img src="about-08.jpg" alt="Amir, photo 9" loading="lazy"></figure>
+        <figure class="ab"><img src="about-09.jpg" alt="Amir, photo 10" loading="lazy"></figure>
+        <figure class="ab"><img src="about-10.jpg" alt="Amir, photo 11" loading="lazy"></figure>
       </div>
     </section>
   </main>
