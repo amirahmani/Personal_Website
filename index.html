@@ -1227,7 +1227,7 @@ html { zoom: 0.8; }
             <li data-rail="c0-plan"><a href="#c0-plan">Planning</a><div class="sub"><a href="#c0-scope" data-sub="c0-scope">Scope</a><a href="#c0-vee" data-sub="c0-vee">Development Cycle</a><a href="#c0-sched" data-sub="c0-sched">Schedule</a><a href="#c0-bom" data-sub="c0-bom">eBOM (Estimated Bill of Materials)</a></div></li>
             <li data-rail="c0-exec"><a href="#c0-exec">Execution</a><div class="sub"><a href="#c0-latest" data-sub="c0-latest">Journal</a></div></li>
             <li data-rail="c0-mc"><a href="#c0-mc">Monitoring & Control</a><div class="sub"><a href="#c0-regs" data-sub="c0-regs">Requirements</a><a href="#c0-abom" data-sub="c0-abom">aBOM (Actual Bill of Materials)</a></div></li>
-            <li data-rail="c0-close"><a href="#c0-close">Closure</a><div class="sub"><a href="#c0-learn" data-sub="c0-learn">Learning Path</a><a href="#c0-first" data-sub="c0-first">Roadblocks</a><a href="#c0-issues" data-sub="c0-issues">Issues</a><a href="#c0-open" data-sub="c0-open">Next Steps</a><a href="#c0-cost" data-sub="c0-cost">aBOM vs eBOM</a></div></li>
+            <li data-rail="c0-close"><a href="#c0-close">Closure</a><div class="sub"><a href="#c0-learn" data-sub="c0-learn">Learning Path</a><a href="#c0-first" data-sub="c0-first">Roadblocks</a><a href="#c0-issues" data-sub="c0-issues">Issues</a><a href="#c0-cost" data-sub="c0-cost">aBOM vs eBOM</a><a href="#c0-open" data-sub="c0-open">Next Steps</a></div></li>
           </ol>
         </aside>
         <div class="content">
@@ -1443,7 +1443,6 @@ html { zoom: 0.8; }
           <article class="chapter" id="c0-plan" data-chapter>
             <span class="eyebrow">Phase 2</span>
             <h3>Planning</h3>
-            <p class="lead">The plan: task board, parts, references and what comes next.</p>
           <section class="part" id="c0-scope">
             <h4>Scope</h4>
             <p class="lead">This project is meant to be a sprint during the month of November. Expectations:</p>
@@ -1619,7 +1618,6 @@ html { zoom: 0.8; }
           <article class="chapter" id="c0-exec" data-chapter>
             <span class="eyebrow">Phase 3</span>
             <h3>Execution</h3>
-            <p class="lead">The build: a dated journal, then the parts as bought.</p>
           <div class="latest" id="c0-latest">
             <div class="label">Journal</div>
             <p class="lead">Dated notes on how the build is going. Each entry is stamped with its date, and new entries are added at the bottom.</p>
@@ -1668,7 +1666,6 @@ html { zoom: 0.8; }
           <article class="chapter" id="c0-close" data-chapter>
             <span class="eyebrow">Phase 5</span>
             <h3>Closure</h3>
-            <p class="lead">Wrap-up, results and lessons learned.</p>
 
           <section class="part" id="c0-learn">
             <h4>Learning Path</h4>
@@ -1784,16 +1781,6 @@ html { zoom: 0.8; }
             </div>
           </section>
 
-          <section class="part" id="c0-open">
-              <h4>Next Steps</h4>
-              <p>Issues still open from the latest journal entry, <a href="#j-2026-11-30-2">11/30</a>.</p>
-              <ul class="list" style="margin-top: 14px">
-                <li>LEDs: R1P2 and R2P2 not turning on. MOSFETs receiving 3.3V, but not connecting pin 2 and 3.</li>
-                <li>Valve: R2P1 not working, previously worked.</li>
-                <li>Plumbing: R2P3 not connected, not enough hardware. Additional ordered.</li>
-              </ul>
-          </section>
-
           <section class="part" id="c0-cost">
             <h4>aBOM vs eBOM</h4>
             <p>The cost of the build stayed under the budget set by the eBOM. The eBOM is the planned cost and the aBOM is what was bought, both with tax. The full lists are in <a href="#c0-bom">eBOM</a> and <a href="#c0-abom">aBOM</a>.</p>
@@ -1810,6 +1797,16 @@ html { zoom: 0.8; }
           </section>
 
           
+          <section class="part" id="c0-open">
+              <h4>Next Steps</h4>
+              <p>Issues still open from the latest journal entry, <a href="#j-2026-11-30-2">11/30</a>.</p>
+              <ul class="list" style="margin-top: 14px">
+                <li>LEDs: R1P2 and R2P2 not turning on. MOSFETs receiving 3.3V, but not connecting pin 2 and 3.</li>
+                <li>Valve: R2P1 not working, previously worked.</li>
+                <li>Plumbing: R2P3 not connected, not enough hardware. Additional ordered.</li>
+              </ul>
+          </section>
+
           </article>
         </div>
       </div>
@@ -2030,7 +2027,6 @@ html { zoom: 0.8; }
           <article class="chapter" id="c1-plan" data-chapter>
             <span class="eyebrow">Phase 2</span>
             <h3>Planning</h3>
-            <p class="lead">The plan: task board, parts, references and what comes next.</p>
             <div class="board" id="c1-board" style="scroll-margin-top: 88px">
               <div class="bt">Kanban board</div>
               <div class="row" style="--n:3">
@@ -2122,7 +2118,6 @@ html { zoom: 0.8; }
           <article class="chapter" id="c1-exec" data-chapter>
             <span class="eyebrow">Phase 3</span>
             <h3>Execution</h3>
-            <p class="lead">The build itself. New updates are added at the bottom.</p>
 
           <section class="part" id="c1-teardown">
             <h4>Teardown</h4>
@@ -2238,8 +2233,6 @@ for /f "tokens=2 delims=:" %P in ('adb shell pm list packages -3') do adb shell 
           <article class="chapter" id="c1-mc" data-chapter>
             <span class="eyebrow">Phase 4</span>
             <h3>Monitoring & Control</h3>
-            <p class="lead">Checking the work against the requirements.</p>
-            <p class="lead">Where the V3 design does not yet meet the requirements.</p>
             <div class="callout" id="c1-fixes">
               <b>Fixes needed against the requirements</b>
               <ul class="list">
@@ -2256,7 +2249,6 @@ for /f "tokens=2 delims=:" %P in ('adb shell pm list packages -3') do adb shell 
           <article class="chapter" id="c1-close" data-chapter>
             <span class="eyebrow">Phase 5</span>
             <h3>Closure</h3>
-            <p class="lead">Wrap-up, results and lessons learned.</p>
             <p class="lead">Project still in progress.</p>
           </article>
         </div>
@@ -2384,7 +2376,6 @@ for /f "tokens=2 delims=:" %P in ('adb shell pm list packages -3') do adb shell 
           <article class="chapter" id="c2-plan" data-chapter>
             <span class="eyebrow">Phase 2</span>
             <h3>Planning</h3>
-            <p class="lead">The plan: task board, parts, references and what comes next.</p>
             <div class="board" id="c2-board" style="scroll-margin-top: 88px">
               <div class="bt">Kanban board</div>
               <div class="row" style="--n:3">
@@ -2509,7 +2500,6 @@ for /f "tokens=2 delims=:" %P in ('adb shell pm list packages -3') do adb shell 
           <article class="chapter" id="c2-exec" data-chapter>
             <span class="eyebrow">Phase 3</span>
             <h3>Execution</h3>
-            <p class="lead">The build itself. New updates are added at the bottom.</p>
 
           <section class="part" id="c2-edit">
             <h4>Editing the base map</h4>
@@ -2642,7 +2632,6 @@ for /f "tokens=2 delims=:" %P in ('adb shell pm list packages -3') do adb shell 
           <article class="chapter" id="c2-close" data-chapter>
             <span class="eyebrow">Phase 5</span>
             <h3>Closure</h3>
-            <p class="lead">Wrap-up, results and lessons learned.</p>
             <p class="lead">Project still in progress.</p>
           </article>
         </div>
