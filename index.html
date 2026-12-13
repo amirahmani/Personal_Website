@@ -1,4 +1,9 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+</style></head><body>
+<title>Amir Rahmani - Engineering Portfolio</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
 /* sections moved into phases */
 .chapter .latest { max-width: none; margin: 48px 0 0; }
 .chapter .latest:first-of-type { margin-top: 36px; }
@@ -34,11 +39,8 @@
 .phasebox .pg-page .sk.hand { margin-top: 16px; }
 
 @media (max-width: 560px) { .phasebox { padding: 0 12px 24px; } .phasetabs { gap: 2px; margin: 0 -12px 10px; padding: 16px 12px 0; } .ptab .pt { font-size: 13px; } .pager.pbar-nav .pbar .pedge { width: 44px; } .pager.pbar-nav .pbar { gap: 8px; font-size: 13px; } .ptab .pn { font-size: 9.5px; letter-spacing: .06em; } .ptab { gap: 6px; } }
-</style></head><body>
-<title>Amir Rahmani - Engineering Portfolio</title>
-<meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
-<style>
+
+
 /* Layout: a home page with an about-me intro and three project cards side by side, then one scrolling page per project (hash routes: #razr, #beamng, #plant, #about). Each project page has its own colour, green, blue or purple, and the background horizon drifts within it as you scroll.
    Earlier note: one continuous dark page. The background is a horizon: the colour is identical across the full width and changes only top to bottom. Its hue drifts with scroll progress inside each project (and the glow rises as you go), then blends into the next project's colour between sections. Projects 1 and 2 are long chapter-by-chapter build logs with a sticky progress rail. Every row of boxes spans the full column width. */
 :root {
@@ -1108,6 +1110,12 @@ footer span:first-child { font-size: 1.1em; font-weight: 600; }
 .about-table th, .about-table td { font-size: 13.5px; }
 .gantt { min-width: 0 !important; --lw: clamp(200px, 36%, 320px) !important; }
 .gantt .gl { font-size: 12px; }
+html { zoom: 0.8; }
+.wrap { min-height: calc(100vh / 0.8); min-height: calc(100dvh / 0.8); }
+.has-peek .rail.phase-rail { max-height: calc(100vh / 0.8 - 190px); }
+.has-peek-low .rail:not(.phase-rail):not(.peeker) { max-height: calc(100vh / 0.8 - 230px); }
+.rail { max-height: calc(100vh / 0.8 - 120px); }
+.lb img { max-height: calc(92vh / 0.8); max-width: calc(96vw / 0.8); }
 ::selection { background: #ffff66; color: #000; }
 @media (max-width: 560px) {
   .ptab .pt { font-size: 10.5px; } .ptab .ring { width: 48px; }
