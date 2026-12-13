@@ -1116,6 +1116,7 @@ html { zoom: 0.8; }
 .has-peek-low .rail:not(.phase-rail):not(.peeker) { max-height: calc(100vh / 0.8 - 230px); }
 .rail { max-height: calc(100vh / 0.8 - 120px); }
 .lb img { max-height: calc(92vh / 0.8); max-width: calc(96vw / 0.8); }
+#c0-links, #c1-links { grid-column: 1 / -1; justify-self: center; width: min(1100px, 100%); max-width: none; margin: 48px 0 8px; }
 ::selection { background: #ffff66; color: #000; }
 @media (max-width: 560px) {
   .ptab .pt { font-size: 10.5px; } .ptab .ring { width: 48px; }
@@ -1214,15 +1215,6 @@ html { zoom: 0.8; }
         </div>
       </div>
 
-      <div class="latest" id="c0-links">
-        <div class="label">Links</div>
-        <ul class="list links-list">
-          <li><a href="https://drive.google.com/file/d/1kl6QKHEIeUdE1FEalC4yS5pAjoq6SP7s/view?usp=sharing">BOOX notebook with the sketches</a></li>
-          <li><a href="https://github.com/amirahmani/Plant_Wall/tree/main">GitHub: Plant_Wall repository</a></li>
-          <li><a href="https://github.com/users/amirahmani/projects/1/views/1">GitHub: roadmap</a></li>
-        </ul>
-      </div>
-
         </div>
       </div>
 
@@ -1230,11 +1222,11 @@ html { zoom: 0.8; }
         <aside class="rail" aria-label="Project phases">
           <div class="rt">Phases</div>
           <ol>
-            <li data-rail="c0-init"><a href="#c0-init">Initiation</a><div class="sub"><a href="#c0-intro" data-sub="c0-intro">First Concept</a><a href="#c0-goals" data-sub="c0-goals">Goals</a><a href="#c0-sys" data-sub="c0-sys">System Diagram</a><a href="#c0-mech" data-sub="c0-mech">Mechanical / Fluid</a><a href="#c0-hw" data-sub="c0-hw">Hardware Estimates</a><a href="#c0-holder" data-sub="c0-holder">Plant Pod</a><a href="#c0-row" data-sub="c0-row">Plant Row</a><a href="#c0-fw" data-sub="c0-fw">Firmware &amp; Embedded SW</a><a href="#c0-elec" data-sub="c0-elec">Electrical</a><a href="#c0-hmi" data-sub="c0-hmi">HMI</a><a href="#c0-hmi2" data-sub="c0-hmi2">HMI again</a><a href="#c0-tune" data-sub="c0-tune">Tuning and modeling</a><a href="#c0-res" data-sub="c0-res">Resources</a></div></li>
-            <li data-rail="c0-plan"><a href="#c0-plan">Planning</a><div class="sub"><a href="#c0-vee" data-sub="c0-vee">Development Cycle</a><a href="#c0-board" data-sub="c0-board">Kanban board</a><a href="#c0-scope" data-sub="c0-scope">Scope</a><a href="#c0-sched" data-sub="c0-sched">Schedule</a><a href="#c0-bom" data-sub="c0-bom">eBOM</a></div></li>
-            <li data-rail="c0-exec"><a href="#c0-exec">Execution</a><div class="sub"><a href="#c0-latest" data-sub="c0-latest">Journal</a><a href="#c0-abom" data-sub="c0-abom">aBOM</a></div></li>
+            <li data-rail="c0-init"><a href="#c0-init">Initiation</a><div class="sub"><a href="#c0-intro" data-sub="c0-intro">First Concept</a><a href="#c0-goals" data-sub="c0-goals">Goals</a><a href="#c0-sys" data-sub="c0-sys">System Diagram</a><a href="#c0-mech" data-sub="c0-mech">Mechanical / Fluid</a><a href="#c0-hw" data-sub="c0-hw">Hardware Estimates</a><a href="#c0-holder" data-sub="c0-holder">Plant Pod Design</a><a href="#c0-row" data-sub="c0-row">Plant Row Design</a><a href="#c0-fw" data-sub="c0-fw">Firmware &amp; Embedded SW</a><a href="#c0-elec" data-sub="c0-elec">Electrical</a><a href="#c0-hmi" data-sub="c0-hmi">HMI</a><a href="#c0-hmi2" data-sub="c0-hmi2">HMI again</a><a href="#c0-tune" data-sub="c0-tune">Tuning and modeling</a><a href="#c0-res" data-sub="c0-res">Resources</a></div></li>
+            <li data-rail="c0-plan"><a href="#c0-plan">Planning</a><div class="sub"><a href="#c0-scope" data-sub="c0-scope">Scope</a><a href="#c0-vee" data-sub="c0-vee">Development Cycle</a><a href="#c0-sched" data-sub="c0-sched">Schedule</a><a href="#c0-bom" data-sub="c0-bom">eBOM (Estimated Bill of Materials)</a></div></li>
+            <li data-rail="c0-exec"><a href="#c0-exec">Execution</a><div class="sub"><a href="#c0-latest" data-sub="c0-latest">Journal</a><a href="#c0-abom" data-sub="c0-abom">aBOM (Actual Bill of Materials)</a></div></li>
             <li data-rail="c0-mc"><a href="#c0-mc">Monitoring & Control</a><div class="sub"><a href="#c0-regs" data-sub="c0-regs">Requirements</a></div></li>
-            <li data-rail="c0-close"><a href="#c0-close">Closure</a><div class="sub"><a href="#c0-first" data-sub="c0-first">Roadblocks</a><a href="#c0-issues" data-sub="c0-issues">Issues</a><a href="#c0-open" data-sub="c0-open">Open Topics</a><a href="#c0-cost" data-sub="c0-cost">aBOM vs eBOM</a><a href="#c0-learn" data-sub="c0-learn">Learning Path</a></div></li>
+            <li data-rail="c0-close"><a href="#c0-close">Closure</a><div class="sub"><a href="#c0-learn" data-sub="c0-learn">Learning Path</a><a href="#c0-first" data-sub="c0-first">Roadblocks</a><a href="#c0-issues" data-sub="c0-issues">Issues</a><a href="#c0-open" data-sub="c0-open">Open Topics</a><a href="#c0-cost" data-sub="c0-cost">aBOM (Actual Bill of Materials) vs eBOM (Estimated Bill of Materials)</a></div></li>
           </ol>
         </aside>
         <div class="content">
@@ -1322,7 +1314,7 @@ html { zoom: 0.8; }
           </section>
 
           <section class="part" id="c0-holder">
-            <h4>Plant Pod</h4>
+            <h4>Plant Pod Design</h4>
             <figure class="sk hand">
               <figcaption><b>Initial idea.</b> Move the water outlet to a corner, but up until the soil line so it does not interfere with plant growth. Move the hygrometers to the opposite side of the hose: it will add time to read, but will be more accurate to the total soil moisture level. Maybe add a reading delay.</figcaption>
               <img src="plant-holder.png" width="1500" height="1854" alt="Sketch of a planter box with a water output, hygrometers and a valve, and notes about where to move each." loading="lazy">
@@ -1341,7 +1333,7 @@ html { zoom: 0.8; }
           </section>
 
           <section class="part" id="c0-row">
-            <h4>Plant Row</h4>
+            <h4>Plant Row Design</h4>
             <figure class="sk hand">
               <figcaption>The holder installs directly to the wall. Slots let the plant modules slide on, and the water tube is split per module with valves. A sensor connector carries the sensor wiring (5x), and a flow rate sensor sits at the end of the row. The side view shows a wedge, with the connector and wiring, valve and water tube at the bottom.</figcaption>
               <img src="plant-row.png" width="1500" height="1595" alt="Sketch of a plant row with five plant modules sliding onto slots, a split water tube with valves, a sensor connector and a flow rate sensor, plus a side view showing a wedge, connector, valve and water tube." loading="lazy">
@@ -1451,6 +1443,12 @@ html { zoom: 0.8; }
             <span class="eyebrow">Phase 2</span>
             <h3>Planning</h3>
             <p class="lead">The plan: task board, parts, references and what comes next.</p>
+          <section class="part" id="c0-scope">
+            <h4>Scope</h4>
+            <p class="lead">This project is meant to be a sprint during the month of November. Expectations:</p>
+            <ul class="list" style="margin-top: 20px"><li>Electrical system fully functioning</li><li>Plant pods functioning, at least 3 created</li><li>Plant rows functioning, at least 2 created</li><li>Watering control loop fully functioning</li><li>Lighting set to On/Off, individual plant control not in scope</li><li>HMI functioning to select water amount</li><li>Fault LED functioning for low fluid sensor</li></ul>
+          </section>
+
           <section class="part" id="c0-vee">
             <h4>Development Cycle</h4>
             <p>Every level of design on the way down has a test of the same level on the way back up, so each requirement is checked at the level it was written. Select a block, or a journal date on it, to open that part of the site.</p>
@@ -1477,16 +1475,8 @@ html { zoom: 0.8; }
             </div>
           </section>
 
-            <div class="board" id="c0-board" style="scroll-margin-top: 88px">
-              <div class="bt">Kanban board <span class="upd"><span data-pw="updated">Synced from GitHub</span> · <a href="https://github.com/users/amirahmani/projects/1/views/5" target="_blank" rel="noopener">Live board on GitHub ↗</a></span></div>
-              <div class="row" style="--n:3" data-pw="board"></div>
-            </div>
 
-          <section class="part" id="c0-scope">
-            <h4>Scope</h4>
-            <p class="lead">This project is meant to be a sprint during the month of November. Expectations:</p>
-            <ul class="list" style="margin-top: 20px"><li>Electrical system fully functioning</li><li>Plant pods functioning, at least 3 created</li><li>Plant rows functioning, at least 2 created</li><li>Watering control loop fully functioning</li><li>Lighting set to On/Off, individual plant control not in scope</li><li>HMI functioning to select water amount</li><li>Fault LED functioning for low fluid sensor</li></ul>
-          </section>
+          
 
           <section class="part" id="c0-sched">
             <h4>Schedule</h4>
@@ -1499,7 +1489,7 @@ html { zoom: 0.8; }
           </section>
 
           <section class="part" id="c0-bom">
-            <h4>eBOM</h4>
+            <h4>eBOM (Estimated Bill of Materials)</h4>
             <p class="lead">Parts for the first build: 2 rows, enough to prove out the logic. Items marked "Already own" cost nothing. Item names link to where I plan to buy them.</p>
             <div class="scroll-x" style="margin-top: 16px">
               <table class="bomtable">
@@ -1554,7 +1544,7 @@ html { zoom: 0.8; }
           </section>
 
           <section class="part" id="c0-abom">
-            <h4>aBOM</h4>
+            <h4>aBOM (Actual Bill of Materials)</h4>
             <p class="lead">As bought: the parts from my Amazon orders, with the actual cost + tax, quantities and delivery dates. The eBOM above stays as the plan.</p>
             <div class="scroll-x" style="margin-top: 16px">
               <table class="bomtable">
@@ -1681,78 +1671,6 @@ html { zoom: 0.8; }
             <h3>Closure</h3>
             <p class="lead">Wrap-up, results and lessons learned.</p>
 
-          <section class="part" id="c0-first">
-            <h4>Roadblocks</h4>
-            <p>The constraints I had to work from. The links go to the journal day or section where each was written down.</p>
-            <div class="label" style="margin: 22px 0 0">Design Constraints</div>
-            <div class="scroll-x" style="margin-top: 16px">
-              <table class="bomtable fp">
-                <thead><tr><th>Constraint</th><th>Reasoning</th><th>Decision</th></tr></thead>
-                <tbody>
-                  <tr class="main d-me"><th scope="row">Low power draw, and no leak if power is lost.</th><td>A normally closed valve uses less power and stays shut without power.</td><td>Normally closed valves for each module and each row.<span class="src"><a href="#c0-goals">Goals</a></span></td></tr>
-                  <tr class="main d-ctl"><th scope="row">One pump feeds many valves.</th><td>If only one of the motor and the valve can run at a time, the pressure can only go in one direction, which keeps the flow consistent across valves (at least in a smaller band).</td><td>Logic allows only one to run at a time, so every valve output goes into the same MOSFET gate: 1 MOSFET for the motor and 1 for the valves.<span class="src"><a href="#j-2026-11-12">11/12</a></span></td></tr>
-                  <tr class="main d-ctl"><th scope="row">Waiting for the soil to saturate is the only way to know the saturation level.</th><td>With a flow meter and valve control, the water output can be tuned ahead of time, without waiting for the soil.</td><td>Feed forward control. On a new wall location, tapping the water pipe could replace the pump, so the control loop with flow rate matters most.<span class="src"><a href="#j-2026-11-09">11/09</a> · <a href="#j-2026-11-17">11/17</a></span></td></tr>
-                  <tr class="main d-el"><th scope="row">The first sensors (HD-38) corrode when powered.</th><td>First attempt: switch the sensor with a P-channel MOSFET and read it once a day, before watering. A sensor that does not corrode when powered on can stay on and give live readings.</td><td>Replaced them with capacitive sensors, removed the MOSFETs and moved to 5V.<span class="src"><a href="#j-2026-11-16">11/16</a> · <a href="#j-2026-11-18">11/18</a> · <a href="#j-2026-11-19">11/19</a></span></td></tr>
-                  <tr class="main d-el"><th scope="row">Up to 102 I/O (STM32 max is 114). Logic is 5V, but the pump needs 12V.</th><td>Adding sensors from more rows should be easy, with minimal wiring. I²C at 100 kHz is more than fast enough.</td><td>I²C for the sensors, and the pump switched by a MOSFET from the 12V supply.<span class="src"><a href="#c0-elec">Electrical</a></span></td></tr>
-                  <tr class="main d-sw"><th scope="row">The STM32 has 512k of flash, and the plant settings need to be saved.</th><td>Space has to be kept back for the saved settings.</td><td>Program space reduced to 384k, and the flash is used to save the plant settings.<span class="src"><a href="#j-2026-11-11">11/11</a></span></td></tr>
-                  <tr class="main d-sw"><th scope="row">New hardware and a new language at the same time.</th><td>Separating the project inputs, simulating in the meantime, and starting with C makes it easier to learn and troubleshoot.</td><td>Hardware built and verified first with an Arduino, C and TinkerCAD, then moved to the STM32 and Rust.<span class="src"><a href="#j-2026-11-03">11/03</a> · <a href="#j-2026-11-07">11/07</a></span></td></tr>
-                  <tr class="main d-ctl"><th scope="row">Water amount against soil moisture is unknown, and probably not linear.</th><td>A flow meter lets me compare the actual water out against the calculated amount.</td><td>Use a curve parameter and tune it from the measured data.<span class="src"><a href="#c0-tune">Tuning and modeling</a></span></td></tr>
-                  <tr class="main d-el"><th scope="row">Sensors, LEDs and valves need to be easy to replace.</th><td>Uniform connectors let any one of them be swapped without rewiring.</td><td>Uniform sensor, LED and valve harnesses and connectors.<span class="src"><a href="#j-2026-11-23">11/23</a> · <a href="#j-2026-11-25">11/25</a></span></td></tr>
-                  <tr class="main d-el"><th scope="row">The STM32F411 black pill has fewer pins than the Nucleo.</th><td>It is cheaper and ships faster (Nov 30th), but the GPIO and the main board PCB have to be redone for the new pin locations.</td><td>Ordered 2 black pills, redo the GPIO and the PCB, and build the mechanical in the meantime.<span class="src"><a href="#j-2026-11-28">11/28</a></span></td></tr>
-                </tbody>
-              </table>
-            </div>
-          </section>
-
-          <section class="part" id="c0-issues">
-            <h4>Issues Faced</h4>
-            <p>The issues I hit and what I did about them. The links go to the journal day where each was written down.</p>
-            <div class="scroll-x" style="margin-top: 16px">
-              <table class="bomtable fp">
-                <thead><tr><th>Issue Faced</th><th>Corrective Action</th><th>Lessons Learned</th></tr></thead>
-                <tbody>
-                  <tr class="main d-el"><th scope="row">LEDs R1P2 and R2P2 do not turn on: the MOSFETs receive 3.3V but do not connect pin 2 and 3 (<a href="#j-2026-11-30-2">11/30</a>)</th><td>Open.</td><td>Open.</td></tr>
-                  <tr class="main d-el"><th scope="row">Valve R2P1 stopped working, and it worked before (<a href="#j-2026-11-30-2">11/30</a>)</th><td>Open.</td><td>Open.</td></tr>
-                  <tr class="main d-me"><th scope="row">R2P3 is not plumbed: there is not enough hardware, and a splitter is missing (<a href="#j-2026-11-30-2">11/30</a>)</th><td>Additional hardware is ordered. Removed the humidity sensor for R2P3 as well, which also tests the plant present logic.</td><td>Open.</td></tr>
-                  <tr class="main d-el"><th scope="row">The STM32 stopped working: it was heating up with no output, the 3.3V output measured 1.5V, and 3.3V to GND measured 17 ohms, which is a hard short (<a href="#j-2026-11-28">11/28</a>)</th><td>Ordered 2 STM32F411 black pills, which are cheaper and ship faster (Nov 30th). The GPIO has to be redone for the fewer pins, and the PCB has to be redone for the new pin locations. The mechanical can be built in the meantime.</td><td>The cause of the short is unknown, so diagnose the wiring before plugging a board back in.</td></tr>
-                  <tr class="main d-el"><th scope="row">After the first full install, 3 of 6 valves worked, 0 of 6 LEDs worked and the pump did not run, even after a solder fix (<a href="#j-2026-11-24">11/24</a>, <a href="#j-2026-11-25">11/25</a>)</th><td>Fixed the pump wiring, all of the valve wiring and 4 of the 6 LED wiring (<a href="#j-2026-11-28">11/28</a>). Added a manual mode to the HMI that shows all live inputs and turns each output on on command.</td><td>Color coding the pod locations on the wiring helped tremendously.</td></tr>
-                  <tr class="main d-sw"><th scope="row">The plant present logic needed a fix (<a href="#j-2026-11-23">11/23</a>)</th><td>Fixed it, then tested all the sensors in a pot of soil and added a calibration menu, tested in a dry and a wet pot.</td><td>Calibration is only needed with new or moved sensors.</td></tr>
-                  <tr class="main d-sw"><th scope="row">Analog stick drift (<a href="#j-2026-11-19">11/19</a>)</th><td>Added to the relearn menu: it measures the static offsets and saves them. The cause turned out to be a wiring issue, so the HMI PCB was rewired to add a 3.3V wire and a 9th pin was added to the HMI harness. The analog now works predictably and consistently (<a href="#j-2026-11-22">11/22</a>).</td><td>The offset logic is still useful, so keep it in the firmware.</td></tr>
-                  <tr class="main d-el"><th scope="row">The first soldered HMI PCB failed on test: power issues, 2 broken pins, 2 bad solder joints and a burned out LED (<a href="#j-2026-11-19">11/19</a>)</th><td>Fixed the pins and solder joints, and added a connector for the LED.</td><td>Use connectors for the parts that are likely to be replaced. It was the first hand soldered proto-board, so check joints before testing.</td></tr>
-                  <tr class="main d-me"><th scope="row">The analog stick was sticking and contacting the case (<a href="#j-2026-11-18">11/18</a>, <a href="#j-2026-11-19">11/19</a>)</th><td>Dropped it 1 mm, offset the center and changed the mount points to reduce contact. The HMI enclosure went through V2 and V3 prints with test fits.</td><td>Test fit the moving parts in printed versions early.</td></tr>
-                  <tr class="main d-el"><th scope="row">The first soil moisture sensors (HD-38) were costly and corrode when powered (<a href="#j-2026-11-18">11/18</a>)</th><td>Replaced them with capacitive sensors, which are cheaper, do not corrode when powered on and allow live readings. Removed the MOSFETs and moved to 5V (<a href="#j-2026-11-19">11/19</a>).</td><td>Choose sensors that can stay powered, which also simplified the wiring and logic.</td></tr>
-                  <tr class="main d-tl"><th scope="row">GitHub suspension with no information: site and repo gone and not accessible (<a href="#j-2026-11-08">11/08</a>)</th><td>Opened a ticket. No reply came, and the account worked again on <a href="#j-2026-11-09">11/09</a>.</td><td>Keep a copy of the repo and site files outside of GitHub.</td></tr>
-                  <tr class="main d-ctl"><th scope="row">The STM32 would not connect in the IDE, but did in CubeProgrammer (<a href="#j-2026-11-04">11/04</a>)</th><td>Updated drivers, reinstalled the software and tried other USB ports and cables. The issue was the dock, and the laptop only had USB-C, so a USB-C to USB-A adapter fixed it (<a href="#j-2026-11-05">11/05</a>).</td><td>Check the physical connection path (ports, dock, adapters) before reinstalling software.</td></tr>
-                </tbody>
-              </table>
-            </div>
-          </section>
-
-          <section class="part" id="c0-open">
-              <h4>Open Topics</h4>
-              <p>Issues still open from the latest journal entry, <a href="#j-2026-11-30-2">11/30</a>.</p>
-              <ul class="list" style="margin-top: 14px">
-                <li>LEDs: R1P2 and R2P2 not turning on. MOSFETs receiving 3.3V, but not connecting pin 2 and 3.</li>
-                <li>Valve: R2P1 not working, previously worked.</li>
-                <li>Plumbing: R2P3 not connected, not enough hardware. Additional ordered.</li>
-              </ul>
-          </section>
-
-          <section class="part" id="c0-cost">
-            <h4>aBOM vs eBOM</h4>
-            <p>The cost of the build stayed under the budget set by the eBOM. The eBOM is the planned cost and the aBOM is what was bought, both with tax. The full lists are in <a href="#c0-bom">eBOM</a> and <a href="#c0-abom">aBOM</a>.</p>
-            <div class="scroll-x" style="margin-top: 16px">
-              <table class="bomtable">
-                <thead><tr><th>Measure</th><th class="n">Cost + tax</th><th>Comment</th></tr></thead>
-                <tbody>
-                  <tr class="main"><th scope="row">eBOM, planned</th><td class="n">$324.91</td><td>The budget for the build</td></tr>
-                  <tr class="main"><th scope="row">aBOM, as bought</th><td class="n">$288.38</td><td>Includes the parts bought so far; the returned hygrometers count as $0.00</td></tr>
-                </tbody>
-                <tfoot><tr><th scope="row">Under budget by</th><td class="n">$36.53</td><td>About 11% under the eBOM</td></tr></tfoot>
-              </table>
-            </div>
-          </section>
-
           <section class="part" id="c0-learn">
             <h4>Learning Path</h4>
         <p>Each dot is a journal day where I learned or built something new. One color is one discipline, here and in the journal. Select a dot to open that day.</p>
@@ -1819,9 +1737,93 @@ html { zoom: 0.8; }
           </div>
         </div>
           </section>
+
+          <section class="part" id="c0-first">
+            <h4>Roadblocks</h4>
+            <p>The constraints I had to work from. The links go to the journal day or section where each was written down.</p>
+            <div class="label" style="margin: 22px 0 0">Design Constraints</div>
+            <div class="scroll-x" style="margin-top: 16px">
+              <table class="bomtable fp">
+                <thead><tr><th>Constraint</th><th>Reasoning</th><th>Decision</th></tr></thead>
+                <tbody>
+                  <tr class="main d-me"><th scope="row">Low power draw, and no leak if power is lost.</th><td>A normally closed valve uses less power and stays shut without power.</td><td>Normally closed valves for each module and each row.<span class="src"><a href="#c0-goals">Goals</a></span></td></tr>
+                  <tr class="main d-ctl"><th scope="row">One pump feeds many valves.</th><td>If only one of the motor and the valve can run at a time, the pressure can only go in one direction, which keeps the flow consistent across valves (at least in a smaller band).</td><td>Logic allows only one to run at a time, so every valve output goes into the same MOSFET gate: 1 MOSFET for the motor and 1 for the valves.<span class="src"><a href="#j-2026-11-12">11/12</a></span></td></tr>
+                  <tr class="main d-ctl"><th scope="row">Waiting for the soil to saturate is the only way to know the saturation level.</th><td>With a flow meter and valve control, the water output can be tuned ahead of time, without waiting for the soil.</td><td>Feed forward control. On a new wall location, tapping the water pipe could replace the pump, so the control loop with flow rate matters most.<span class="src"><a href="#j-2026-11-09">11/09</a> · <a href="#j-2026-11-17">11/17</a></span></td></tr>
+                  <tr class="main d-el"><th scope="row">The first sensors (HD-38) corrode when powered.</th><td>First attempt: switch the sensor with a P-channel MOSFET and read it once a day, before watering. A sensor that does not corrode when powered on can stay on and give live readings.</td><td>Replaced them with capacitive sensors, removed the MOSFETs and moved to 5V.<span class="src"><a href="#j-2026-11-16">11/16</a> · <a href="#j-2026-11-18">11/18</a> · <a href="#j-2026-11-19">11/19</a></span></td></tr>
+                  <tr class="main d-el"><th scope="row">Up to 102 I/O (STM32 max is 114). Logic is 5V, but the pump needs 12V.</th><td>Adding sensors from more rows should be easy, with minimal wiring. I²C at 100 kHz is more than fast enough.</td><td>I²C for the sensors, and the pump switched by a MOSFET from the 12V supply.<span class="src"><a href="#c0-elec">Electrical</a></span></td></tr>
+                  <tr class="main d-sw"><th scope="row">The STM32 has 512k of flash, and the plant settings need to be saved.</th><td>Space has to be kept back for the saved settings.</td><td>Program space reduced to 384k, and the flash is used to save the plant settings.<span class="src"><a href="#j-2026-11-11">11/11</a></span></td></tr>
+                  <tr class="main d-sw"><th scope="row">New hardware and a new language at the same time.</th><td>Separating the project inputs, simulating in the meantime, and starting with C makes it easier to learn and troubleshoot.</td><td>Hardware built and verified first with an Arduino, C and TinkerCAD, then moved to the STM32 and Rust.<span class="src"><a href="#j-2026-11-03">11/03</a> · <a href="#j-2026-11-07">11/07</a></span></td></tr>
+                  <tr class="main d-ctl"><th scope="row">Water amount against soil moisture is unknown, and probably not linear.</th><td>A flow meter lets me compare the actual water out against the calculated amount.</td><td>Use a curve parameter and tune it from the measured data.<span class="src"><a href="#c0-tune">Tuning and modeling</a></span></td></tr>
+                  <tr class="main d-el"><th scope="row">Sensors, LEDs and valves need to be easy to replace.</th><td>Uniform connectors let any one of them be swapped without rewiring.</td><td>Uniform sensor, LED and valve harnesses and connectors.<span class="src"><a href="#j-2026-11-23">11/23</a> · <a href="#j-2026-11-25">11/25</a></span></td></tr>
+                  <tr class="main d-el"><th scope="row">The STM32F411 black pill has fewer pins than the Nucleo.</th><td>It is cheaper and ships faster (Nov 30th), but the GPIO and the main board PCB have to be redone for the new pin locations.</td><td>Ordered 2 black pills, redo the GPIO and the PCB, and build the mechanical in the meantime.<span class="src"><a href="#j-2026-11-28">11/28</a></span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="part" id="c0-issues">
+            <h4>Issues Faced</h4>
+            <p>The issues I hit and what I did about them. The links go to the journal day where each was written down.</p>
+            <div class="scroll-x" style="margin-top: 16px">
+              <table class="bomtable fp">
+                <thead><tr><th>Issue Faced</th><th>Corrective Action</th><th>Lessons Learned</th></tr></thead>
+                <tbody>
+                  <tr class="main d-el"><th scope="row">LEDs R1P2 and R2P2 do not turn on: the MOSFETs receive 3.3V but do not connect pin 2 and 3 (<a href="#j-2026-11-30-2">11/30</a>)</th><td>Open.</td><td>Open.</td></tr>
+                  <tr class="main d-el"><th scope="row">Valve R2P1 stopped working, and it worked before (<a href="#j-2026-11-30-2">11/30</a>)</th><td>Open.</td><td>Open.</td></tr>
+                  <tr class="main d-me"><th scope="row">R2P3 is not plumbed: there is not enough hardware, and a splitter is missing (<a href="#j-2026-11-30-2">11/30</a>)</th><td>Additional hardware is ordered. Removed the humidity sensor for R2P3 as well, which also tests the plant present logic.</td><td>Open.</td></tr>
+                  <tr class="main d-el"><th scope="row">The STM32 stopped working: it was heating up with no output, the 3.3V output measured 1.5V, and 3.3V to GND measured 17 ohms, which is a hard short (<a href="#j-2026-11-28">11/28</a>)</th><td>Ordered 2 STM32F411 black pills, which are cheaper and ship faster (Nov 30th). The GPIO has to be redone for the fewer pins, and the PCB has to be redone for the new pin locations. The mechanical can be built in the meantime.</td><td>The cause of the short is unknown, so diagnose the wiring before plugging a board back in.</td></tr>
+                  <tr class="main d-el"><th scope="row">After the first full install, 3 of 6 valves worked, 0 of 6 LEDs worked and the pump did not run, even after a solder fix (<a href="#j-2026-11-24">11/24</a>, <a href="#j-2026-11-25">11/25</a>)</th><td>Fixed the pump wiring, all of the valve wiring and 4 of the 6 LED wiring (<a href="#j-2026-11-28">11/28</a>). Added a manual mode to the HMI that shows all live inputs and turns each output on on command.</td><td>Color coding the pod locations on the wiring helped tremendously.</td></tr>
+                  <tr class="main d-sw"><th scope="row">The plant present logic needed a fix (<a href="#j-2026-11-23">11/23</a>)</th><td>Fixed it, then tested all the sensors in a pot of soil and added a calibration menu, tested in a dry and a wet pot.</td><td>Calibration is only needed with new or moved sensors.</td></tr>
+                  <tr class="main d-sw"><th scope="row">Analog stick drift (<a href="#j-2026-11-19">11/19</a>)</th><td>Added to the relearn menu: it measures the static offsets and saves them. The cause turned out to be a wiring issue, so the HMI PCB was rewired to add a 3.3V wire and a 9th pin was added to the HMI harness. The analog now works predictably and consistently (<a href="#j-2026-11-22">11/22</a>).</td><td>The offset logic is still useful, so keep it in the firmware.</td></tr>
+                  <tr class="main d-el"><th scope="row">The first soldered HMI PCB failed on test: power issues, 2 broken pins, 2 bad solder joints and a burned out LED (<a href="#j-2026-11-19">11/19</a>)</th><td>Fixed the pins and solder joints, and added a connector for the LED.</td><td>Use connectors for the parts that are likely to be replaced. It was the first hand soldered proto-board, so check joints before testing.</td></tr>
+                  <tr class="main d-me"><th scope="row">The analog stick was sticking and contacting the case (<a href="#j-2026-11-18">11/18</a>, <a href="#j-2026-11-19">11/19</a>)</th><td>Dropped it 1 mm, offset the center and changed the mount points to reduce contact. The HMI enclosure went through V2 and V3 prints with test fits.</td><td>Test fit the moving parts in printed versions early.</td></tr>
+                  <tr class="main d-el"><th scope="row">The first soil moisture sensors (HD-38) were costly and corrode when powered (<a href="#j-2026-11-18">11/18</a>)</th><td>Replaced them with capacitive sensors, which are cheaper, do not corrode when powered on and allow live readings. Removed the MOSFETs and moved to 5V (<a href="#j-2026-11-19">11/19</a>).</td><td>Choose sensors that can stay powered, which also simplified the wiring and logic.</td></tr>
+                  <tr class="main d-tl"><th scope="row">GitHub suspension with no information: site and repo gone and not accessible (<a href="#j-2026-11-08">11/08</a>)</th><td>Opened a ticket. No reply came, and the account worked again on <a href="#j-2026-11-09">11/09</a>.</td><td>Keep a copy of the repo and site files outside of GitHub.</td></tr>
+                  <tr class="main d-ctl"><th scope="row">The STM32 would not connect in the IDE, but did in CubeProgrammer (<a href="#j-2026-11-04">11/04</a>)</th><td>Updated drivers, reinstalled the software and tried other USB ports and cables. The issue was the dock, and the laptop only had USB-C, so a USB-C to USB-A adapter fixed it (<a href="#j-2026-11-05">11/05</a>).</td><td>Check the physical connection path (ports, dock, adapters) before reinstalling software.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="part" id="c0-open">
+              <h4>Open Topics</h4>
+              <p>Issues still open from the latest journal entry, <a href="#j-2026-11-30-2">11/30</a>.</p>
+              <ul class="list" style="margin-top: 14px">
+                <li>LEDs: R1P2 and R2P2 not turning on. MOSFETs receiving 3.3V, but not connecting pin 2 and 3.</li>
+                <li>Valve: R2P1 not working, previously worked.</li>
+                <li>Plumbing: R2P3 not connected, not enough hardware. Additional ordered.</li>
+              </ul>
+          </section>
+
+          <section class="part" id="c0-cost">
+            <h4>aBOM (Actual Bill of Materials) vs eBOM (Estimated Bill of Materials)</h4>
+            <p>The cost of the build stayed under the budget set by the eBOM. The eBOM is the planned cost and the aBOM is what was bought, both with tax. The full lists are in <a href="#c0-bom">eBOM</a> and <a href="#c0-abom">aBOM</a>.</p>
+            <div class="scroll-x" style="margin-top: 16px">
+              <table class="bomtable">
+                <thead><tr><th>Measure</th><th class="n">Cost + tax</th><th>Comment</th></tr></thead>
+                <tbody>
+                  <tr class="main"><th scope="row">eBOM, planned</th><td class="n">$324.91</td><td>The budget for the build</td></tr>
+                  <tr class="main"><th scope="row">aBOM, as bought</th><td class="n">$288.38</td><td>Includes the parts bought so far; the returned hygrometers count as $0.00</td></tr>
+                </tbody>
+                <tfoot><tr><th scope="row">Under budget by</th><td class="n">$36.53</td><td>About 11% under the eBOM</td></tr></tfoot>
+              </table>
+            </div>
+          </section>
+
+          
           </article>
         </div>
       </div>
+      <div class="latest" id="c0-links">
+        <div class="label">Links</div>
+        <ul class="list links-list">
+          <li><a href="https://drive.google.com/file/d/1kl6QKHEIeUdE1FEalC4yS5pAjoq6SP7s/view?usp=sharing">BOOX notebook with the sketches</a></li>
+          <li><a href="https://github.com/amirahmani/Plant_Wall/tree/main">GitHub: Plant_Wall repository</a></li>
+          <li><a href="https://github.com/users/amirahmani/projects/1/views/1">GitHub: roadmap</a></li>
+          <li><a href="https://github.com/users/amirahmani/projects/1/views/5">GitHub: Kanban board</a></li>
+        </ul>
+      </div>
+
       <div class="chapters mediagrid" id="c0-media-top">
         <aside class="rail" aria-label="Media">
           <div class="rt">Media</div>
@@ -1883,12 +1885,6 @@ html { zoom: 0.8; }
         </div>
       </div>
 
-      <div class="latest" id="c1-links">
-        <div class="label">Links</div>
-        <ul class="list links-list">
-          <li><a href="https://drive.google.com/file/d/1E1YdGZxQlou4Xevd5c7-vfD_76FqWapn/view?usp=sharing">BOOX notebook with the sketches</a></li>
-        </ul>
-      </div>
         </div>
       </div>
 
@@ -2268,6 +2264,13 @@ for /f "tokens=2 delims=:" %P in ('adb shell pm list packages -3') do adb shell 
       </div>
 
       
+
+      <div class="latest" id="c1-links">
+        <div class="label">Links</div>
+        <ul class="list links-list">
+          <li><a href="https://drive.google.com/file/d/1E1YdGZxQlou4Xevd5c7-vfD_76FqWapn/view?usp=sharing">BOOX notebook with the sketches</a></li>
+        </ul>
+      </div>
 
       <div class="chapters mediagrid" id="c1-media-top">
         <aside class="rail" aria-label="Media">
