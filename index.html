@@ -873,7 +873,7 @@ footer { margin-inline: -16px; padding-inline: 16px; }
 .vee .vc { height: auto; min-height: 112px; overflow: visible; }
 @media (max-width: 860px) { .v-home, .v-about { max-width: none; } }
 .top .inner { max-width: none; margin: 0; }
-.rail .rt, .rail .rt a, .rail.peeker .rt, .rail.peeker .rt a { font-weight: 900; font-size: 13.5px; letter-spacing: .1em; -webkit-text-stroke: .7px currentColor; }
+.rail .rt, .rail .rt a, .rail.peeker .rt, .rail.peeker .rt a { font-weight: 700; font-size: 13.5px; letter-spacing: .1em; -webkit-text-stroke: 0; text-shadow: none; }
 /* consistent reading width on every screen; home text at the summary's size */
 .v-home, .v-about { max-width: 1100px; }
 @media (min-width: 961px) {
@@ -1118,6 +1118,16 @@ html { zoom: 0.8; }
 .lb img { max-height: calc(92vh / 0.8); max-width: calc(96vw / 0.8); }
 #c0-links, #c1-links { grid-column: 1 / -1; justify-self: center; width: min(1100px, 100%); max-width: none; margin: 48px 0 8px; }
 #c2-obj { border-top: 0 !important; margin-top: 0 !important; padding-top: 0 !important; }
+/* Summary: text and the three pictures sit inside one box, same border as the phases box */
+#c0-summary, #c1-summary, #c2-summary { border: 6px solid #c9a549 !important; border-radius: 0; box-sizing: border-box; padding: 24px 28px 32px; }
+.v-plant #c0-summary { background: #1a473f; }
+.v-razr #c1-summary { background: #1e7b7d; }
+.v-beamng #c2-summary { background: #3c2a46; }
+.v-plant #c0-summary .sk { background: #013735; }
+.v-razr #c1-summary .sk { background: #006a7a; }
+.v-beamng #c2-summary .sk { background: #2b1437; }
+/* Summary header matches the phase page headers (e.g. Objective) */
+#c0-summary > .label, #c1-summary > .label, #c2-summary > .label { font-family: var(--font-display); font-size: clamp(22px, 3vw, 28px); line-height: 1.15; margin: 0 0 16px; font-weight: 700; letter-spacing: normal; text-transform: none; }
 ::selection { background: #ffff66; color: #000; }
 @media (max-width: 560px) {
   .ptab .pt { font-size: 10.5px; } .ptab .ring { width: 48px; }
@@ -1190,11 +1200,7 @@ html { zoom: 0.8; }
 
       <div class="chapters introgrid" id="c0-intro-top">
         <aside class="rail" aria-label="Project introduction">
-          <div class="rt">Intro</div>
-          <ol>
-            <li data-irail="c0-summary"><a href="#c0-summary">Summary</a></li>
-            <li data-irail="c0-links"><a href="#c0-links">Links</a></li>
-          </ol>
+          <div class="rt">Summary</div>
         </aside>
         <div class="content">
       <div class="latest" id="c0-summary">
@@ -1853,11 +1859,7 @@ html { zoom: 0.8; }
 
 <div class="chapters introgrid" id="c1-intro-top">
         <aside class="rail" aria-label="Project introduction">
-          <div class="rt">Intro</div>
-          <ol>
-            <li data-irail="c1-summary"><a href="#c1-summary">Summary</a></li>
-            <li data-irail="c1-links"><a href="#c1-links">Links</a></li>
-          </ol>
+          <div class="rt">Summary</div>
         </aside>
         <div class="content">
       <div class="latest" id="c1-summary">
@@ -2289,10 +2291,7 @@ for /f "tokens=2 delims=:" %P in ('adb shell pm list packages -3') do adb shell 
 
 <div class="chapters introgrid" id="c2-intro-top">
         <aside class="rail" aria-label="Project introduction">
-          <div class="rt">Intro</div>
-          <ol>
-            <li data-irail="c2-summary"><a href="#c2-summary">Summary</a></li>
-          </ol>
+          <div class="rt">Summary</div>
         </aside>
         <div class="content">
       <div class="latest" id="c2-summary">
