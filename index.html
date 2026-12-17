@@ -1130,6 +1130,16 @@ html { zoom: 0.8; }
 #c0-summary > .label, #c1-summary > .label, #c2-summary > .label { font-family: var(--font-display); font-size: clamp(22px, 3vw, 28px); line-height: 1.15; margin: 0 0 16px; font-weight: 700; letter-spacing: normal; text-transform: none; }
 .v-about .about-text { max-width: none; width: 100%; box-sizing: border-box; }
 .v-about .about-table { width: 100%; }
+/* Title, Summary and phases boxes share one border width */
+.head, .v-home .intro, #c0-summary, #c1-summary, #c2-summary, .phasebox, .v-plant .phasebox, .v-razr .phasebox, .v-beamng .phasebox { border-width: 4px !important; border-style: solid !important; }
+@media (max-width: 560px) { .phasebox, .v-plant .phasebox, .v-razr .phasebox, .v-beamng .phasebox { border-width: 4px !important; } }
+.v-home .card, .v-about .about-text, .v-about .about-table th, .v-about .about-table td { border-width: 4px !important; border-style: solid !important; }
+.v-about .about-table tr:first-child > * { border-top-width: 0 !important; }
+.v-about .about-table tr:last-child > * { border-bottom-width: 0 !important; }
+.v-about .about-table tr > :first-child { border-left-width: 0 !important; }
+.v-about .about-table tr > :last-child { border-right-width: 0 !important; }
+.v-about .abg .ab { border-width: 4px !important; border-style: solid !important; }
+.v-about .abg .ab img { border: 0 !important; }
 ::selection { background: #ffff66; color: #000; }
 @media (max-width: 560px) {
   .ptab .pt { font-size: 10.5px; } .ptab .ring { width: 48px; }
