@@ -1910,7 +1910,7 @@ html { zoom: 0.8; }
           <ol>
             <li data-rail="c1-init"><a href="#c1-init">Initiation</a><div class="sub"><a href="#c1-intro" data-sub="c1-intro">Intro</a><a href="#c1-idea" data-sub="c1-idea">The idea</a></div></li>
             <li data-rail="c1-plan"><a href="#c1-plan">Planning</a><div class="sub"><a href="#c1-board" data-sub="c1-board">Kanban board</a><a href="#c1-mule" data-sub="c1-mule">The donor phone</a><a href="#c1-parts" data-sub="c1-parts">Parts and cost</a><a href="#c1-recovery" data-sub="c1-recovery">Recovery and references</a></div></li>
-            <li data-rail="c1-exec"><a href="#c1-exec">Execution</a><div class="sub"><a href="#c1-teardown" data-sub="c1-teardown">Teardown</a><a href="#c1-software" data-sub="c1-software">Outer screen software</a><a href="#c1-software-results" data-sub="c1-software-results">Outer screen results</a><a href="#c1-body" data-sub="c1-body">Body design</a></div></li>
+            <li data-rail="c1-exec"><a href="#c1-exec">Execution</a><div class="sub"><a href="#c1-teardown" data-sub="c1-teardown">Teardown</a><a href="#c1-software" data-sub="c1-software">Outer screen software</a><a href="#c1-software-results" data-sub="c1-software-results">Outer screen results</a><a href="#c1-body" data-sub="c1-body">Body design</a><a href="#c1-journal" data-sub="c1-journal">Journal</a></div></li>
             <li data-rail="c1-mc"><a href="#c1-mc">Monitoring & Control</a><div class="sub"><a href="#c1-req" data-sub="c1-req">Requirements</a><a href="#c1-next" data-sub="c1-next">What is next</a><a href="#c1-open" data-sub="c1-open">Open Topics</a></div></li>
             <li data-rail="c1-close"><a href="#c1-close">Closure</a></li>
           </ol>
@@ -2152,6 +2152,7 @@ html { zoom: 0.8; }
                   </ul></td></tr>
                 <tr><td>If reset, the phone can only be set up using the inner screen. No USB-C to HDMI out exists for this device, so a solution is necessary.</td><td>Can have initial internal screen connector be accessible for temporarily installing the internal screen to diagnose/troubleshoot?</td></tr>
                 <tr><td>Creating the entire case, or keeping the original half with the screen</td><td>Buttons, spacing, and size is nice and neat. May not need the battery that is in there, so can possible install the sub-board in it's location instead</td></tr>
+                <tr><td>What components are cross compatible with the Ultra and plus models?</td><td></td></tr>
                 <tr><td>What are the minimal number of components the phone can run with? I need to remove as many unnecessary components as possible.</td><td></td></tr>
               </tbody>
             </table>
@@ -2267,10 +2268,14 @@ for /f "tokens=2 delims=:" %P in ('adb shell pm list packages -3') do adb shell 
             </figure>
             <p style="margin-top: 16px"><a href="https://cad.onshape.com/documents/51dd4e57e4c8c3349e2b81be/w/5f7d954e8cba4436397dca66/e/ce9da926a45f0d3afeef535f">Open the CAD model in Onshape</a></p>
                     </section>
-            <div class="label">Updates</div>
-            <ol class="entries" data-updates>
-              <li class="empty">No updates yet. New updates are added here as dated entries, newest last.</li>
+
+          <section class="part" id="c1-journal">
+            <h4>Journal</h4>
+            <p class="lead">Dated notes on how the build is going. Each entry is stamped with its date, and new entries are added at the bottom.</p>
+            <ol class="entries" data-updates style="margin-top: 20px">
+              <li class="entry" id="j-2026-12-19"><time datetime="2026-12-19">12/19/2026</time><ul class="list"><li>Razr 2025 ultra teardown started</li><li>Tested system without primary battery installed. Phone charged at 90% before testing. No start. Plugging into PC USB cable made the LED flash. Did not replicate when replugging in to test.</li><li>Tested powering on without internal screen connected or speaker<ul class="list" style="margin-top: 6px"><li>Ran "adb shell dumpsys display" command to compare to both screens connected</li><li>Outer screen did not default to priority, phone still acted like it had the internal screen connected.</li><li>Able to connect and disconnect speaker while playing music. Not necessary for the phone to function, and not the only speaker that plays audio. Need further testing for phone calls</li></ul></li><li>Next step: Test without smaller battery installed. Can possibly fit sub-board into smaller battery area</li></ul></li>
             </ol>
+          </section>
           </article>
 
           <article class="chapter" id="c1-mc" data-chapter>
