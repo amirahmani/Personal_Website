@@ -1448,7 +1448,7 @@ html[data-page=plant] .skystars, html[data-page=razr] .skystars, html[data-page=
         <aside class="rail" aria-label="Project phases">
           <div class="rt">Phases</div>
           <ol>
-            <li data-rail="c0-init"><a href="#c0-init">Initiation</a><div class="sub"><a href="#c0-intro" data-sub="c0-intro">First Concept</a><a href="#c0-goals" data-sub="c0-goals">Goals</a><a href="#c0-sys" data-sub="c0-sys">System Diagram</a><a href="#c0-mech" data-sub="c0-mech">Mechanical / Fluid</a><a href="#c0-hw" data-sub="c0-hw">Hardware Estimates</a><a href="#c0-holder" data-sub="c0-holder">Plant Pod Design</a><a href="#c0-row" data-sub="c0-row">Plant Row Design</a><a href="#c0-fw" data-sub="c0-fw">Firmware &amp; Embedded SW</a><a href="#c0-elec" data-sub="c0-elec">Electrical</a><a href="#c0-hmi" data-sub="c0-hmi">HMI</a><a href="#c0-hmi2" data-sub="c0-hmi2">HMI again</a><a href="#c0-tune" data-sub="c0-tune">Tuning and modeling</a></div></li>
+            <li data-rail="c0-init"><a href="#c0-init">Initiation</a><div class="sub"><a href="#c0-intro" data-sub="c0-intro">First Concept</a><a href="#c0-goals" data-sub="c0-goals">Goals</a><a href="#c0-sys" data-sub="c0-sys">System Diagram</a><a href="#c0-mech" data-sub="c0-mech">Mechanical / Fluid</a><a href="#c0-hw" data-sub="c0-hw">Hardware Estimates</a><a href="#c0-holder" data-sub="c0-holder">Plant Pod Design</a><a href="#c0-row" data-sub="c0-row">Plant Row Design</a><a href="#c0-fw" data-sub="c0-fw">Firmware &amp; Embedded SW</a><a href="#c0-elec" data-sub="c0-elec">Electrical</a><a href="#c0-hmi" data-sub="c0-hmi">HMI</a><a href="#c0-tune" data-sub="c0-tune">Tuning and modeling</a></div></li>
             <li data-rail="c0-plan"><a href="#c0-plan">Planning</a><div class="sub"><a href="#c0-scope" data-sub="c0-scope">Scope</a><a href="#c0-vee" data-sub="c0-vee">Development Cycle</a><a href="#c0-sched" data-sub="c0-sched">Schedule</a><a href="#c0-bom" data-sub="c0-bom">eBOM (Estimated Bill of Materials)</a></div></li>
             <li data-rail="c0-exec"><a href="#c0-exec">Execution</a><div class="sub"><a href="#c0-latest" data-sub="c0-latest">Journal</a></div></li>
             <li data-rail="c0-mc"><a href="#c0-mc">Monitoring & Control</a><div class="sub"><a href="#c0-regs" data-sub="c0-regs">Requirements</a><a href="#c0-abom" data-sub="c0-abom">aBOM (Actual Bill of Materials)</a></div></li>
@@ -1634,10 +1634,6 @@ html[data-page=plant] .skystars, html[data-page=razr] .skystars, html[data-page=
               <figcaption>A simple, non-touch LCD with columns for name, H2O, light and fed time (Profile 1: 10 mL/wk, low; Profile 2: 1 L/wk, high). A D-pad is for the interface, and an Enter button selects.</figcaption>
               <img src="plant-hmi.png" width="1500" height="1583" alt="Sketch of a simple non-touch LCD listing profiles with water amount, light level and fed time, with a D-pad and an Enter button below." loading="lazy">
             </figure>
-          </section>
-
-          <section class="part" id="c0-hmi2">
-            <h4>HMI again</h4>
             <figure class="sk hand">
               <figcaption>A table of row number, spot number, H2O, light and time, with a hint line "Use D-pad and Enter to select", the clock, a system button and a fault or warning LED. Scroll down, and maybe scroll across for more options?</figcaption>
               <img src="plant-hmi-2.png" width="1500" height="1562" alt="Sketch of a second HMI screen: a table with row, spot, H2O, light and time columns, a clock, a D-pad, an Enter button, a warning LED and a system button." loading="lazy">
@@ -3959,9 +3955,11 @@ for /f "tokens=2 delims=:" %P in ('adb shell pm list packages -3') do adb shell 
       media.forEach(function (m, k) { var d = Math.abs(m.offsetLeft - media[0].offsetLeft - ef.scrollLeft); if (d < bd) { bd = d; best = k; } });
       return best;
     }
+    var lastK = -1, since = Date.now();
     function show() {
       var k = cur();
       ct.textContent = (k + 1) + ' / ' + media.length;
+      if (k !== lastK) { lastK = k; since = Date.now(); if (media[k].tagName === 'VIDEO') { try { media[k].currentTime = 0; } catch (e) {} } }
       media.forEach(function (m, j) { if (j !== k && m.tagName === 'VIDEO') m.pause(); });
     }
     function go(k) {
@@ -3973,7 +3971,45 @@ for /f "tokens=2 delims=:" %P in ('adb shell pm list packages -3') do adb shell 
     var tick = false;
     ef.addEventListener('scroll', function () { if (tick) return; tick = true; requestAnimationFrame(function () { tick = false; show(); }); }, { passive: true });
     show();
+    /* auto-advance every 2 s; pauses on hover/focus, while a video plays, off-screen, or briefly after manual use */
+    if (!calm) {
+      var hov = false, vis = true, hold = 0;
+      w.addEventListener('mouseenter', function () { hov = true; });
+      w.addEventListener('mouseleave', function () { hov = false; });
+      w.addEventListener('focusin', function () { hov = true; });
+      w.addEventListener('focusout', function () { hov = false; });
+      var stay = false;
+      ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(function (ev) { w.addEventListener(ev, function () { hold = Date.now() + 4000; if (ev !== 'wheel') stay = true; }, { passive: true }); });
+      if (window.IntersectionObserver) new IntersectionObserver(function (es) { vis = es[es.length - 1].isIntersecting; if (!vis) stay = false; }).observe(w);
+      setInterval(function () {
+        if (hov || stay || !vis || document.hidden || Date.now() < hold) return;
+        var k = cur(), cm = media[k];
+        /* a looping video stays on screen for one full play before moving on */
+        if (cm.tagName === 'VIDEO' && !cm.paused && isFinite(cm.duration) && cm.duration > 0 && Date.now() - since < cm.duration * 1000) return;
+        if (k + 1 < media.length) go(k + 1); else ef.scrollTo({ left: 0, behavior: 'auto' });
+      }, 2000);
+    }
   });
+})();
+</script>
+<script>
+(function () {
+  /* journal videos: muted, looping, playing only while on screen */
+  var vids = document.querySelectorAll('[data-view] ol.entries .entry video');
+  if (!vids.length) return;
+  Array.prototype.forEach.call(vids, function (v) {
+    v.muted = true; v.defaultMuted = true; v.loop = true; v.setAttribute('playsinline', ''); v.setAttribute('muted', ''); v.setAttribute('loop', '');
+    if (v.preload === 'none') v.preload = 'metadata';
+  });
+  if (!window.IntersectionObserver) return;
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      var v = e.target;
+      if (e.isIntersecting && e.intersectionRatio >= 0.5) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+      else v.pause();
+    });
+  }, { threshold: [0, 0.5] });
+  Array.prototype.forEach.call(vids, function (v) { io.observe(v); });
 })();
 </script>
 <script>
