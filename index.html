@@ -1347,6 +1347,25 @@ html[data-page=plant] .skystars, html[data-page=razr] .skystars, html[data-page=
 .v-razr .phasebox, .v-razr #c1-summary, .v-razr .head { background: #176668 !important; }
 .v-razr { --glass: #006a7a; }
 .v-razr .phasebox .pg-track > .part, .v-razr .phasebox .pg-track > .board, .v-razr #c1-summary .sk, .v-razr .latest { background: #006a7a; }
+/* mobile home: keep the project pictures (the desktop 'auto' ratio collapsed them) */
+@media (max-width: 860px) {
+  .v-home .cards .card .cover.pair { aspect-ratio: 1 / 1; min-height: 0; }
+  .v-home .cards .card .cover.pair.side { aspect-ratio: 4 / 3; }
+}
+
+/* sticky section headers: the current section's title stays under the top bar until the next one */
+.v-plant { --stk-bg: #1a473f; } .v-razr { --stk-bg: #176668; } .v-beamng { --stk-bg: #3c2a46; }
+.phasebox > .chapter > h3.stkh,
+#c0-summary > .label:first-child, #c1-summary > .label:first-child, #c2-summary > .label:first-child {
+  position: sticky; top: var(--stk-top, 60px); z-index: 6;
+  background: var(--stk-bg); border-bottom: 4px solid #c9a549;
+}
+.phasebox > .chapter > h3.stkh { margin: 6px -28px 18px; padding: 10px 28px 12px; }
+#c0-summary > .label:first-child, #c1-summary > .label:first-child, #c2-summary > .label:first-child { padding-top: 10px; padding-bottom: 12px; }
+@media (max-width: 560px) {
+  .phasebox > .chapter > h3.stkh { margin-left: -12px; margin-right: -12px; padding-left: 12px; padding-right: 12px; font-size: 30px; }
+}
+
 ::selection { background: #ffff66; color: #000; }
 @media (max-width: 560px) {
   .ptab .pt { font-size: 10.5px; } .ptab .ring { width: 48px; }
@@ -4317,6 +4336,18 @@ document.querySelectorAll('.sk.gal').forEach(function (g) {
   Array.prototype.forEach.call(document.querySelectorAll('.pmenu'), function (m) { new MutationObserver(tick).observe(m, { attributes: true, attributeFilter: ['class'], subtree: true }); });
   window.addEventListener('scroll', tick, { passive: true }); window.addEventListener('resize', tick); window.addEventListener('hashchange', function () { setTimeout(tick, 50); });
   setInterval(tick, 400); tick();
+})();
+</script>
+<script>
+/* sticky section headers: keep the offset under the top bar in step with its real height */
+(function () {
+  function fit() {
+    var t = document.querySelector('.top'); if (!t) return;
+    document.documentElement.style.setProperty('--stk-top', t.offsetHeight + 'px');
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.phasebox > .chapter'), function (c) { var h = c.querySelector(':scope > h3'); if (h) h.classList.add('stkh'); });
+  fit(); window.addEventListener('resize', fit); window.addEventListener('load', fit);
+  if (window.ResizeObserver) { var t = document.querySelector('.top'); if (t) new ResizeObserver(fit).observe(t); }
 })();
 </script>
 </body></html>
