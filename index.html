@@ -1507,18 +1507,17 @@ html[data-page=plant] .skystars, html[data-page=razr] .skystars, html[data-page=
           <section class="part" id="c0-goals">
             <h4>Goals</h4>
             <ul class="list">
-              <li>Prove out an autonomous plant wall in a single month</li>
-              <li>Learn to create Embedded Systems from scratch</li>
-              <li>Use RUST to program it</li>
-              <li>Create, test, tune, and integrate control loops</li>
-            
-              <li>Time limitation: get it to "good enough" in 1 month, the month of November 2026.
+              <li>Time limitation: Prove out autonomous plant wall to a "good enough" state in 1 month, the month of November 2026.
                     <ul class="list" style="margin-top: 8px">
 <li>Functional electrical system.</li>
 <li>Firmware created, with sensor checks and plant position checks.</li>
 <li>Mechanical for 2 shelves, with 3 plants made. This allows for mixing and matching locations to prove out the logic, and includes plumbing, plant box and row. It does not include lighting.</li>
 <li>HMI functioning to select water amount and time, with functioning buttons and no visible clock.</li>
 </ul></li>
+              <li>Learn to create Embedded Systems from scratch</li>
+              <li>Use RUST to program it</li>
+              <li>Create, test, tune, and integrate control loops</li>
+            
               <li>Easy and intuitive to use</li>
               <li>In depth understanding of embedded systems. I do software work and testing, but have a gap in knowledge of the hardware and firmware part. I want to do the whole process to understand.</li>
               <li>Use Rust to write it, as it is smaller and quicker than C, and I want to learn it as well.</li>
@@ -4401,6 +4400,42 @@ document.querySelectorAll('.sk.gal').forEach(function (g) {
   Array.prototype.forEach.call(document.querySelectorAll('.phasebox > .chapter'), function (c) { var h = c.querySelector(':scope > h3'); if (h) h.classList.add('stkh'); });
   fit(); window.addEventListener('resize', fit); window.addEventListener('load', fit);
   if (window.ResizeObserver) { var t = document.querySelector('.top'); if (t) new ResizeObserver(fit).observe(t); }
+})();
+</script>
+<script>
+/* consistent type on the project pages: Times New Roman everywhere; body 16px, small text and labels 14px (headers keep their own sizes) */
+(function () {
+  var views = document.querySelectorAll('.v-plant, .v-razr, .v-beamng');
+  if (!views.length) return;
+  var TNR = '"Times New Roman", Times, serif';
+  function fix(root) {
+    var all = root.querySelectorAll('*'), i, e, k, s, own, f, z, mono, size, todo = [];
+    /* pass 1: read everything first, so inheritance from an already-edited parent can't skew it */
+    for (i = 0; i < all.length; i++) {
+      e = all[i];
+      if (e instanceof SVGElement || e.tagName === 'SCRIPT' || e.tagName === 'STYLE' || e.hasAttribute('data-ty')) continue;
+      s = getComputedStyle(e); f = s.fontFamily; z = parseFloat(s.fontSize);
+      own = false;
+      for (k = e.firstChild; k; k = k.nextSibling) if (k.nodeType === 3 && k.nodeValue.trim()) { own = true; break; }
+      size = null;
+      if (own && !e.closest('h1,h2,h3,h4,h5,h6,.pmenu,.pphead') && z < 20 && !/^"?Times/i.test(f)) {
+        mono = /Courier|monospace/i.test(f.split(',')[0]);
+        size = mono ? '14px' : (z < 13 ? '14px' : '16px');
+      }
+      todo.push([e, size]);
+    }
+    /* pass 2: apply */
+    for (i = 0; i < todo.length; i++) {
+      e = todo[i][0]; e.setAttribute('data-ty', '1');
+      if (todo[i][1]) e.style.setProperty('font-size', todo[i][1], 'important');
+      e.style.setProperty('font-family', TNR, 'important');
+    }
+  }
+  function run() { Array.prototype.forEach.call(views, fix); }
+  run();
+  var t = null;
+  new MutationObserver(function () { clearTimeout(t); t = setTimeout(run, 250); }).observe(document.body, { childList: true, subtree: true });
+  window.addEventListener('load', run);
 })();
 </script>
 </body></html>
