@@ -1403,6 +1403,26 @@ html[data-page=plant] .skystars, html[data-page=razr] .skystars, html[data-page=
   .phasebox > .chapter > h3.stkh { margin-left: 0; margin-right: 0; padding-left: 0; padding-right: 0; }
 }
 
+/* main project boxes: corner radius doubled (3.45px -> 12px) */
+.v-plant .head, .v-razr .head, .v-beamng .head,
+.v-plant .latest, .v-razr .latest, .v-beamng .latest,
+.v-plant .phasebox, .v-razr .phasebox, .v-beamng .phasebox,
+#c0-summary, #c1-summary, #c2-summary { border-radius: 12px !important; }
+.v-plant .phasebox, .v-razr .phasebox, .v-beamng .phasebox { overflow: clip; }
+/* main page boxes: same radius */
+.v-home .intro, .v-home .cards .card, .v-about .about-text { border-radius: 12px !important; }
+.v-home .cards .card { overflow: clip; }
+
+/* menu bar: same radius as the main boxes */
+.pmenu .pm-bar, .pmenu .pm-box, .pmenu .pm-pop .pp-in { border-radius: 12px !important; }
+.pmenu .pm-bar > .pm-tab:first-child { border-top-left-radius: 8px !important; border-bottom-left-radius: 8px !important; }
+.pmenu .pm-bar > .pm-tab:last-child { border-top-right-radius: 8px !important; border-bottom-right-radius: 8px !important; }
+
+/* header buttons: slightly larger, rounder */
+@media (min-width: 861px) {
+  .top nav a { font-size: 14px !important; padding: 7.2px 16px 4.8px !important; border-radius: 10px !important; }
+}
+
 ::selection { background: #ffff66; color: #000; }
 @media (max-width: 560px) {
   .ptab .pt { font-size: 10.5px; } .ptab .ring { width: 48px; }
